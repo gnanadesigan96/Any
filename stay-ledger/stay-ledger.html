@@ -1,0 +1,720 @@
+<title>Stay Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top bar with month switcher + tabs; each tab is one working view, summary first, detail below. */
+:root{
+  --bg:#f5f7f6; --surface:#ffffff; --sunk:#eaefed; --line:#d5dedb; --fg:#15302b; --muted:#5b726d;
+  --accent:#d98a14; --accent-ink:#ffffff; --ink2:#1f5c52;
+  --good:#1f8a4c; --warn:#b26b00; --bad:#c0392b;
+  --ch-booking:#2f6fd6; --ch-airbnb:#e0565b; --ch-agoda:#c2417a; --ch-mh:#2a9d78; --ch-direct:#d98a14; --ch-walkin:#7a5cc7; --ch-other:#6b7f7a;
+  --f-head:"Outfit",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a18; --surface:#16241f; --sunk:#1c2e29; --line:#2b403a; --fg:#e3ece9; --muted:#93a9a3;
+  --accent:#f0a83a; --accent-ink:#1a1206; --ink2:#7fd0c0; --good:#4cc982; --warn:#f0b04a; --bad:#ef6b5c;
+  --ch-booking:#5b93ef; --ch-airbnb:#f07a7e; --ch-agoda:#e0659b; --ch-mh:#45c39a; --ch-direct:#f0a83a; --ch-walkin:#a28bea; --ch-other:#8ea29d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a18; --surface:#16241f; --sunk:#1c2e29; --line:#2b403a; --fg:#e3ece9; --muted:#93a9a3;
+  --accent:#f0a83a; --accent-ink:#1a1206; --ink2:#7fd0c0; --good:#4cc982; --warn:#f0b04a; --bad:#ef6b5c;
+  --ch-booking:#5b93ef; --ch-airbnb:#f07a7e; --ch-agoda:#e0659b; --ch-mh:#45c39a; --ch-direct:#f0a83a; --ch-walkin:#a28bea; --ch-other:#8ea29d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:12px}
+.brand{font-family:var(--f-head);font-weight:700;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block;transform:rotate(45deg)}
+.month{display:flex;align-items:center;gap:6px;margin-left:auto}
+.month b{font-family:var(--f-head);font-weight:600;min-width:120px;text-align:center}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;padding-bottom:0}
+nav.tabs a{padding:8px 12px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+nav.tabs a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
+main{padding-block:20px 60px;display:grid;gap:20px}
+h2{font-family:var(--f-head);font-weight:600;font-size:18px;margin:0;text-wrap:balance}
+h3{font-family:var(--f-head);font-weight:600;font-size:15px;margin:0}
+.sec{display:grid;gap:12px;min-width:0}
+.sechead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px}
+.kpi .lab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.kpi .val{font-family:var(--f-num);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12px;color:var(--muted)}
+.kpi.hero{background:var(--ink2);border-color:var(--ink2);color:var(--surface)}
+.kpi.hero .lab,.kpi.hero .sub{color:var(--surface);opacity:.8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--sunk);position:sticky;top:0}
+td.n,th.n{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--sunk)}
+tfoot td{font-weight:600;background:var(--sunk)}
+tr.dim td{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:500;background:var(--sunk);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.st-Confirmed{color:var(--ink2)} .st-Checked-in{color:var(--good)} .st-Checked-out{color:var(--muted)} .st-Cancelled{color:var(--bad);text-decoration:line-through} .st-No-show{color:var(--warn)}
+.ex{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 4px;margin-left:6px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+button,.btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer}
+button:hover{background:var(--sunk)}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.pri:hover{filter:brightness(1.05)}
+button.danger{color:var(--bad);border-color:var(--bad)}
+button.icon{padding:5px 10px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;min-width:0}
+label.f{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.form .wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters input,.filters select{width:auto;min-width:140px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+/* calendar */
+.cal table{font-size:11px}
+.cal th,.cal td{padding:0;border:1px solid var(--line);text-align:center}
+.cal th{padding:4px 2px;min-width:30px}
+.cal th.we{color:var(--accent)}
+.cal th.today{background:var(--accent);color:var(--accent-ink)}
+.cal td.unit{position:sticky;left:0;background:var(--surface);text-align:left;padding:6px 10px;font-weight:600;font-size:12px;z-index:1;min-width:140px}
+.cal td.c{height:34px;min-width:30px;cursor:default}
+.cal td.c.occ{cursor:pointer;color:#fff;font-weight:600;font-size:10px;overflow:hidden;max-width:30px}
+.cal td.c.first{border-left:3px solid var(--fg)}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(10,20,18,.5);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:100%;max-width:760px;padding:20px;display:grid;gap:16px}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;font-weight:500}
+.warnbox{border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:13px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:20px;text-align:center;display:grid;gap:8px}
+.listday{display:grid;gap:8px}
+.gitem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.gitem:last-child{border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand"><i></i>Stay Ledger</div>
+      <span class="muted small" id="conn">Connecting…</span>
+      <div class="month">
+        <button class="icon" id="mPrev" aria-label="Previous month">‹</button>
+        <b id="mLabel"></b>
+        <button class="icon" id="mNext" aria-label="Next month">›</button>
+        <button id="mToday">This month</button>
+        <button class="pri" id="addBk">+ Booking</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#overview">Overview</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#daily">Daily ledger</a>
+      <a href="#expenses">Expenses</a>
+      <a href="#sync">Live sync</a>
+      <a href="#import">Import</a>
+      <a href="#setup">Units &amp; channels</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><main id="main"><div class="empty">Loading your bookings…</div></main></div>
+<div id="ovRoot"></div>
+
+<script>
+(() => {
+const CHANNELS = [
+  {key:"Airbnb", color:"--ch-airbnb", commission:3},
+  {key:"Booking.com", color:"--ch-booking", commission:15},
+  {key:"Agoda", color:"--ch-agoda", commission:18},
+  {key:"MaduraiHotels.net", color:"--ch-mh", commission:10},
+  {key:"Direct", color:"--ch-direct", commission:0},
+  {key:"Walk-in", color:"--ch-walkin", commission:0},
+  {key:"Other", color:"--ch-other", commission:0},
+];
+const STATUSES = ["Confirmed","Checked-in","Checked-out","No-show","Cancelled"];
+const EXP_CATS = ["Cleaning","Laundry","Electricity","Water","Staff salary","Supplies & toiletries","Maintenance","Internet/TV","Rent/EMI","Taxes","Other"];
+const DAY = 86400000;
+
+const S = { units:[], bookings:[], expenses:[], settings:{}, stored:[], feedDocs:[], persisting:new Set(), sync:{feeds:[]}, syncStatus:null, db:null, ready:{u:false,b:false,e:false,s:false}, err:null };
+let view = "overview";
+const now = new Date();
+let ym = {y:now.getFullYear(), m:now.getMonth()};
+let filt = {q:"", ch:"", st:"", scope:"month"};
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = n => "₹" + Math.round(Number(n)||0).toLocaleString("en-IN");
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
+const toUTC = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? Date.UTC(+m[1], +m[2]-1, +m[3]) : NaN; };
+const todayISO = () => { const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+const addDays = (s,n) => iso(new Date(toUTC(s)+n*DAY));
+const nightsOf = b => Math.max(0, Math.round((toUTC(b.checkOut)-toUTC(b.checkIn))/DAY));
+const monthStart = () => `${ym.y}-${pad(ym.m+1)}-01`;
+const daysInMonth = () => new Date(Date.UTC(ym.y, ym.m+1, 0)).getUTCDate();
+const monthEnd = () => addDays(monthStart(), daysInMonth()); // exclusive
+const fmtD = s => { const t=toUTC(s); if(isNaN(t)) return "—"; return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"UTC"}); };
+const fmtDY = s => { const t=toUTC(s); if(isNaN(t)) return "—"; return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}); };
+const chInfo = k => CHANNELS.find(c=>c.key===k) || CHANNELS[CHANNELS.length-1];
+const chColor = k => `var(${chInfo(k).color})`;
+const commPct = k => { const v = S.settings?.commission?.[k]; return v==null ? chInfo(k).commission : Number(v); };
+const unitName = id => S.units.find(u=>u.id===id)?.name || "Unassigned";
+const live = b => b.status !== "Cancelled" && b.status !== "No-show";
+const total = b => Number(b.total)||0;
+const commission = b => b.commissionAmt!=null && b.commissionAmt!=="" ? Number(b.commissionAmt)||0 : total(b)*(b.commissionPct!=null && b.commissionPct!=="" ? Number(b.commissionPct) : commPct(b.channel))/100;
+const net = b => total(b) - commission(b);
+const perNight = b => { const n=nightsOf(b); return n ? total(b)/n : 0; };
+const balance = b => total(b) - (Number(b.paid)||0);
+const safeId = s => String(s).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120);
+function ago(t){ const m=Math.round((Date.now()-new Date(t).getTime())/60000); if(isNaN(m)) return "—"; if(m<1) return "just now"; if(m<60) return m+" min ago"; const h=Math.round(m/60); if(h<48) return h+" h ago"; return Math.round(h/24)+" days ago"; }
+const needs = b => b.needsDetails && live(b);
+const needPill = b => needs(b) ? '<span class="ex" style="color:var(--accent);border-color:var(--accent)">Add price</span>' : "";
+function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2600); }
+function chPill(k){ return `<span class="pill"><span class="dot" style="background:${chColor(k)}"></span>${esc(k)}</span>`; }
+function stPill(s){ return `<span class="pill st-${esc(String(s).replace(/\s/g,"-"))}">${esc(s)}</span>`; }
+
+// nights of booking b that fall within [from, to)
+function nightsIn(b, from, to){
+  const a = Math.max(toUTC(b.checkIn), toUTC(from)), z = Math.min(toUTC(b.checkOut), toUTC(to));
+  return Math.max(0, Math.round((z-a)/DAY));
+}
+function monthBookings(){ const f=monthStart(), t=monthEnd(); return S.bookings.filter(b => b.checkIn < t && b.checkOut > f); }
+function monthExpenses(){ const f=monthStart(), t=monthEnd(); return S.expenses.filter(e => e.date >= f && e.date < t); }
+
+// ---------- data ----------
+async function boot(){
+  const timer = setTimeout(()=>{ if(!S.db){ S.err="The booking store did not answer. Check that you are signed in to claude.ai, then reopen this page."; render(); }},10000);
+  let db = null;
+  try { db = await window.claude?.use?.("db"); } catch(e){}
+  if(!db){ clearTimeout(timer); S.err = "Sign in to claude.ai to load and save bookings. Nothing is stored in this browser."; render(); return; }
+  S.db = db;
+  const on = (coll, key, fn) => db.collection(coll).onSnapshot(snap => {
+    clearTimeout(timer);
+    fn(snap.docs.map(d => ({id:d.id, ...d.data()})));
+    S.ready[key] = true; render();
+  }, e => { S.err = "Could not read "+coll+": "+(e?.message||e?.code||"unknown error"); render(); });
+  on("units","u", rows => { S.units = rows.sort((a,b)=>(a.order??0)-(b.order??0) || String(a.name).localeCompare(b.name)); });
+  on("bookings","b", rows => { S.stored = rows; merge(); setTimeout(persistNew,0); });
+  db.collection("icalfeeds").onSnapshot(snap => { S.feedDocs = snap.docs.map(d=>({id:d.id, ...d.data()})); merge(); persistNew(); render(); }, ()=>{});
+  on("expenses","e", rows => { S.expenses = rows.sort((a,b)=> a.date < b.date ? 1 : -1); });
+  db.doc("config/sync").onSnapshot(d => { S.sync = d.exists ? d.data() : {feeds:[]}; if(!Array.isArray(S.sync.feeds)) S.sync.feeds=[]; render(); }, ()=>{});
+  db.doc("config/syncstatus").onSnapshot(d => { S.syncStatus = d.exists ? d.data() : null; render(); }, ()=>{});
+  db.doc("config/main").onSnapshot(d => { S.settings = d.exists ? d.data() : {}; S.ready.s = true; render(); }, ()=>{ S.ready.s = true; });
+}
+// Calendar-synced stays: dates come from the latest feed; name, price and payments come from the stored booking.
+function merge(){
+  const byId = new Map(S.stored.map(b=>[b.id,b]));
+  const seen = new Set(), out = S.stored.filter(b=>b.source!=="ical");
+  for(const f of S.feedDocs){
+    for(const ev of (f.events||[])){
+      if(!ev?.id || seen.has(ev.id)) continue; seen.add(ev.id);
+      const st = byId.get(ev.id);
+      const base = st || {guest:(f.channel||"Calendar")+" guest", channel:f.channel, unitId:f.unitId||"", total:0, paid:0, status:"Confirmed", needsDetails:true, source:"ical", virtual:true, notes:""};
+      out.push({...base, id:ev.id, checkIn:ev.checkIn, checkOut:ev.checkOut, ref: base.ref || ev.ref || "", phoneLast4: ev.phoneLast4 || base.phoneLast4 || "", link: ev.link || base.link || "", syncedAt: f.fetchedAt, feedId:f.id});
+    }
+  }
+  const fetched = Object.fromEntries(S.feedDocs.map(f=>[f.id, String(f.fetchedAt||"").slice(0,10)]));
+  for(const b of S.stored){
+    if(b.source!=="ical" || seen.has(b.id)) continue;
+    const gone = fetched[b.feedId] && b.checkIn >= fetched[b.feedId] && live(b);
+    out.push(gone ? {...b, status:"Cancelled", removedFromCalendar:true} : b);
+  }
+  S.bookings = out.sort((a,b)=> a.checkIn < b.checkIn ? -1 : a.checkIn > b.checkIn ? 1 : 0);
+}
+// Keep a permanent copy of each newly synced stay, so it stays in the ledger after it drops off the calendar.
+async function persistNew(){
+  if(!S.ready.b) return;
+  for(const b of S.bookings.filter(x=>x.virtual && !S.persisting.has(x.id))){
+    S.persisting.add(b.id);
+    const data = {...b}; delete data.id; delete data.virtual; data.createdAt = new Date().toISOString();
+    try { await S.db.collection("bookings").doc(b.id).set(data); } catch(e){ /* view-only viewers cannot save; the stay still shows from the calendar */ }
+  }
+}
+async function save(coll, id, data){
+  try { await S.db.collection(coll).doc(id).set(data); return true; }
+  catch(e){ toast(e?.code==="permission_denied" ? "You have view-only access, so changes are not saved." : "Not saved: "+(e?.message||e?.code)); return false; }
+}
+async function del(coll, id){
+  try { await S.db.collection(coll).doc(id).delete(); return true; }
+  catch(e){ toast("Not deleted: "+(e?.message||e?.code)); return false; }
+}
+
+// ---------- routing ----------
+function route(){ const h=(location.hash||"").slice(1); view = ["overview","calendar","bookings","daily","expenses","sync","import","setup"].includes(h) ? h : "overview"; render(); }
+window.addEventListener("hashchange", route);
+$("#mPrev").onclick = ()=>{ ym.m--; if(ym.m<0){ym.m=11;ym.y--;} render(); };
+$("#mNext").onclick = ()=>{ ym.m++; if(ym.m>11){ym.m=0;ym.y++;} render(); };
+$("#mToday").onclick = ()=>{ const d=new Date(); ym={y:d.getFullYear(),m:d.getMonth()}; render(); };
+$("#addBk").onclick = ()=> openBooking(null);
+
+function render(){
+  $("#mLabel").textContent = new Date(Date.UTC(ym.y,ym.m,1)).toLocaleDateString("en-IN",{month:"long",year:"numeric",timeZone:"UTC"});
+  document.querySelectorAll("#tabs a").forEach(a => a.getAttribute("href")==="#"+view ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  const conn = $("#conn");
+  if(S.err){ conn.textContent = ""; $("#main").innerHTML = `<div class="panel warnbox">${esc(S.err)}</div>`; return; }
+  const ready = S.ready.u && S.ready.b && S.ready.e;
+  conn.textContent = ready ? `${S.bookings.length} bookings · ${S.units.length} units` + (S.syncStatus?.lastRun ? ` · synced ${ago(S.syncStatus.lastRun)}` : "") : "Connecting…";
+  if(!ready){ $("#main").innerHTML = `<div class="empty">Loading your bookings…</div>`; return; }
+  const ae = document.activeElement, keep = ae && ae.id ? {id:ae.id, s:ae.selectionStart} : null;
+  $("#main").innerHTML = ({overview:vOverview, sync:vSync, calendar:vCalendar, bookings:vBookings, daily:vDaily, expenses:vExpenses, import:vImport, setup:vSetup}[view])();
+  bind();
+  if(keep){ const el=document.getElementById(keep.id); if(el){ el.focus(); try{ if(keep.s!=null) el.setSelectionRange(keep.s,keep.s);}catch(e){} } }
+}
+
+// ---------- computations ----------
+function monthStats(){
+  const f=monthStart(), t=monthEnd(), dim=daysInMonth();
+  const bs = monthBookings().filter(live);
+  let nights=0, rev=0, comm=0;
+  const byCh = {};
+  for(const b of bs){
+    const n = nightsIn(b,f,t), share = nightsOf(b) ? n/nightsOf(b) : 0;
+    nights += n; rev += total(b)*share; comm += commission(b)*share;
+    const c = byCh[b.channel] ||= {bookings:0,nights:0,rev:0,comm:0};
+    c.bookings++; c.nights+=n; c.rev+=total(b)*share; c.comm+=commission(b)*share;
+  }
+  const exp = monthExpenses().reduce((s,e)=>s+(Number(e.amount)||0),0);
+  const cap = Math.max(1,S.units.length)*dim;
+  const outstanding = S.bookings.filter(live).reduce((s,b)=>s+Math.max(0,balance(b)),0);
+  return {nights, rev, comm, net:rev-comm, exp, profit:rev-comm-exp, occ:nights/cap, adr: nights? rev/nights : 0, byCh, count:bs.length, cap, outstanding, cancelled: monthBookings().filter(b=>!live(b)).length};
+}
+
+// ---------- views ----------
+function exampleBanner(){
+  const n = S.bookings.filter(b=>b.example).length + S.expenses.filter(e=>e.example).length + S.units.filter(u=>u.example).length;
+  if(!n) return "";
+  return `<div class="panel row" style="justify-content:space-between"><span><span class="ex" style="margin:0 6px 0 0">Example</span>Rows marked Example are sample data so you can see how the ledger works. Remove them before adding your own.</span><button id="clearEx" class="danger">Remove ${n} example rows</button></div>`;
+}
+
+function vOverview(){
+  const st = monthStats(), td = todayISO();
+  const inHouse = S.bookings.filter(b=>live(b) && b.checkIn<=td && b.checkOut>td);
+  const arr = S.bookings.filter(b=>live(b) && b.checkIn===td), dep = S.bookings.filter(b=>live(b) && b.checkOut===td);
+  const upcoming = S.bookings.filter(b=>live(b) && b.checkIn>td && b.checkIn<=addDays(td,7));
+  const g = (list, empty) => list.length ? list.map(b=>`<div class="gitem click" data-bk="${esc(b.id)}" style="cursor:pointer"><div><b>${esc(b.guest||"Guest")}</b>${b.example?'<span class="ex">Example</span>':""}${needPill(b)}<div class="small muted">${esc(unitName(b.unitId))} · ${fmtD(b.checkIn)} → ${fmtD(b.checkOut)} · ${nightsOf(b)}N</div></div>${chPill(b.channel)}</div>`).join("") : `<div class="muted small">${empty}</div>`;
+  const chRows = CHANNELS.filter(c=>st.byCh[c.key]).map(c=>{ const x=st.byCh[c.key]; return `<tr><td>${chPill(c.key)}</td><td class="n">${x.bookings}</td><td class="n">${x.nights}</td><td class="n">${inr(x.rev)}</td><td class="n">${inr(x.comm)}</td><td class="n">${inr(x.rev-x.comm)}</td><td class="n">${inr(x.nights?x.rev/x.nights:0)}</td></tr>`; }).join("");
+  const nd = S.bookings.filter(needs);
+  const ndBanner = nd.length ? `<div class="panel row" style="justify-content:space-between;border-color:var(--accent)"><span><b>${nd.length} synced booking${nd.length>1?"s":""}</b> from Airbnb / Booking.com need the guest name and price. Until then they count as nights sold with ₹0 revenue.</span><button class="pri" data-bk="${esc(nd[0].id)}">Fill in the first one</button></div>` : "";
+  return `${exampleBanner()}${ndBanner}
+  <section class="sec">
+    <div class="kpis">
+      <div class="kpi hero"><span class="lab">Net profit this month</span><span class="val">${inr(st.profit)}</span><span class="sub">after commission &amp; expenses</span></div>
+      <div class="kpi"><span class="lab">Occupancy</span><span class="val">${(st.occ*100).toFixed(0)}%</span><span class="sub">${st.nights} of ${st.cap} unit-nights</span></div>
+      <div class="kpi"><span class="lab">Room revenue</span><span class="val">${inr(st.rev)}</span><span class="sub">${st.count} stays${st.cancelled?` · ${st.cancelled} cancelled`:""}</span></div>
+      <div class="kpi"><span class="lab">Avg rate / night</span><span class="val">${inr(st.adr)}</span><span class="sub">revenue ÷ nights sold</span></div>
+      <div class="kpi"><span class="lab">OTA commission</span><span class="val">${inr(st.comm)}</span><span class="sub">${st.rev?(st.comm/st.rev*100).toFixed(1):0}% of revenue</span></div>
+      <div class="kpi"><span class="lab">Expenses</span><span class="val">${inr(st.exp)}</span><span class="sub">${inr(st.exp/daysInMonth())} per day</span></div>
+      <div class="kpi"><span class="lab">Balance due</span><span class="val" style="color:${st.outstanding>0?"var(--warn)":"inherit"}">${inr(st.outstanding)}</span><span class="sub">all unpaid bookings</span></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <section class="panel sec"><h3>In house today (${inHouse.length})</h3>${g(inHouse,"No guests staying tonight.")}</section>
+    <section class="panel sec"><h3>Arriving today (${arr.length}) · Departing today (${dep.length})</h3>${g(arr,"No arrivals today.")}${dep.length?`<div class="small muted" style="margin-top:6px">Departing</div>`+g(dep,""):""}</section>
+    <section class="panel sec"><h3>Next 7 days (${upcoming.length})</h3>${g(upcoming,"No arrivals in the next week.")}</section>
+  </div>
+  <section class="sec">
+    <h2>Channel mix this month</h2>
+    ${chRows ? `<div class="tbl"><table><thead><tr><th>Channel</th><th class="n">Stays</th><th class="n">Nights</th><th class="n">Revenue</th><th class="n">Commission</th><th class="n">Net to you</th><th class="n">Avg / night</th></tr></thead><tbody>${chRows}</tbody>
+    <tfoot><tr><td>Total</td><td class="n">${st.count}</td><td class="n">${st.nights}</td><td class="n">${inr(st.rev)}</td><td class="n">${inr(st.comm)}</td><td class="n">${inr(st.net)}</td><td class="n">${inr(st.adr)}</td></tr></tfoot></table></div>`
+    : `<div class="panel empty">No stays this month. Add a booking with <b>+ Booking</b> or import a CSV from your extranet.</div>`}
+    <p class="small muted">Revenue for stays that cross a month boundary is split by nights, so each month only counts the nights inside it.</p>
+  </section>`;
+}
+
+function vCalendar(){
+  const dim = daysInMonth(), f = monthStart(), td = todayISO();
+  if(!S.units.length) return `<div class="panel empty">Add your apartments under <a href="#setup">Units &amp; channels</a> to see the occupancy calendar.</div>`;
+  const days = [...Array(dim)].map((_,i)=>addDays(f,i));
+  const head = days.map(d=>{ const dow=new Date(toUTC(d)).getUTCDay(); return `<th class="${d===td?"today":(dow===0||dow===6?"we":"")}">${+d.slice(8)}<br><span style="font-weight:400">${"SMTWTFS"[dow]}</span></th>`; }).join("");
+  const units = [...S.units]; if(S.bookings.some(b=>live(b) && !S.units.find(u=>u.id===b.unitId) && b.checkIn<monthEnd() && b.checkOut>f)) units.push({id:"__none", name:"Unassigned"});
+  const rows = units.map(u => {
+    const bs = S.bookings.filter(b=>live(b) && ((u.id==="__none") ? !S.units.find(x=>x.id===b.unitId) : b.unitId===u.id));
+    let free = 0;
+    const cells = days.map(d => {
+      const b = bs.find(x=>x.checkIn<=d && x.checkOut>d);
+      if(!b){ free++; return `<td class="c"></td>`; }
+      const first = b.checkIn===d || d===f;
+      const label = first ? esc((b.guest||"").split(" ")[0].slice(0,4)) : "";
+      return `<td class="c occ${b.checkIn===d?" first":""}" data-bk="${esc(b.id)}" style="background:${chColor(b.channel)}" title="${esc(b.guest)} · ${esc(b.channel)} · ${fmtD(b.checkIn)}–${fmtD(b.checkOut)} · ${inr(perNight(b))}/night">${label}</td>`;
+    }).join("");
+    return `<tr><td class="unit">${esc(u.name)}<div class="small muted" style="font-weight:400">${dim-free}/${dim} nights</div></td>${cells}</tr>`;
+  }).join("");
+  return `<section class="sec"><div class="sechead"><h2>Occupancy calendar</h2><div class="legend">${CHANNELS.map(c=>`<span><span class="dot" style="background:var(${c.color})"></span>${c.key}</span>`).join("")}</div></div>
+  <div class="tbl cal"><table><thead><tr><th style="position:sticky;left:0;z-index:2;text-align:left;padding-left:10px">Unit</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="small muted">Each cell is one night. A dark left edge marks the check-in night. Tap a coloured cell to open the booking.</p></section>`;
+}
+
+function vBookings(){
+  const q = filt.q.toLowerCase();
+  let list = filt.scope==="month" ? monthBookings() : filt.scope==="upcoming" ? S.bookings.filter(b=>b.checkOut>=todayISO()) : S.bookings.slice();
+  list = list.filter(b => (!filt.ch || b.channel===filt.ch) && (!filt.st || b.status===filt.st) &&
+    (!q || [b.guest,b.phone,b.ref,b.notes,unitName(b.unitId)].join(" ").toLowerCase().includes(q)));
+  const t = list.filter(live).reduce((a,b)=>({n:a.n+nightsOf(b), tot:a.tot+total(b), c:a.c+commission(b), p:a.p+(Number(b.paid)||0)}),{n:0,tot:0,c:0,p:0});
+  const rows = list.map(b=>`<tr class="click${live(b)?"":" dim"}" data-bk="${esc(b.id)}">
+    <td><b>${esc(b.guest||"—")}</b>${b.example?'<span class="ex">Example</span>':""}${needPill(b)}<div class="small muted">${esc(b.phone||"")}${b.guests?` · ${esc(b.guests)} guests`:""}</div></td>
+    <td>${chPill(b.channel)}<div class="small muted">${esc(b.ref||"")}</div></td>
+    <td>${esc(unitName(b.unitId))}</td>
+    <td>${fmtDY(b.checkIn)}</td><td>${fmtDY(b.checkOut)}</td><td class="n">${nightsOf(b)}</td>
+    <td class="n">${inr(perNight(b))}</td><td class="n">${inr(total(b))}</td><td class="n">${inr(commission(b))}</td><td class="n">${inr(net(b))}</td>
+    <td class="n" style="color:${balance(b)>0&&live(b)?"var(--warn)":"inherit"}">${inr(balance(b))}</td><td>${stPill(b.status||"Confirmed")}</td></tr>`).join("");
+  return `${exampleBanner()}<section class="sec">
+    <div class="sechead"><h2>Bookings</h2>
+      <div class="filters">
+        <input id="fq" placeholder="Search guest, phone, ref" value="${esc(filt.q)}">
+        <select id="fscope"><option value="month"${filt.scope==="month"?" selected":""}>Stays in selected month</option><option value="upcoming"${filt.scope==="upcoming"?" selected":""}>Current &amp; upcoming</option><option value="all"${filt.scope==="all"?" selected":""}>All bookings</option></select>
+        <select id="fch"><option value="">All channels</option>${CHANNELS.map(c=>`<option${filt.ch===c.key?" selected":""}>${c.key}</option>`).join("")}</select>
+        <select id="fst"><option value="">All statuses</option>${STATUSES.map(s=>`<option${filt.st===s?" selected":""}>${s}</option>`).join("")}</select>
+      </div></div>
+    ${rows ? `<div class="tbl"><table><thead><tr><th>Guest</th><th>Channel / ref</th><th>Unit</th><th>Check-in</th><th>Check-out</th><th class="n">Nights</th><th class="n">Per night</th><th class="n">Total</th><th class="n">Commission</th><th class="n">Net</th><th class="n">Balance</th><th>Status</th></tr></thead>
+    <tbody>${rows}</tbody><tfoot><tr><td colspan="5">${list.length} bookings (cancelled and no-shows excluded from totals)</td><td class="n">${t.n}</td><td class="n">${inr(t.n?t.tot/t.n:0)}</td><td class="n">${inr(t.tot)}</td><td class="n">${inr(t.c)}</td><td class="n">${inr(t.tot-t.c)}</td><td class="n">${inr(t.tot-t.p)}</td><td></td></tr></tfoot></table></div>`
+    : `<div class="panel empty">No bookings match. Change the filters or add one with <b>+ Booking</b>.</div>`}
+  </section>`;
+}
+
+function vDaily(){
+  const dim=daysInMonth(), f=monthStart(), td=todayISO();
+  const bs = S.bookings.filter(live), ex = monthExpenses();
+  const unitsN = Math.max(1,S.units.length);
+  let T={occ:0,ins:0,outs:0,rev:0,comm:0,exp:0};
+  const rows = [...Array(dim)].map((_,i)=>{
+    const d = addDays(f,i);
+    const night = bs.filter(b=>b.checkIn<=d && b.checkOut>d);
+    const rev = night.reduce((s,b)=>s+perNight(b),0);
+    const comm = night.reduce((s,b)=>s+(nightsOf(b)?commission(b)/nightsOf(b):0),0);
+    const e = ex.filter(x=>x.date===d).reduce((s,x)=>s+(Number(x.amount)||0),0);
+    const ins = bs.filter(b=>b.checkIn===d).length, outs = bs.filter(b=>b.checkOut===d).length;
+    T.occ+=night.length; T.ins+=ins; T.outs+=outs; T.rev+=rev; T.comm+=comm; T.exp+=e;
+    const p = rev-comm-e;
+    const dow = new Date(toUTC(d)).toLocaleDateString("en-IN",{weekday:"short",timeZone:"UTC"});
+    return `<tr${d===td?' style="outline:2px solid var(--accent);outline-offset:-2px"':""}><td>${fmtD(d)} <span class="muted small">${dow}</span></td>
+      <td class="n">${night.length}/${unitsN}</td><td class="small">${night.map(b=>esc((b.guest||"Guest").split(" ")[0])).join(", ")||'<span class="muted">—</span>'}</td>
+      <td class="n">${ins||""}</td><td class="n">${outs||""}</td><td class="n">${rev?inr(rev):"—"}</td><td class="n">${comm?inr(comm):"—"}</td><td class="n">${e?inr(e):"—"}</td>
+      <td class="n" style="color:${p<0?"var(--bad)":p>0?"var(--good)":"inherit"}">${inr(p)}</td></tr>`;
+  }).join("");
+  return `<section class="sec"><div class="sechead"><h2>Daily ledger</h2><span class="small muted">Each booking's total is spread evenly across its nights, so every day shows what that night earned.</span></div>
+  <div class="tbl"><table><thead><tr><th>Date</th><th class="n">Occupied</th><th>Guests</th><th class="n">In</th><th class="n">Out</th><th class="n">Room revenue</th><th class="n">Commission</th><th class="n">Expenses</th><th class="n">Net</th></tr></thead>
+  <tbody>${rows}</tbody><tfoot><tr><td>Month total</td><td class="n">${T.occ} nights</td><td></td><td class="n">${T.ins}</td><td class="n">${T.outs}</td><td class="n">${inr(T.rev)}</td><td class="n">${inr(T.comm)}</td><td class="n">${inr(T.exp)}</td><td class="n">${inr(T.rev-T.comm-T.exp)}</td></tr>
+  <tr><td>Daily average</td><td class="n">${(T.occ/dim).toFixed(1)}</td><td></td><td></td><td></td><td class="n">${inr(T.rev/dim)}</td><td class="n">${inr(T.comm/dim)}</td><td class="n">${inr(T.exp/dim)}</td><td class="n">${inr((T.rev-T.comm-T.exp)/dim)}</td></tr></tfoot></table></div></section>`;
+}
+
+function vExpenses(){
+  const ex = monthExpenses();
+  const byCat = {}; ex.forEach(e=>{ byCat[e.category]=(byCat[e.category]||0)+(Number(e.amount)||0); });
+  const tot = ex.reduce((s,e)=>s+(Number(e.amount)||0),0);
+  const cats = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  return `<div class="grid2">
+  <section class="panel sec"><h3>Add expense</h3>
+    <form id="expForm" class="form">
+      <label class="f">Date<input type="date" id="exDate" required value="${todayISO().slice(0,7)===monthStart().slice(0,7)?todayISO():monthStart()}"></label>
+      <label class="f">Category<select id="exCat">${EXP_CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+      <label class="f">Amount (₹)<input type="number" id="exAmt" min="0" step="1" required></label>
+      <label class="f">Unit<select id="exUnit"><option value="">All / building</option>${S.units.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join("")}</select></label>
+      <label class="f wide">Note<input id="exNote" placeholder="e.g. EB bill, maid salary, towels"></label>
+      <div class="wide"><button class="pri" type="submit">Add expense</button></div>
+    </form></section>
+  <section class="panel sec"><h3>This month by category · ${inr(tot)}</h3>
+    ${cats.length ? cats.map(([c,v])=>`<div class="gitem"><span>${esc(c)}</span><span style="font-family:var(--f-num)">${inr(v)} <span class="muted small">${(v/tot*100).toFixed(0)}%</span></span></div>`).join("") : `<div class="muted small">No expenses recorded this month.</div>`}
+    <div class="small muted">Per day: ${inr(tot/daysInMonth())}</div>
+  </section></div>
+  <section class="sec"><h2>Expenses this month</h2>
+  ${ex.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Category</th><th>Unit</th><th>Note</th><th class="n">Amount</th><th></th></tr></thead><tbody>
+  ${ex.map(e=>`<tr><td>${fmtDY(e.date)}</td><td>${esc(e.category)}${e.example?'<span class="ex">Example</span>':""}</td><td>${e.unitId?esc(unitName(e.unitId)):'<span class="muted">All</span>'}</td><td>${esc(e.note||"")}</td><td class="n">${inr(e.amount)}</td><td><button class="icon danger" data-delexp="${esc(e.id)}">Delete</button></td></tr>`).join("")}
+  </tbody></table></div>` : `<div class="panel empty">No expenses recorded for this month.</div>`}</section>`;
+}
+
+function vSync(){
+  const st = S.syncStatus, feeds = S.sync.feeds||[];
+  const res = st?.feeds || {};
+  const rows = feeds.map((f,i)=>{ const r = res[f.id]||{}; return `<tr><td>${chPill(f.channel)}</td><td>${esc(unitName(f.unitId))}</td>
+    <td class="small">${r.ok===false?`<span style="color:var(--bad)">${esc(r.error||"Failed")}</span>`:r.ok?`<span style="color:var(--good)">OK</span> · ${esc(r.events??0)} stays on calendar`:'<span class="muted">Not synced yet</span>'}</td>
+    <td class="small muted">${esc(String(f.url).replace(/([?&](s|t|token)=)[^&]+/,"$1••••").slice(0,60))}…</td><td><button class="icon danger" data-delfeed="${i}">Remove</button></td></tr>`; }).join("");
+  return `<section class="sec"><div class="kpis">
+    <div class="kpi ${st?.lastRun?"hero":""}"><span class="lab">Last sync</span><span class="val" style="font-size:18px">${st?.lastRun?ago(st.lastRun):"Never"}</span><span class="sub">${st?.lastRun?new Date(st.lastRun).toLocaleString("en-IN"):"Waiting for the first scheduled run"}</span></div>
+    <div class="kpi"><span class="lab">Schedule</span><span class="val" style="font-size:18px">${esc(st?.schedule||"Not set up")}</span><span class="sub">${st?.lastRun?"Claude scheduled task":"runs as a Claude scheduled task"}</span></div>
+    <div class="kpi"><span class="lab">Calendars linked</span><span class="val">${feeds.length}</span><span class="sub">${S.bookings.filter(needs).length} bookings need a price</span></div>
+  </div></section>
+  <section class="sec"><h2>Linked calendars</h2>
+  ${rows?`<div class="tbl"><table><thead><tr><th>Site</th><th>Unit</th><th>Last result</th><th>Link</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="panel empty">No calendars linked yet. Paste each listing's iCal link below.</div>`}
+  <form id="feedForm" class="panel form">
+    <label class="f">Site<select id="fdCh"><option>Airbnb</option><option>Booking.com</option></select></label>
+    <label class="f">Unit<select id="fdUnit">${S.units.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join("")}</select></label>
+    <label class="f wide">iCal link (.ics)<input id="fdUrl" type="url" required placeholder="https://www.airbnb.co.in/calendar/ical/…ics?s=…  or  https://ical.booking.com/v1/export?t=…"></label>
+    <div class="wide row"><button class="pri" type="submit">Link calendar</button><span class="small muted">One link per listing. Anyone who can open this page can see these links.</span></div>
+  </form></section>
+  <div class="grid2">
+    <section class="panel sec"><h3>Where to find the Airbnb link</h3><ol class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">
+      <li>Airbnb → <b>Listings</b> → choose the listing → <b>Availability</b>.</li><li>Open <b>Connect calendars</b> (or <b>Calendar sync</b>).</li><li>Choose <b>Export calendar</b> and copy the link ending in <b>.ics</b>.</li></ol></section>
+    <section class="panel sec"><h3>Where to find the Booking.com link</h3><ol class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">
+      <li>Extranet → <b>Rates &amp; Availability</b> → <b>Sync calendars</b>.</li><li>Pick the room type and choose <b>Export calendar</b>.</li><li>Copy the link (starts with <b>https://ical.booking.com</b>). Do this for each room type.</li></ol></section>
+  </div>
+  <section class="panel sec"><h3>What the sync brings in</h3><p class="small" style="margin:0">Booked dates for every reservation, so occupancy and double-booking warnings are always current. Airbnb adds the reservation code and last 4 digits of the guest's phone. Neither site puts guest names or prices in the calendar, so new stays appear with an <b>Add price</b> tag for you to fill in. Booking.com also shows dates you closed yourself as booked; set those to Cancelled. If a future stay disappears from a calendar, it is marked Cancelled.</p></section>`;
+}
+
+let imp = null; // {headers, rows, channel, unitId, map}
+const FIELDS = [
+  ["ref","Booking / reservation ID",["book number","booking id","bookingid","reservation","confirmation","booking no","booking number","ref"]],
+  ["guest","Guest name",["guest name","booked by","customer name","guest","name"]],
+  ["firstName","Guest first name (if split)",["first name","firstname"]],
+  ["lastName","Guest last name (if split)",["last name","lastname"]],
+  ["phone","Phone",["phone","mobile","contact"]],
+  ["checkIn","Check-in date",["check-in","check in","checkin","arrival","start"]],
+  ["checkOut","Check-out date",["check-out","check out","checkout","departure","end"]],
+  ["guests","Number of guests",["persons","adults","guests","pax","occupancy"]],
+  ["total","Total amount",["price","total","amount","revenue","inclusive","rate"]],
+  ["commissionAmt","Commission amount",["commission amount","commission"]],
+  ["status","Status",["status"]],
+  ["room","Room / unit name",["room","unit","room type","room name"]],
+];
+function vImport(){
+  let body = "";
+  if(!imp){
+    body = `<div class="drop"><b>Choose a CSV file</b><span class="small muted">Booking.com extranet: Reservations → Download. Agoda YCS: Bookings → Export. Any other site: export or save as CSV.</span>
+      <input type="file" id="impFile" accept=".csv,text/csv" style="max-width:320px;margin:0 auto"></div>`;
+  } else {
+    const opts = sel => `<option value="">— not in file —</option>` + imp.headers.map((h,i)=>`<option value="${i}"${String(sel)===String(i)?" selected":""}>${esc(h)}</option>`).join("");
+    const parsed = imp.rows.map(r=>rowToBooking(r)).filter(Boolean);
+    body = `<div class="form">
+      <label class="f">Channel for these rows<select id="impCh">${CHANNELS.map(c=>`<option${imp.channel===c.key?" selected":""}>${c.key}</option>`).join("")}</select></label>
+      <label class="f">Default unit (when the room doesn't match)<select id="impUnit"><option value="">Unassigned</option>${S.units.map(u=>`<option value="${esc(u.id)}"${imp.unitId===u.id?" selected":""}>${esc(u.name)}</option>`).join("")}</select></label>
+    </div>
+    <h3>Match the columns</h3><p class="small muted">Guessed from the file's headers. Fix any that are wrong.</p>
+    <div class="form">${FIELDS.map(([k,l])=>`<label class="f">${l}<select data-map="${k}">${opts(imp.map[k])}</select></label>`).join("")}</div>
+    <div class="panel" style="background:var(--sunk)"><b>${parsed.length}</b> of ${imp.rows.length} rows have valid dates and will be imported. Rows with the same channel and booking ID replace the earlier import, so you can re-import a newer export safely.
+    ${parsed.slice(0,3).map(b=>`<div class="small">${esc(b.guest)} · ${fmtDY(b.checkIn)} → ${fmtDY(b.checkOut)} · ${inr(b.total)} · ${esc(b.status)}</div>`).join("")}</div>
+    <div class="row"><button class="pri" id="impGo"${parsed.length?"":" disabled"}>Import ${parsed.length} bookings</button><button id="impReset">Choose another file</button></div>`;
+  }
+  return `<section class="panel sec"><h2>Import bookings from a CSV</h2>
+    <p class="small muted">Booking.com, Agoda and MaduraiHotels.net only release reservation details inside your partner login, so download the reservation list there and drop it here. Prices are read in rupees.</p>${body}</section>`;
+}
+function parseCSV(text){
+  const rows=[]; let row=[], f="", q=false;
+  text = text.replace(/^﻿/,"");
+  const delim = (text.split("\n")[0].match(/;/g)||[]).length > (text.split("\n")[0].match(/,/g)||[]).length ? ";" : (text.split("\n")[0].includes("\t")?"\t":",");
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===delim){ row.push(f); f=""; }
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&text[i+1]==="\n") i++; row.push(f); f=""; if(row.some(x=>x.trim()!=="")) rows.push(row); row=[]; }
+    else f+=c;
+  }
+  row.push(f); if(row.some(x=>x.trim()!=="")) rows.push(row);
+  return rows;
+}
+const MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseDate(s){
+  s = String(s||"").trim(); if(!s) return null;
+  let m;
+  if((m=/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s))) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+  if((m=/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/.exec(s))){ let y=+m[3]; if(y<100) y+=2000; return `${y}-${pad(m[2])}-${pad(m[1])}`; } // Indian DD/MM/YYYY
+  if((m=/^(\d{1,2})[\s-]([A-Za-z]{3})[A-Za-z]*[\s-,]+(\d{4})/.exec(s)) && MONTHS[m[2].toLowerCase()]!=null) return `${m[3]}-${pad(MONTHS[m[2].toLowerCase()]+1)}-${pad(m[1])}`;
+  if((m=/^(?:[A-Za-z]{3},?\s+)?([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2}),?\s+(\d{4})/.exec(s)) && MONTHS[m[1].toLowerCase()]!=null) return `${m[3]}-${pad(MONTHS[m[1].toLowerCase()]+1)}-${pad(m[2])}`;
+  return null;
+}
+const parseAmt = s => { const v = parseFloat(String(s||"").replace(/[^0-9.\-]/g,"")); return isNaN(v)?0:v; };
+function normStatus(s){ s=String(s||"").toLowerCase(); if(s.includes("cancel")) return "Cancelled"; if(s.includes("no show")||s.includes("no_show")||s.includes("no-show")) return "No-show"; if(s.includes("out")||s.includes("stayed")||s.includes("complete")) return "Checked-out"; if(s.includes("in house")||s.includes("checked in")) return "Checked-in"; return "Confirmed"; }
+function rowToBooking(r){
+  const g = k => imp.map[k]!=="" && imp.map[k]!=null ? r[+imp.map[k]] : "";
+  const ci = parseDate(g("checkIn")), co = parseDate(g("checkOut"));
+  if(!ci||!co||co<=ci) return null;
+  const roomTxt = String(g("room")||"").toLowerCase();
+  const unit = roomTxt && S.units.find(u=>roomTxt.includes(String(u.name).toLowerCase()) || String(u.name).toLowerCase().includes(roomTxt));
+  const guest = String(g("guest")||[g("firstName"),g("lastName")].filter(Boolean).join(" ")).trim();
+  const b = {guest, phone:String(g("phone")||"").trim(), channel:imp.channel, unitId: unit?unit.id:(imp.unitId||""), checkIn:ci, checkOut:co,
+    guests: String(g("guests")||"").replace(/[^0-9]/g,"") || "", total: parseAmt(g("total")), paid: 0, status: normStatus(g("status")), ref:String(g("ref")||"").trim(), notes: g("room")?("Room: "+g("room")):"", importedAt: new Date().toISOString()};
+  if(imp.map.commissionAmt!=="" && imp.map.commissionAmt!=null) b.commissionAmt = parseAmt(g("commissionAmt"));
+  if(imp.channel!=="Direct" && imp.channel!=="Walk-in") b.paid = 0;
+  return b;
+}
+function guessMap(headers){
+  const map = {}, used = new Set(), H = headers.map(h=>h.toLowerCase().trim());
+  for(const [k,,keys] of FIELDS){
+    let idx = "";
+    for(const key of keys){ const i = H.findIndex((h,j)=>!used.has(j) && h.includes(key)); if(i>=0){ idx=i; break; } }
+    if(idx!==""){ map[k]=idx; used.add(idx); } else map[k]="";
+  }
+  return map;
+}
+
+function vSetup(){
+  return `<div class="grid2">
+  <section class="panel sec"><h3>Your units</h3>
+    <p class="small muted">Add every apartment or room you rent out. Occupancy is measured against these.</p>
+    ${S.units.length ? S.units.map(u=>`<div class="gitem"><div><b>${esc(u.name)}</b>${u.example?'<span class="ex">Example</span>':""}<div class="small muted">${esc(u.property||"")}${u.rate?` · base ${inr(u.rate)}/night`:""}</div></div><button class="icon danger" data-delunit="${esc(u.id)}">Remove</button></div>`).join("") : `<div class="muted small">No units yet.</div>`}
+    <form id="unitForm" class="form">
+      <label class="f">Unit name<input id="uName" required placeholder="e.g. Aparna 1BHK – 101"></label>
+      <label class="f">Property<input id="uProp" placeholder="e.g. Aparna Enclave"></label>
+      <label class="f">Base rate / night (₹)<input id="uRate" type="number" min="0"></label>
+      <div class="wide"><button class="pri" type="submit">Add unit</button></div>
+    </form></section>
+  <section class="panel sec"><h3>Channel commission</h3>
+    <p class="small muted">Default commission % applied when a booking has no commission amount of its own. Check your actual contract rate.</p>
+    <form id="commForm" class="form">${CHANNELS.map(c=>`<label class="f"><span class="row" style="gap:6px"><span class="dot" style="background:var(${c.color})"></span>${c.key}</span><input type="number" step="0.1" min="0" max="100" data-comm="${esc(c.key)}" value="${commPct(c.key)}"></label>`).join("")}
+    <div class="wide"><button class="pri" type="submit">Save commission rates</button></div></form>
+  </section></div>`;
+}
+
+// ---------- booking editor ----------
+function openBooking(id){
+  const b = id ? S.bookings.find(x=>x.id===id) : null;
+  if(id && !b) return;
+  const d = b || {channel:"Direct", status:"Confirmed", checkIn: todayISO(), checkOut: addDays(todayISO(),1), unitId: S.units[0]?.id||"", guests:2, paid:0};
+  const root = $("#ovRoot");
+  root.innerHTML = `<div class="ov" id="ov"><form class="sheet" id="bkForm">
+    <div class="sechead"><h2>${b?"Edit booking":"New booking"}</h2><button type="button" id="bkClose">Close</button></div>
+    ${b?.example?'<div class="warnbox">This is an example booking.</div>':""}
+    ${b?.source==="ical"?`<div class="panel small" style="background:var(--sunk)">Synced from the ${esc(b.channel)} calendar ${b.syncedAt?ago(b.syncedAt):""}. Dates update automatically; the name, price and payments you enter here are kept.${b.phoneLast4?` Guest phone ends in <b>${esc(b.phoneLast4)}</b>.`:""}${b.link&&/^https:\/\//.test(b.link)?` <a href="${esc(b.link)}" target="_blank" rel="noopener">Open reservation</a>`:""}</div>`:""}
+    <div class="form">
+      <label class="f">Guest name<input id="bGuest" required value="${esc(d.guest||"")}"></label>
+      <label class="f">Phone<input id="bPhone" value="${esc(d.phone||"")}"></label>
+      <label class="f">Guests<input id="bPax" type="number" min="1" value="${esc(d.guests||"")}"></label>
+      <label class="f">Channel<select id="bCh">${CHANNELS.map(c=>`<option${d.channel===c.key?" selected":""}>${c.key}</option>`).join("")}</select></label>
+      <label class="f">Booking ID / ref<input id="bRef" value="${esc(d.ref||"")}"></label>
+      <label class="f">Unit<select id="bUnit"><option value="">Unassigned</option>${S.units.map(u=>`<option value="${esc(u.id)}"${d.unitId===u.id?" selected":""}>${esc(u.name)}</option>`).join("")}</select></label>
+      <label class="f">Check-in<input id="bIn" type="date" required value="${esc(d.checkIn)}"></label>
+      <label class="f">Check-out<input id="bOut" type="date" required value="${esc(d.checkOut)}"></label>
+      <label class="f">Status<select id="bSt">${STATUSES.map(s=>`<option${d.status===s?" selected":""}>${s}</option>`).join("")}</select></label>
+      <label class="f">Rate per night (₹)<input id="bRate" type="number" min="0" step="1"></label>
+      <label class="f">Total amount (₹)<input id="bTotal" type="number" min="0" step="1" value="${esc(d.total??"")}"></label>
+      <label class="f">Commission % <input id="bCommPct" type="number" min="0" max="100" step="0.1" placeholder="${commPct(d.channel)} (default)" value="${esc(d.commissionPct??"")}"></label>
+      <label class="f">Commission amount (₹)<input id="bCommAmt" type="number" min="0" step="1" placeholder="from %" value="${esc(d.commissionAmt??"")}"></label>
+      <label class="f">Amount received (₹)<input id="bPaid" type="number" min="0" step="1" value="${esc(d.paid??0)}"></label>
+      <label class="f wide">Notes<textarea id="bNotes" rows="2">${esc(d.notes||"")}</textarea></label>
+    </div>
+    <div class="panel" id="bSum" style="background:var(--sunk)"></div>
+    <div id="bWarn"></div>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="pri" type="submit">${b?"Save changes":"Add booking"}</button><button type="button" id="bkCancel">Cancel</button></div>
+    ${b&&b.source!=="ical"?`<button type="button" class="danger" id="bkDel">Delete booking</button>`:b?`<span class="small muted">Synced stays can't be deleted; set the status to Cancelled.</span>`:""}</div>
+  </form></div>`;
+  const F = id => document.getElementById(id);
+  const cur = () => ({guest:F("bGuest").value.trim(), phone:F("bPhone").value.trim(), guests:F("bPax").value, channel:F("bCh").value, ref:F("bRef").value.trim(), unitId:F("bUnit").value,
+    checkIn:F("bIn").value, checkOut:F("bOut").value, status:F("bSt").value, total:Number(F("bTotal").value)||0,
+    commissionPct:F("bCommPct").value===""?null:Number(F("bCommPct").value), commissionAmt:F("bCommAmt").value===""?null:Number(F("bCommAmt").value), paid:Number(F("bPaid").value)||0, notes:F("bNotes").value.trim()});
+  const syncRate = () => { const c=cur(), n=nightsOf(c); F("bRate").value = n && c.total ? Math.round(c.total/n) : (F("bRate").value||""); };
+  const summary = () => {
+    const c = cur(), n = nightsOf(c);
+    F("bSum").innerHTML = n>0 ? `<b>${n} night${n>1?"s":""}</b> · ${inr(perNight(c))} per night · total ${inr(c.total)} · commission ${inr(commission(c))} · <b>net ${inr(net(c))}</b> · balance due ${inr(balance(c))}` : `<span style="color:var(--bad)">Check-out must be after check-in.</span>`;
+    const clash = n>0 && c.unitId && live(c) && S.bookings.find(x=>x.id!==id && live(x) && x.unitId===c.unitId && x.checkIn<c.checkOut && x.checkOut>c.checkIn);
+    F("bWarn").innerHTML = clash ? `<div class="warnbox">Overlaps with ${esc(clash.guest)} (${esc(clash.channel)}, ${fmtD(clash.checkIn)}–${fmtD(clash.checkOut)}) in the same unit. Possible double booking.</div>` : "";
+  };
+  syncRate(); summary();
+  if(!b){ const u=S.units.find(u=>u.id===d.unitId); if(u?.rate){ F("bRate").value=u.rate; F("bTotal").value=u.rate*nightsOf(d); summary(); } }
+  F("bRate").addEventListener("input", ()=>{ const n=nightsOf(cur()); if(n) F("bTotal").value = Math.round((Number(F("bRate").value)||0)*n); summary(); });
+  F("bTotal").addEventListener("input", ()=>{ syncRate(); summary(); });
+  ["bIn","bOut"].forEach(k=>F(k).addEventListener("change", ()=>{ const n=nightsOf(cur()); if(n && F("bRate").value) F("bTotal").value=Math.round(Number(F("bRate").value)*n); summary(); }));
+  ["bCh","bUnit","bSt","bCommPct","bCommAmt","bPaid"].forEach(k=>F(k).addEventListener("input", summary));
+  F("bCh").addEventListener("change", ()=>{ F("bCommPct").placeholder = commPct(F("bCh").value)+" (default)"; summary(); });
+  const close = () => { root.innerHTML = ""; };
+  F("bkClose").onclick = close; F("bkCancel").onclick = close;
+  F("ov").addEventListener("click", e => { if(e.target.id==="ov") close(); });
+  if(b && F("bkDel")){ let armed=false; F("bkDel").onclick = async () => { if(!armed){ armed=true; F("bkDel").textContent="Tap again to delete"; return; } if(await del("bookings", b.id)){ close(); toast("Booking deleted"); } }; }
+  F("bkForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const c = cur(); if(nightsOf(c)<=0){ summary(); return; }
+    const data = {...(b||{}), ...c, updatedAt:new Date().toISOString()}; delete data.id; delete data.virtual; delete data.removedFromCalendar;
+    if(!b) data.createdAt = data.updatedAt;
+    if(data.total > 0) data.needsDetails = false;
+    if(data.commissionPct==null) delete data.commissionPct;
+    if(data.commissionAmt==null) delete data.commissionAmt;
+    const newId = b ? b.id : (c.ref ? safeId(c.channel+"-"+c.ref) : "bk-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+    if(await save("bookings", newId, data)){ close(); toast(b?"Booking saved":"Booking added"); }
+  });
+  F("bGuest").focus();
+}
+
+// ---------- bindings ----------
+function bind(){
+  document.querySelectorAll("[data-bk]").forEach(el => el.addEventListener("click", ()=>openBooking(el.dataset.bk)));
+  const ce = $("#clearEx");
+  if(ce){ let armed=false; ce.onclick = async () => {
+    if(!armed){ armed=true; ce.textContent="Tap again to remove examples"; return; }
+    ce.disabled = true;
+    for(const b of S.bookings.filter(x=>x.example)) await del("bookings", b.id);
+    for(const x of S.expenses.filter(x=>x.example)) await del("expenses", x.id);
+    for(const u of S.units.filter(x=>x.example)) await del("units", u.id);
+    toast("Examples removed");
+  }; }
+  if(view==="bookings"){
+    $("#fq").addEventListener("input", e=>{ filt.q=e.target.value; render(); });
+    $("#fscope").onchange = e=>{ filt.scope=e.target.value; render(); };
+    $("#fch").onchange = e=>{ filt.ch=e.target.value; render(); };
+    $("#fst").onchange = e=>{ filt.st=e.target.value; render(); };
+  }
+  if(view==="expenses"){
+    $("#expForm").addEventListener("submit", async e=>{
+      e.preventDefault();
+      const data = {date:$("#exDate").value, category:$("#exCat").value, amount:Number($("#exAmt").value)||0, unitId:$("#exUnit").value, note:$("#exNote").value.trim(), createdAt:new Date().toISOString()};
+      if(!data.date || !data.amount) return;
+      if(await save("expenses", "ex-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), data)) toast("Expense added");
+    });
+    document.querySelectorAll("[data-delexp]").forEach(b=>{ let armed=false; b.onclick = async ()=>{ if(!armed){armed=true;b.textContent="Confirm";return;} if(await del("expenses", b.dataset.delexp)) toast("Expense deleted"); }; });
+  }
+  if(view==="setup"){
+    $("#unitForm").addEventListener("submit", async e=>{
+      e.preventDefault();
+      const name=$("#uName").value.trim(); if(!name) return;
+      if(await save("units", "u-"+Date.now().toString(36), {name, property:$("#uProp").value.trim(), rate:Number($("#uRate").value)||0, order:S.units.length})) toast("Unit added");
+    });
+    document.querySelectorAll("[data-delunit]").forEach(b=>{ let armed=false; b.onclick = async ()=>{ if(!armed){armed=true;b.textContent="Confirm remove";return;} if(await del("units", b.dataset.delunit)) toast("Unit removed. Its bookings show as Unassigned."); }; });
+    $("#commForm").addEventListener("submit", async e=>{
+      e.preventDefault();
+      const commission = {}; document.querySelectorAll("[data-comm]").forEach(i=>commission[i.dataset.comm]=Number(i.value)||0);
+      if(await save("config","main",{...S.settings, commission})) toast("Commission rates saved");
+    });
+  }
+  if(view==="sync"){
+    $("#feedForm").addEventListener("submit", async e=>{
+      e.preventDefault();
+      const url=$("#fdUrl").value.trim();
+      if(!/^https:\/\//.test(url)){ toast("The link must start with https://"); return; }
+      const feeds=[...(S.sync.feeds||[]), {id:"f-"+Date.now().toString(36), channel:$("#fdCh").value, unitId:$("#fdUnit").value, url}];
+      if(await save("config","sync",{...S.sync, feeds})) toast("Calendar linked. It syncs on the next scheduled run.");
+    });
+    document.querySelectorAll("[data-delfeed]").forEach(b=>{ let armed=false; b.onclick = async ()=>{ if(!armed){armed=true;b.textContent="Confirm";return;} const feeds=(S.sync.feeds||[]).filter((_,i)=>i!==+b.dataset.delfeed); if(await save("config","sync",{...S.sync, feeds})) toast("Calendar unlinked"); }; });
+  }
+  if(view==="import"){
+    const fi = $("#impFile");
+    if(fi) fi.addEventListener("change", async ()=>{
+      const f = fi.files[0]; if(!f) return;
+      const rows = parseCSV(await f.text());
+      if(rows.length<2){ toast("That file has no booking rows."); return; }
+      const headers = rows[0].map(h=>h.trim());
+      const name = f.name.toLowerCase();
+      imp = {headers, rows: rows.slice(1), channel: name.includes("agoda")?"Agoda":name.includes("madurai")?"MaduraiHotels.net":"Booking.com", unitId: S.units[0]?.id||"", map: guessMap(headers)};
+      render();
+    });
+    if(imp){
+      $("#impCh").onchange = e=>{ imp.channel=e.target.value; render(); };
+      $("#impUnit").onchange = e=>{ imp.unitId=e.target.value; render(); };
+      document.querySelectorAll("[data-map]").forEach(s=>s.onchange = ()=>{ imp.map[s.dataset.map]=s.value; render(); });
+      $("#impReset").onclick = ()=>{ imp=null; render(); };
+      $("#impGo").onclick = async ()=>{
+        const btn = $("#impGo"); btn.disabled = true; btn.textContent = "Importing…";
+        const list = imp.rows.map(rowToBooking).filter(Boolean);
+        let ok = 0;
+        for(const b of list){
+          const id = b.ref ? safeId(b.channel+"-"+b.ref) : "imp-"+Date.now().toString(36)+"-"+ok;
+          const prev = S.bookings.find(x=>x.id===id);
+          const data = prev ? {...prev, ...b, unitId: prev.unitId||b.unitId, paid: prev.paid||b.paid, phone: b.phone||prev.phone||"", notes: prev.notes||b.notes} : {...b, createdAt:b.importedAt};
+          delete data.id;
+          try { await S.db.collection("bookings").doc(id).set(data); ok++; } catch(e){ toast("Stopped after "+ok+": "+(e?.message||e?.code)); break; }
+        }
+        imp = null; toast(`Imported ${ok} bookings`); location.hash = "#bookings";
+      };
+    }
+  }
+}
+
+route();
+boot();
+})();
+</script>
