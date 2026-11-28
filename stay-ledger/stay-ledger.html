@@ -125,11 +125,13 @@ label.f{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
     </nav>
   </div>
 </header>
+<div class="wrap" id="demoRibbon" hidden><div class="panel" style="margin-top:16px;border-color:var(--accent);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><span><b>Demo ledger.</b> Every guest, booking and amount here is sample data, shown to explain how the ledger works.</span><span class="pill">Sample data</span></div></div>
 <div class="wrap"><main id="main"><div class="empty">Loading your bookings…</div></main></div>
 <div id="ovRoot"></div>
 
 <script>
 (() => {
+const DEMO = false; // the demo copy of this page sets true: all rows are sample data
 const CHANNELS = [
   {key:"Airbnb", color:"--ch-airbnb", commission:3},
   {key:"Booking.com", color:"--ch-booking", commission:15},
@@ -214,9 +216,11 @@ async function boot(){
 function merge(){
   const byId = new Map(S.stored.map(b=>[b.id,b]));
   const seen = new Set(), out = S.stored.filter(b=>b.source!=="ical");
+  const knownRefs = new Set(out.map(b=>b.ref).filter(Boolean));
   for(const f of S.feedDocs){
     for(const ev of (f.events||[])){
       if(!ev?.id || seen.has(ev.id)) continue; seen.add(ev.id);
+      if(ev.ref && knownRefs.has(ev.ref)) continue; // already recorded from the booking email
       const st = byId.get(ev.id);
       const n = Math.max(0, Math.round((toUTC(ev.checkOut)-toUTC(ev.checkIn))/DAY));
       const rate = Number(S.units.find(u=>u.id===f.unitId)?.rate)||0;
@@ -292,6 +296,7 @@ function monthStats(){
 
 // ---------- views ----------
 function exampleBanner(){
+  if(DEMO) return "";
   const n = S.bookings.filter(b=>b.example).length + S.expenses.filter(e=>e.example).length + S.units.filter(u=>u.example).length;
   if(!n) return "";
   return `<div class="panel row" style="justify-content:space-between"><span><span class="ex" style="margin:0 6px 0 0">Example</span>Rows marked Example are sample data so you can see how the ledger works. Remove them before adding your own.</span><button id="clearEx" class="danger">Remove ${n} example rows</button></div>`;
@@ -718,6 +723,7 @@ function bind(){
   }
 }
 
+if(DEMO){ document.getElementById("demoRibbon").hidden = false; document.querySelector(".brand").lastChild.textContent = "Stay Ledger · Demo"; }
 route();
 boot();
 })();
