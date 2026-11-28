@@ -173,7 +173,10 @@ const unitName = id => S.units.find(u=>u.id===id)?.name || "Unassigned";
 const live = b => b.status !== "Cancelled" && b.status !== "No-show";
 const total = b => Number(b.total)||0;
 const commission = b => b.commissionAmt!=null && b.commissionAmt!=="" ? Number(b.commissionAmt)||0 : total(b)*(b.commissionPct!=null && b.commissionPct!=="" ? Number(b.commissionPct) : commPct(b.channel))/100;
-const net = b => total(b) - commission(b);
+const TDS_DEFAULT = {"Airbnb":5};
+const taxPct = k => { const v = S.settings?.tds?.[k]; return v==null ? (TDS_DEFAULT[k]||0) : Number(v); };
+const tax = b => b.taxWithheld!=null && b.taxWithheld!=="" ? Number(b.taxWithheld)||0 : total(b)*taxPct(b.channel)/100;
+const net = b => total(b) - commission(b) - tax(b);
 const perNight = b => { const n=nightsOf(b); return n ? total(b)/n : 0; };
 const balance = b => total(b) - (Number(b.paid)||0);
 const safeId = s => String(s).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120);
@@ -280,18 +283,18 @@ function render(){
 function monthStats(){
   const f=monthStart(), t=monthEnd(), dim=daysInMonth();
   const bs = monthBookings().filter(live);
-  let nights=0, rev=0, comm=0;
+  let nights=0, rev=0, comm=0, tx=0;
   const byCh = {};
   for(const b of bs){
     const n = nightsIn(b,f,t), share = nightsOf(b) ? n/nightsOf(b) : 0;
-    nights += n; rev += total(b)*share; comm += commission(b)*share;
-    const c = byCh[b.channel] ||= {bookings:0,nights:0,rev:0,comm:0};
-    c.bookings++; c.nights+=n; c.rev+=total(b)*share; c.comm+=commission(b)*share;
+    nights += n; rev += total(b)*share; comm += commission(b)*share; tx += tax(b)*share;
+    const c = byCh[b.channel] ||= {bookings:0,nights:0,rev:0,comm:0,tax:0};
+    c.bookings++; c.nights+=n; c.rev+=total(b)*share; c.comm+=commission(b)*share; c.tax+=tax(b)*share;
   }
   const exp = monthExpenses().reduce((s,e)=>s+(Number(e.amount)||0),0);
   const cap = Math.max(1,S.units.length)*dim;
   const outstanding = S.bookings.filter(live).reduce((s,b)=>s+Math.max(0,balance(b)),0);
-  return {nights, rev, comm, net:rev-comm, exp, profit:rev-comm-exp, occ:nights/cap, adr: nights? rev/nights : 0, byCh, count:bs.length, cap, outstanding, cancelled: monthBookings().filter(b=>!live(b)).length};
+  return {nights, rev, comm, tax:tx, net:rev-comm-tx, exp, profit:rev-comm-tx-exp, occ:nights/cap, adr: nights? rev/nights : 0, byCh, count:bs.length, cap, outstanding, cancelled: monthBookings().filter(b=>!live(b)).length};
 }
 
 // ---------- views ----------
@@ -308,17 +311,18 @@ function vOverview(){
   const arr = S.bookings.filter(b=>live(b) && b.checkIn===td), dep = S.bookings.filter(b=>live(b) && b.checkOut===td);
   const upcoming = S.bookings.filter(b=>live(b) && b.checkIn>td && b.checkIn<=addDays(td,7));
   const g = (list, empty) => list.length ? list.map(b=>`<div class="gitem click" data-bk="${esc(b.id)}" style="cursor:pointer"><div><b>${esc(b.guest||"Guest")}</b>${""}${needPill(b)}<div class="small muted">${esc(unitName(b.unitId))} · ${fmtD(b.checkIn)} → ${fmtD(b.checkOut)} · ${nightsOf(b)}N</div></div>${chPill(b.channel)}</div>`).join("") : `<div class="muted small">${empty}</div>`;
-  const chRows = CHANNELS.filter(c=>st.byCh[c.key]).map(c=>{ const x=st.byCh[c.key]; return `<tr><td>${chPill(c.key)}</td><td class="n">${x.bookings}</td><td class="n">${x.nights}</td><td class="n">${inr(x.rev)}</td><td class="n">${inr(x.comm)}</td><td class="n">${inr(x.rev-x.comm)}</td><td class="n">${inr(x.nights?x.rev/x.nights:0)}</td></tr>`; }).join("");
+  const chRows = CHANNELS.filter(c=>st.byCh[c.key]).map(c=>{ const x=st.byCh[c.key]; return `<tr><td>${chPill(c.key)}</td><td class="n">${x.bookings}</td><td class="n">${x.nights}</td><td class="n">${inr(x.rev)}</td><td class="n">${inr(x.comm)}</td><td class="n">${inr(x.tax)}</td><td class="n">${inr(x.rev-x.comm-x.tax)}</td><td class="n">${inr(x.nights?x.rev/x.nights:0)}</td></tr>`; }).join("");
   const nd = S.bookings.filter(needs);
   const ndBanner = nd.length ? `<div class="panel row" style="justify-content:space-between;border-color:var(--accent)"><span><b>${nd.length} synced booking${nd.length>1?"s":""}</b> from Airbnb / Booking.com have no price yet. Set a base rate for the unit under Units &amp; channels, or the daily sync fills it in from the booking email.</span><button class="pri" data-bk="${esc(nd[0].id)}">Fill in the first one</button></div>` : "";
   return `${exampleBanner()}${ndBanner}
   <section class="sec">
     <div class="kpis">
-      <div class="kpi hero"><span class="lab">Net profit this month</span><span class="val">${inr(st.profit)}</span><span class="sub">after commission &amp; expenses</span></div>
+      <div class="kpi hero"><span class="lab">Net profit this month</span><span class="val">${inr(st.profit)}</span><span class="sub">after commission, tax withheld &amp; expenses</span></div>
       <div class="kpi"><span class="lab">Occupancy</span><span class="val">${(st.occ*100).toFixed(0)}%</span><span class="sub">${st.nights} of ${st.cap} unit-nights</span></div>
       <div class="kpi"><span class="lab">Room revenue</span><span class="val">${inr(st.rev)}</span><span class="sub">${st.count} stays${st.cancelled?` · ${st.cancelled} cancelled`:""}</span></div>
       <div class="kpi"><span class="lab">Avg rate / night</span><span class="val">${inr(st.adr)}</span><span class="sub">revenue ÷ nights sold</span></div>
       <div class="kpi"><span class="lab">OTA commission</span><span class="val">${inr(st.comm)}</span><span class="sub">${st.rev?(st.comm/st.rev*100).toFixed(1):0}% of revenue</span></div>
+      <div class="kpi"><span class="lab">Tax withheld (TDS)</span><span class="val">${inr(st.tax)}</span><span class="sub">deducted from OTA payouts</span></div>
       <div class="kpi"><span class="lab">Expenses</span><span class="val">${inr(st.exp)}</span><span class="sub">${inr(st.exp/daysInMonth())} per day</span></div>
       <div class="kpi"><span class="lab">Balance due</span><span class="val" style="color:${st.outstanding>0?"var(--warn)":"inherit"}">${inr(st.outstanding)}</span><span class="sub">all unpaid bookings</span></div>
     </div>
@@ -330,8 +334,8 @@ function vOverview(){
   </div>
   <section class="sec">
     <h2>Channel mix this month</h2>
-    ${chRows ? `<div class="tbl"><table><thead><tr><th>Channel</th><th class="n">Stays</th><th class="n">Nights</th><th class="n">Revenue</th><th class="n">Commission</th><th class="n">Net to you</th><th class="n">Avg / night</th></tr></thead><tbody>${chRows}</tbody>
-    <tfoot><tr><td>Total</td><td class="n">${st.count}</td><td class="n">${st.nights}</td><td class="n">${inr(st.rev)}</td><td class="n">${inr(st.comm)}</td><td class="n">${inr(st.net)}</td><td class="n">${inr(st.adr)}</td></tr></tfoot></table></div>`
+    ${chRows ? `<div class="tbl"><table><thead><tr><th>Channel</th><th class="n">Stays</th><th class="n">Nights</th><th class="n">Revenue</th><th class="n">Commission</th><th class="n">Tax withheld</th><th class="n">Net to you</th><th class="n">Avg / night</th></tr></thead><tbody>${chRows}</tbody>
+    <tfoot><tr><td>Total</td><td class="n">${st.count}</td><td class="n">${st.nights}</td><td class="n">${inr(st.rev)}</td><td class="n">${inr(st.comm)}</td><td class="n">${inr(st.tax)}</td><td class="n">${inr(st.net)}</td><td class="n">${inr(st.adr)}</td></tr></tfoot></table></div>`
     : `<div class="panel empty">No stays this month. Add a booking with <b>+ Booking</b> or import a CSV from your extranet.</div>`}
     <p class="small muted">Revenue for stays that cross a month boundary is split by nights, so each month only counts the nights inside it.</p>
   </section>`;
@@ -365,13 +369,13 @@ function vBookings(){
   let list = filt.scope==="month" ? monthBookings() : filt.scope==="upcoming" ? S.bookings.filter(b=>b.checkOut>=todayISO()) : S.bookings.slice();
   list = list.filter(b => (!filt.ch || b.channel===filt.ch) && (!filt.st || b.status===filt.st) &&
     (!q || [b.guest,b.phone,b.ref,b.notes,unitName(b.unitId)].join(" ").toLowerCase().includes(q)));
-  const t = list.filter(live).reduce((a,b)=>({n:a.n+nightsOf(b), tot:a.tot+total(b), c:a.c+commission(b), p:a.p+(Number(b.paid)||0)}),{n:0,tot:0,c:0,p:0});
+  const t = list.filter(live).reduce((a,b)=>({n:a.n+nightsOf(b), tot:a.tot+total(b), c:a.c+commission(b), x:a.x+tax(b), p:a.p+(Number(b.paid)||0)}),{n:0,tot:0,c:0,x:0,p:0});
   const rows = list.map(b=>`<tr class="click${live(b)?"":" dim"}" data-bk="${esc(b.id)}">
     <td><b>${esc(b.guest||"—")}</b>${""}${needPill(b)}<div class="small muted">${esc(b.phone||"")}${b.guests?` · ${esc(b.guests)} guests`:""}</div></td>
     <td>${chPill(b.channel)}<div class="small muted">${esc(b.ref||"")}</div></td>
     <td>${esc(unitName(b.unitId))}</td>
     <td>${fmtDY(b.checkIn)}</td><td>${fmtDY(b.checkOut)}</td><td class="n">${nightsOf(b)}</td>
-    <td class="n">${inr(perNight(b))}</td><td class="n">${inr(total(b))}</td><td class="n">${inr(commission(b))}</td><td class="n">${inr(net(b))}</td>
+    <td class="n">${inr(perNight(b))}</td><td class="n">${inr(total(b))}</td><td class="n">${inr(commission(b))}</td><td class="n">${inr(tax(b))}</td><td class="n">${inr(net(b))}</td>
     <td class="n" style="color:${balance(b)>0&&live(b)?"var(--warn)":"inherit"}">${inr(balance(b))}</td><td>${stPill(b.status||"Confirmed")}</td></tr>`).join("");
   return `${exampleBanner()}<section class="sec">
     <div class="sechead"><h2>Bookings</h2>
@@ -381,8 +385,8 @@ function vBookings(){
         <select id="fch"><option value="">All channels</option>${CHANNELS.map(c=>`<option${filt.ch===c.key?" selected":""}>${c.key}</option>`).join("")}</select>
         <select id="fst"><option value="">All statuses</option>${STATUSES.map(s=>`<option${filt.st===s?" selected":""}>${s}</option>`).join("")}</select>
       </div></div>
-    ${rows ? `<div class="tbl"><table><thead><tr><th>Guest</th><th>Channel / ref</th><th>Unit</th><th>Check-in</th><th>Check-out</th><th class="n">Nights</th><th class="n">Per night</th><th class="n">Total</th><th class="n">Commission</th><th class="n">Net</th><th class="n">Balance</th><th>Status</th></tr></thead>
-    <tbody>${rows}</tbody><tfoot><tr><td colspan="5">${list.length} bookings (cancelled and no-shows excluded from totals)</td><td class="n">${t.n}</td><td class="n">${inr(t.n?t.tot/t.n:0)}</td><td class="n">${inr(t.tot)}</td><td class="n">${inr(t.c)}</td><td class="n">${inr(t.tot-t.c)}</td><td class="n">${inr(t.tot-t.p)}</td><td></td></tr></tfoot></table></div>`
+    ${rows ? `<div class="tbl"><table><thead><tr><th>Guest</th><th>Channel / ref</th><th>Unit</th><th>Check-in</th><th>Check-out</th><th class="n">Nights</th><th class="n">Per night</th><th class="n">Total</th><th class="n">Commission</th><th class="n">Tax</th><th class="n">Net</th><th class="n">Balance</th><th>Status</th></tr></thead>
+    <tbody>${rows}</tbody><tfoot><tr><td colspan="5">${list.length} bookings (cancelled and no-shows excluded from totals)</td><td class="n">${t.n}</td><td class="n">${inr(t.n?t.tot/t.n:0)}</td><td class="n">${inr(t.tot)}</td><td class="n">${inr(t.c)}</td><td class="n">${inr(t.x)}</td><td class="n">${inr(t.tot-t.c-t.x)}</td><td class="n">${inr(t.tot-t.p)}</td><td></td></tr></tfoot></table></div>`
     : `<div class="panel empty">No bookings match. Change the filters or add one with <b>+ Booking</b>.</div>`}
   </section>`;
 }
@@ -391,26 +395,27 @@ function vDaily(){
   const dim=daysInMonth(), f=monthStart(), td=todayISO();
   const bs = S.bookings.filter(live), ex = monthExpenses();
   const unitsN = Math.max(1,S.units.length);
-  let T={occ:0,ins:0,outs:0,rev:0,comm:0,exp:0};
+  let T={occ:0,ins:0,outs:0,rev:0,comm:0,tax:0,exp:0};
   const rows = [...Array(dim)].map((_,i)=>{
     const d = addDays(f,i);
     const night = bs.filter(b=>b.checkIn<=d && b.checkOut>d);
     const rev = night.reduce((s,b)=>s+perNight(b),0);
     const comm = night.reduce((s,b)=>s+(nightsOf(b)?commission(b)/nightsOf(b):0),0);
+    const tx = night.reduce((s,b)=>s+(nightsOf(b)?tax(b)/nightsOf(b):0),0);
     const e = ex.filter(x=>x.date===d).reduce((s,x)=>s+(Number(x.amount)||0),0);
     const ins = bs.filter(b=>b.checkIn===d).length, outs = bs.filter(b=>b.checkOut===d).length;
-    T.occ+=night.length; T.ins+=ins; T.outs+=outs; T.rev+=rev; T.comm+=comm; T.exp+=e;
-    const p = rev-comm-e;
+    T.occ+=night.length; T.ins+=ins; T.outs+=outs; T.rev+=rev; T.comm+=comm; T.tax+=tx; T.exp+=e;
+    const p = rev-comm-tx-e;
     const dow = new Date(toUTC(d)).toLocaleDateString("en-IN",{weekday:"short",timeZone:"UTC"});
     return `<tr${d===td?' style="outline:2px solid var(--accent);outline-offset:-2px"':""}><td>${fmtD(d)} <span class="muted small">${dow}</span></td>
       <td class="n">${night.length}/${unitsN}</td><td class="small">${night.map(b=>esc((b.guest||"Guest").split(" ")[0])).join(", ")||'<span class="muted">—</span>'}</td>
-      <td class="n">${ins||""}</td><td class="n">${outs||""}</td><td class="n">${rev?inr(rev):"—"}</td><td class="n">${comm?inr(comm):"—"}</td><td class="n">${e?inr(e):"—"}</td>
+      <td class="n">${ins||""}</td><td class="n">${outs||""}</td><td class="n">${rev?inr(rev):"—"}</td><td class="n">${comm?inr(comm):"—"}</td><td class="n">${tx?inr(tx):"—"}</td><td class="n">${e?inr(e):"—"}</td>
       <td class="n" style="color:${p<0?"var(--bad)":p>0?"var(--good)":"inherit"}">${inr(p)}</td></tr>`;
   }).join("");
   return `<section class="sec"><div class="sechead"><h2>Daily ledger</h2><span class="small muted">Each booking's total is spread evenly across its nights, so every day shows what that night earned.</span></div>
-  <div class="tbl"><table><thead><tr><th>Date</th><th class="n">Occupied</th><th>Guests</th><th class="n">In</th><th class="n">Out</th><th class="n">Room revenue</th><th class="n">Commission</th><th class="n">Expenses</th><th class="n">Net</th></tr></thead>
-  <tbody>${rows}</tbody><tfoot><tr><td>Month total</td><td class="n">${T.occ} nights</td><td></td><td class="n">${T.ins}</td><td class="n">${T.outs}</td><td class="n">${inr(T.rev)}</td><td class="n">${inr(T.comm)}</td><td class="n">${inr(T.exp)}</td><td class="n">${inr(T.rev-T.comm-T.exp)}</td></tr>
-  <tr><td>Daily average</td><td class="n">${(T.occ/dim).toFixed(1)}</td><td></td><td></td><td></td><td class="n">${inr(T.rev/dim)}</td><td class="n">${inr(T.comm/dim)}</td><td class="n">${inr(T.exp/dim)}</td><td class="n">${inr((T.rev-T.comm-T.exp)/dim)}</td></tr></tfoot></table></div></section>`;
+  <div class="tbl"><table><thead><tr><th>Date</th><th class="n">Occupied</th><th>Guests</th><th class="n">In</th><th class="n">Out</th><th class="n">Room revenue</th><th class="n">Commission</th><th class="n">Tax</th><th class="n">Expenses</th><th class="n">Net</th></tr></thead>
+  <tbody>${rows}</tbody><tfoot><tr><td>Month total</td><td class="n">${T.occ} nights</td><td></td><td class="n">${T.ins}</td><td class="n">${T.outs}</td><td class="n">${inr(T.rev)}</td><td class="n">${inr(T.comm)}</td><td class="n">${inr(T.tax)}</td><td class="n">${inr(T.exp)}</td><td class="n">${inr(T.rev-T.comm-T.tax-T.exp)}</td></tr>
+  <tr><td>Daily average</td><td class="n">${(T.occ/dim).toFixed(1)}</td><td></td><td></td><td></td><td class="n">${inr(T.rev/dim)}</td><td class="n">${inr(T.comm/dim)}</td><td class="n">${inr(T.tax/dim)}</td><td class="n">${inr(T.exp/dim)}</td><td class="n">${inr((T.rev-T.comm-T.tax-T.exp)/dim)}</td></tr></tfoot></table></div></section>`;
 }
 
 function vExpenses(){
@@ -564,10 +569,13 @@ function vSetup(){
       <label class="f">Base rate / night (₹)<input id="uRate" type="number" min="0"></label>
       <div class="wide"><button class="pri" type="submit">Add unit</button></div>
     </form></section>
-  <section class="panel sec"><h3>Channel commission</h3>
+  <section class="panel sec"><h3>Commission &amp; tax</h3>
     <p class="small muted">Default commission % applied when a booking has no commission amount of its own. Check your actual contract rate.</p>
     <form id="commForm" class="form">${CHANNELS.map(c=>`<label class="f"><span class="row" style="gap:6px"><span class="dot" style="background:var(${c.color})"></span>${c.key}</span><input type="number" step="0.1" min="0" max="100" data-comm="${esc(c.key)}" value="${commPct(c.key)}"></label>`).join("")}
-    <div class="wide"><button class="pri" type="submit">Save commission rates</button></div></form>
+    <h3 class="wide" style="margin-top:8px">Tax withheld from payouts (%)</h3>
+    <p class="small muted wide" style="margin:0">Airbnb withholds 5% income tax from payouts when it has no tax info for you. Set 0 for a site that pays you in full.</p>
+    ${CHANNELS.map(c=>`<label class="f">${c.key}<input type="number" step="0.1" min="0" max="100" data-tds="${esc(c.key)}" value="${taxPct(c.key)}"></label>`).join("")}
+    <div class="wide"><button class="pri" type="submit">Save rates</button></div></form>
   </section></div>`;
 }
 
@@ -595,6 +603,7 @@ function openBooking(id){
       <label class="f">Total amount (₹)<input id="bTotal" type="number" min="0" step="1" value="${esc(d.total??"")}"></label>
       <label class="f">Commission % <input id="bCommPct" type="number" min="0" max="100" step="0.1" placeholder="${commPct(d.channel)} (default)" value="${esc(d.commissionPct??"")}"></label>
       <label class="f">Commission amount (₹)<input id="bCommAmt" type="number" min="0" step="1" placeholder="from %" value="${esc(d.commissionAmt??"")}"></label>
+      <label class="f">Tax withheld (₹)<input id="bTax" type="number" min="0" step="0.01" placeholder="${taxPct(d.channel)}% (default)" value="${esc(d.taxWithheld??"")}"></label>
       <label class="f">Amount received (₹)<input id="bPaid" type="number" min="0" step="1" value="${esc(d.paid??0)}"></label>
       <label class="f wide">Notes<textarea id="bNotes" rows="2">${esc(d.notes||"")}</textarea></label>
     </div>
@@ -606,11 +615,11 @@ function openBooking(id){
   const F = id => document.getElementById(id);
   const cur = () => ({guest:F("bGuest").value.trim(), phone:F("bPhone").value.trim(), guests:F("bPax").value, channel:F("bCh").value, ref:F("bRef").value.trim(), unitId:F("bUnit").value,
     checkIn:F("bIn").value, checkOut:F("bOut").value, status:F("bSt").value, total:Number(F("bTotal").value)||0,
-    commissionPct:F("bCommPct").value===""?null:Number(F("bCommPct").value), commissionAmt:F("bCommAmt").value===""?null:Number(F("bCommAmt").value), paid:Number(F("bPaid").value)||0, notes:F("bNotes").value.trim()});
+    commissionPct:F("bCommPct").value===""?null:Number(F("bCommPct").value), commissionAmt:F("bCommAmt").value===""?null:Number(F("bCommAmt").value), taxWithheld:F("bTax").value===""?null:Number(F("bTax").value), paid:Number(F("bPaid").value)||0, notes:F("bNotes").value.trim()});
   const syncRate = () => { const c=cur(), n=nightsOf(c); F("bRate").value = n && c.total ? Math.round(c.total/n) : (F("bRate").value||""); };
   const summary = () => {
     const c = cur(), n = nightsOf(c);
-    F("bSum").innerHTML = n>0 ? `<b>${n} night${n>1?"s":""}</b> · ${inr(perNight(c))} per night · total ${inr(c.total)} · commission ${inr(commission(c))} · <b>net ${inr(net(c))}</b> · balance due ${inr(balance(c))}` : `<span style="color:var(--bad)">Check-out must be after check-in.</span>`;
+    F("bSum").innerHTML = n>0 ? `<b>${n} night${n>1?"s":""}</b> · ${inr(perNight(c))} per night · total ${inr(c.total)} · commission ${inr(commission(c))} · tax ${inr(tax(c))} · <b>net ${inr(net(c))}</b> · balance due ${inr(balance(c))}` : `<span style="color:var(--bad)">Check-out must be after check-in.</span>`;
     const clash = n>0 && c.unitId && live(c) && S.bookings.find(x=>x.id!==id && live(x) && x.unitId===c.unitId && x.checkIn<c.checkOut && x.checkOut>c.checkIn);
     F("bWarn").innerHTML = clash ? `<div class="warnbox">Overlaps with ${esc(clash.guest)} (${esc(clash.channel)}, ${fmtD(clash.checkIn)}–${fmtD(clash.checkOut)}) in the same unit. Possible double booking.</div>` : "";
   };
@@ -619,8 +628,8 @@ function openBooking(id){
   F("bRate").addEventListener("input", ()=>{ const n=nightsOf(cur()); if(n) F("bTotal").value = Math.round((Number(F("bRate").value)||0)*n); summary(); });
   F("bTotal").addEventListener("input", ()=>{ syncRate(); summary(); });
   ["bIn","bOut"].forEach(k=>F(k).addEventListener("change", ()=>{ const n=nightsOf(cur()); if(n && F("bRate").value) F("bTotal").value=Math.round(Number(F("bRate").value)*n); summary(); }));
-  ["bCh","bUnit","bSt","bCommPct","bCommAmt","bPaid"].forEach(k=>F(k).addEventListener("input", summary));
-  F("bCh").addEventListener("change", ()=>{ F("bCommPct").placeholder = commPct(F("bCh").value)+" (default)"; summary(); });
+  ["bCh","bUnit","bSt","bCommPct","bCommAmt","bTax","bPaid"].forEach(k=>F(k).addEventListener("input", summary));
+  F("bCh").addEventListener("change", ()=>{ F("bCommPct").placeholder = commPct(F("bCh").value)+" (default)"; F("bTax").placeholder = taxPct(F("bCh").value)+"% (default)"; summary(); });
   const close = () => { root.innerHTML = ""; };
   F("bkClose").onclick = close; F("bkCancel").onclick = close;
   F("ov").addEventListener("click", e => { if(e.target.id==="ov") close(); });
@@ -634,6 +643,7 @@ function openBooking(id){
     if(b && Number(c.total) !== Number(b.total)) data.amountSource = "manual";
     if(data.commissionPct==null) delete data.commissionPct;
     if(data.commissionAmt==null) delete data.commissionAmt;
+    if(data.taxWithheld==null) delete data.taxWithheld;
     const newId = b ? b.id : (c.ref ? safeId(c.channel+"-"+c.ref) : "bk-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
     if(await save("bookings", newId, data)){ close(); toast(b?"Booking saved":"Booking added"); }
   });
@@ -677,7 +687,8 @@ function bind(){
     $("#commForm").addEventListener("submit", async e=>{
       e.preventDefault();
       const commission = {}; document.querySelectorAll("[data-comm]").forEach(i=>commission[i.dataset.comm]=Number(i.value)||0);
-      if(await save("config","main",{...S.settings, commission})) toast("Commission rates saved");
+      const tds = {}; document.querySelectorAll("[data-tds]").forEach(i=>tds[i.dataset.tds]=Number(i.value)||0);
+      if(await save("config","main",{...S.settings, commission, tds})) toast("Rates saved");
     });
   }
   if(view==="sync"){
