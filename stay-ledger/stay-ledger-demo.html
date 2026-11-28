@@ -35,7 +35,7 @@ nav.tabs a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
 main{padding-block:20px 60px;display:grid;gap:20px}
 h2{font-family:var(--f-head);font-weight:600;font-size:18px;margin:0;text-wrap:balance}
 h3{font-family:var(--f-head);font-weight:600;font-size:15px;margin:0}
-.sec{display:grid;gap:12px;min-width:0}
+.sec{display:grid;gap:12px;min-width:0;align-content:start}
 .sechead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
@@ -110,6 +110,7 @@ label.f{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
         <b id="mLabel"></b>
         <button class="icon" id="mNext" aria-label="Next month">›</button>
         <button id="mToday">This month</button>
+        <button id="pdfBtn" hidden>Download PDF</button>
         <button class="pri" id="addBk">+ Booking</button>
       </div>
     </div>
@@ -125,6 +126,8 @@ label.f{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
     </nav>
   </div>
 </header>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <div class="wrap" id="demoRibbon" hidden><div class="panel" style="margin-top:16px;border-color:var(--accent);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><span><b>Demo ledger.</b> Every guest, booking and amount here is sample data, shown to explain how the ledger works.</span><span class="pill">Sample data</span></div></div>
 <div class="wrap"><main id="main"><div class="empty">Loading your bookings…</div></main></div>
 <div id="ovRoot"></div>
@@ -178,6 +181,9 @@ const taxPct = k => { const v = S.settings?.tds?.[k]; return v==null ? (TDS_DEFA
 const tax = b => b.taxWithheld!=null && b.taxWithheld!=="" ? Number(b.taxWithheld)||0 : total(b)*taxPct(b.channel)/100;
 const net = b => total(b) - commission(b) - tax(b);
 const perNight = b => { const n=nightsOf(b); return n ? total(b)/n : 0; };
+const payout = b => net(b);
+// Airbnb releases a payout about a day after check-in; its earnings page groups money by that date.
+const payoutDate = b => b.channel==="Airbnb" ? addDays(b.checkIn,1) : b.checkIn;
 const balance = b => total(b) - (Number(b.paid)||0);
 const safeId = s => String(s).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120);
 function ago(t){ const m=Math.round((Date.now()-new Date(t).getTime())/60000); if(isNaN(m)) return "—"; if(m<1) return "just now"; if(m<60) return m+" min ago"; const h=Math.round(m/60); if(h<48) return h+" h ago"; return Math.round(h/24)+" days ago"; }
@@ -294,7 +300,10 @@ function monthStats(){
   const exp = monthExpenses().reduce((s,e)=>s+(Number(e.amount)||0),0);
   const cap = Math.max(1,S.units.length)*dim;
   const outstanding = S.bookings.filter(live).reduce((s,b)=>s+Math.max(0,balance(b)),0);
-  return {nights, rev, comm, tax:tx, net:rev-comm-tx, exp, profit:rev-comm-tx-exp, occ:nights/cap, adr: nights? rev/nights : 0, byCh, count:bs.length, cap, outstanding, cancelled: monthBookings().filter(b=>!live(b)).length};
+  const f2=monthStart(), t2=monthEnd();
+  const abPay = S.bookings.filter(b=>live(b) && b.channel==="Airbnb" && payoutDate(b)>=f2 && payoutDate(b)<t2);
+  const abPayout = abPay.reduce((s,b)=>s+payout(b),0);
+  return {abPayout, abPayCount:abPay.length, nights, rev, comm, tax:tx, net:rev-comm-tx, exp, profit:rev-comm-tx-exp, occ:nights/cap, adr: nights? rev/nights : 0, byCh, count:bs.length, cap, outstanding, cancelled: monthBookings().filter(b=>!live(b)).length};
 }
 
 // ---------- views ----------
@@ -322,6 +331,7 @@ function vOverview(){
       <div class="kpi"><span class="lab">Room revenue</span><span class="val">${inr(st.rev)}</span><span class="sub">${st.count} stays${st.cancelled?` · ${st.cancelled} cancelled`:""}</span></div>
       <div class="kpi"><span class="lab">Avg rate / night</span><span class="val">${inr(st.adr)}</span><span class="sub">revenue ÷ nights sold</span></div>
       <div class="kpi"><span class="lab">OTA commission</span><span class="val">${inr(st.comm)}</span><span class="sub">${st.rev?(st.comm/st.rev*100).toFixed(1):0}% of revenue</span></div>
+      <div class="kpi"><span class="lab">Airbnb payouts this month</span><span class="val">${inr(st.abPayout)}</span><span class="sub">${st.abPayCount} payouts · by payout date, as on Airbnb</span></div>
       <div class="kpi"><span class="lab">Tax withheld (TDS)</span><span class="val">${inr(st.tax)}</span><span class="sub">deducted from OTA payouts</span></div>
       <div class="kpi"><span class="lab">Expenses</span><span class="val">${inr(st.exp)}</span><span class="sub">${inr(st.exp/daysInMonth())} per day</span></div>
       <div class="kpi"><span class="lab">Balance due</span><span class="val" style="color:${st.outstanding>0?"var(--warn)":"inherit"}">${inr(st.outstanding)}</span><span class="sub">all unpaid bookings</span></div>
@@ -337,7 +347,7 @@ function vOverview(){
     ${chRows ? `<div class="tbl"><table><thead><tr><th>Channel</th><th class="n">Stays</th><th class="n">Nights</th><th class="n">Revenue</th><th class="n">Commission</th><th class="n">Tax withheld</th><th class="n">Net to you</th><th class="n">Avg / night</th></tr></thead><tbody>${chRows}</tbody>
     <tfoot><tr><td>Total</td><td class="n">${st.count}</td><td class="n">${st.nights}</td><td class="n">${inr(st.rev)}</td><td class="n">${inr(st.comm)}</td><td class="n">${inr(st.tax)}</td><td class="n">${inr(st.net)}</td><td class="n">${inr(st.adr)}</td></tr></tfoot></table></div>`
     : `<div class="panel empty">No stays this month. Add a booking with <b>+ Booking</b> or import a CSV from your extranet.</div>`}
-    <p class="small muted">Revenue for stays that cross a month boundary is split by nights, so each month only counts the nights inside it.</p>
+    <p class="small muted">This ledger counts each night in the month it was stayed, so a stay that crosses a month boundary is split by nights. Airbnb's earnings page instead groups payouts by the date it sends them (about a day after check-in, after its fee and the 5% tax), which is why its monthly figure matches "Airbnb payouts this month" rather than room revenue.</p>
   </section>`;
 }
 
@@ -578,6 +588,107 @@ function vSetup(){
     <div class="wide"><button class="pri" type="submit">Save rates</button></div></form>
   </section></div>`;
 }
+
+// ---------- PDF report ----------
+const nm = n => (Math.round((Number(n)||0)*100)/100).toLocaleString("en-IN",{minimumFractionDigits:2, maximumFractionDigits:2});
+const rs = n => "Rs " + (Math.round((Number(n)||0)*100)/100).toLocaleString("en-IN",{minimumFractionDigits:2, maximumFractionDigits:2});
+function buildReport(){
+  const J = window.jspdf?.jsPDF; if(!J) throw new Error("PDF library did not load");
+  const doc = new J({unit:"pt", format:"a4"});
+  const W = doc.internal.pageSize.getWidth(), M = 40;
+  const ink=[21,48,43], teal=[31,92,82], amber=[217,138,20], mute=[91,114,109], line=[213,222,219], sunk=[234,239,237];
+  const st = monthStats(), f = monthStart(), t = monthEnd(), dim = daysInMonth();
+  const monthName = new Date(Date.UTC(ym.y,ym.m,1)).toLocaleDateString("en-IN",{month:"long",year:"numeric",timeZone:"UTC"});
+  const prop = [...new Set(S.units.map(u=>u.property||u.name))].join(", ") || "Service apartments";
+  // header band
+  doc.setFillColor(...teal); doc.rect(0,0,W,86,"F");
+  doc.setFillColor(...amber); doc.rect(0,86,W,4,"F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(20);
+  doc.text((DEMO?"[DEMO] ":"")+prop, M, 40);
+  doc.setFont("helvetica","normal"); doc.setFontSize(11);
+  doc.text("Booking ledger · "+monthName, M, 60);
+  doc.setFontSize(9); doc.text("Generated "+new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}), W-M, 60, {align:"right"});
+  if(DEMO){ doc.setTextColor(...amber); doc.setFontSize(9); doc.text("Sample data for demonstration only", W-M, 40, {align:"right"}); }
+  // KPI grid
+  const kpis = [
+    ["Net profit", rs(st.profit), "after fees, tax & expenses"],
+    ["Occupancy", (st.occ*100).toFixed(0)+"%", st.nights+" of "+st.cap+" unit-nights"],
+    ["Room revenue", rs(st.rev), st.count+" stays"],
+    ["Avg rate / night", rs(st.adr), "revenue / nights sold"],
+    ["OTA commission", rs(st.comm), (st.rev?(st.comm/st.rev*100).toFixed(1):0)+"% of revenue"],
+    ["Tax withheld (TDS)", rs(st.tax), "deducted from payouts"],
+    ["Net to you", rs(st.net), "revenue - commission - tax"],
+    ["Airbnb payouts", rs(st.abPayout), st.abPayCount+" payouts dated this month"],
+    ["Expenses", rs(st.exp), rs(st.exp/dim)+" per day"],
+  ];
+  const cw = (W-2*M-2*10)/3, ch = 54; let y = 110;
+  kpis.forEach((k,i)=>{
+    const x = M + (i%3)*(cw+10), yy = y + Math.floor(i/3)*(ch+10);
+    if(i===0){ doc.setFillColor(...teal); } else { doc.setFillColor(...sunk); }
+    doc.roundedRect(x,yy,cw,ch,5,5,"F");
+    doc.setTextColor(...(i===0?[255,255,255]:mute)); doc.setFontSize(7.5); doc.setFont("helvetica","bold"); doc.text(k[0].toUpperCase(), x+10, yy+15);
+    doc.setTextColor(...(i===0?[255,255,255]:ink)); doc.setFontSize(14); doc.text(k[1], x+10, yy+34);
+    doc.setTextColor(...(i===0?[220,235,230]:mute)); doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text(k[2], x+10, yy+47);
+  });
+  y += 3*(ch+10) + 6;
+  doc.setFontSize(8); doc.setTextColor(...mute);
+  const note = doc.splitTextToSize("Room revenue counts each night in the month it was stayed (stays crossing a month are split by nights). Airbnb's earnings page groups payouts by the date they are sent, about a day after check-in, after its service fee and the 5% income tax withheld; that figure is shown as 'Airbnb payouts'.", W-2*M);
+  doc.text(note, M, y); y += note.length*10 + 8;
+  const sec = (title) => { if(y > 740){ doc.addPage(); y = 50; } doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(...ink); doc.text(title, M, y); y += 8; };
+  const table = (head, body, foot, opts={}) => {
+    doc.autoTable({startY:y, head:[head], body, foot: foot?[foot]:undefined, margin:{left:M,right:M}, theme:"grid",
+      styles:{fontSize:7.5, cellPadding:3.5, overflow:"linebreak", lineColor:line, lineWidth:0.5, textColor:ink},
+      headStyles:{fillColor:teal, textColor:255, fontStyle:"bold"}, footStyles:{fillColor:sunk, textColor:ink, fontStyle:"bold"},
+      alternateRowStyles:{fillColor:[248,250,249]}, columnStyles:opts.cols||{}, showFoot:"lastPage"});
+    y = doc.lastAutoTable.finalY + 22;
+  };
+  const R = {halign:"right"};
+  // channel mix
+  sec("Channel mix");
+  const chRows = CHANNELS.filter(c=>st.byCh[c.key]).map(c=>{ const x=st.byCh[c.key]; return [c.key, x.bookings, x.nights, nm(x.rev), nm(x.comm), nm(x.tax), nm(x.rev-x.comm-x.tax), nm(x.nights?x.rev/x.nights:0)]; });
+  table(["Channel","Stays","Nights","Revenue (Rs)","Commission","Tax","Net to you","Avg/night"], chRows.length?chRows:[["No stays","","","","","","",""]],
+    ["Total", st.count, st.nights, nm(st.rev), nm(st.comm), nm(st.tax), nm(st.net), nm(st.adr)], {cols:{1:R,2:R,3:R,4:R,5:R,6:R,7:R}});
+  // bookings
+  sec("Bookings with nights in "+monthName);
+  const bs = monthBookings();
+  const bRows = bs.map(b=>[b.guest||"-", b.channel, b.ref||"", fmtD(b.checkIn), fmtD(b.checkOut), nightsOf(b), nm(perNight(b)), nm(total(b)), nm(commission(b)), nm(tax(b)), nm(payout(b)), b.status||"Confirmed"]);
+  const lv = bs.filter(live);
+  table(["Guest","Channel","Ref","In","Out","Nts","Rate/nt (Rs)","Total","Comm.","Tax","Payout","Status"], bRows.length?bRows:[["No bookings","","","","","","","","","","",""]],
+    ["Total (excl. cancelled)","","","","", lv.reduce((s,b)=>s+nightsOf(b),0), "", nm(lv.reduce((s,b)=>s+total(b),0)), nm(lv.reduce((s,b)=>s+commission(b),0)), nm(lv.reduce((s,b)=>s+tax(b),0)), nm(lv.reduce((s,b)=>s+payout(b),0)), ""],
+    {cols:{0:{cellWidth:74},2:{cellWidth:66},3:{cellWidth:34},4:{cellWidth:34},5:{halign:"right",cellWidth:22},6:R,7:R,8:R,9:R,10:R}});
+  // airbnb payouts
+  const ab = S.bookings.filter(b=>live(b) && b.channel==="Airbnb" && payoutDate(b)>=f && payoutDate(b)<t).sort((a,b)=>payoutDate(a)<payoutDate(b)?-1:1);
+  if(ab.length){ sec("Airbnb payouts dated "+monthName);
+    table(["Payout date","Guest","Ref","Stay","Total (Rs)","Airbnb fee","Tax","Payout"], ab.map(b=>[fmtD(payoutDate(b)), b.guest, b.ref||"", fmtD(b.checkIn)+" - "+fmtD(b.checkOut), nm(total(b)), nm(commission(b)), nm(tax(b)), nm(payout(b))]),
+      ["Total","","","", nm(ab.reduce((s,b)=>s+total(b),0)), nm(ab.reduce((s,b)=>s+commission(b),0)), nm(ab.reduce((s,b)=>s+tax(b),0)), nm(st.abPayout)], {cols:{4:R,5:R,6:R,7:R}}); }
+  // daily ledger
+  sec("Daily ledger");
+  const live2 = S.bookings.filter(live), ex = monthExpenses(); let T={o:0,r:0,c:0,x:0,e:0};
+  const dRows = [...Array(dim)].map((_,i)=>{ const d=addDays(f,i); const night=live2.filter(b=>b.checkIn<=d && b.checkOut>d);
+    const rv=night.reduce((s,b)=>s+perNight(b),0), cm=night.reduce((s,b)=>s+(nightsOf(b)?commission(b)/nightsOf(b):0),0), tx=night.reduce((s,b)=>s+(nightsOf(b)?tax(b)/nightsOf(b):0),0), e=ex.filter(x=>x.date===d).reduce((s,x)=>s+(Number(x.amount)||0),0);
+    T.o+=night.length; T.r+=rv; T.c+=cm; T.x+=tx; T.e+=e;
+    return [fmtD(d)+" "+new Date(toUTC(d)).toLocaleDateString("en-IN",{weekday:"short",timeZone:"UTC"}), night.length+"/"+Math.max(1,S.units.length), night.map(b=>(b.guest||"Guest").split(" ")[0]).join(", "), rv?nm(rv):"-", cm?nm(cm):"-", tx?nm(tx):"-", e?nm(e):"-", nm(rv-cm-tx-e)]; });
+  table(["Date","Occ.","Guests","Revenue (Rs)","Commission","Tax","Expenses","Net"], dRows, ["Month", T.o+" nights","", nm(T.r), nm(T.c), nm(T.x), nm(T.e), nm(T.r-T.c-T.x-T.e)], {cols:{1:R,3:R,4:R,5:R,6:R,7:R}});
+  // expenses
+  sec("Expenses");
+  table(["Date","Category","Unit","Note","Amount (Rs)"], ex.length? ex.slice().sort((a,b)=>a.date<b.date?-1:1).map(e=>[fmtD(e.date), e.category, e.unitId?unitName(e.unitId):"All", e.note||"", nm(e.amount)]) : [["No expenses recorded","","","",""]],
+    ["Total","","","", nm(T.e)], {cols:{4:R}});
+  // footer
+  const n = doc.internal.getNumberOfPages();
+  for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(...mute); doc.setFont("helvetica","normal");
+    doc.text((DEMO?"Stay Ledger demo · sample data":"Stay Ledger · "+prop)+" · "+monthName, M, 822); doc.text("Page "+i+" of "+n, W-M, 822, {align:"right"}); }
+  return {doc, filename:(DEMO?"stay-ledger-demo-":"stay-ledger-")+monthStart().slice(0,7)+".pdf"};
+}
+window.__buildReport = buildReport;
+(async () => {
+  let dl = null; try { dl = await window.claude?.use?.("downloads"); } catch(e){}
+  const btn = $("#pdfBtn"); if(!dl || !window.jspdf) return;
+  btn.hidden = false;
+  btn.onclick = async () => {
+    try { const {doc, filename} = buildReport(); await dl.save({filename, data: doc.output("arraybuffer")}); toast("PDF ready"); }
+    catch(e){ if(e?.code==="declined") return; toast(e?.code==="host_unavailable" ? "This app can't save files. Open the page in a browser to download." : "PDF not saved: "+(e?.message||e?.code)); }
+  };
+})();
 
 // ---------- booking editor ----------
 function openBooking(id){
