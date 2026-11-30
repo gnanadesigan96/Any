@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aura Grand Stay</title>
+<meta name="description" content="Aura Grand Stay: entire-home service apartments in Madurai, a short ride from Meenakshi Amman Temple and Madurai Junction, and in Chennai.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: full-bleed hero, then alternating stay panels, a city strip, amenities, house rules, contact, and the owner's PIN-locked ledger at the foot. */
+:root{
+  --night:#161a33; --night-2:#20264a; --brass:#c9973f; --brass-soft:#e8c88c; --kumkum:#a8233a;
+  --paper:#f7f6f1; --card:#ffffff; --line:#e2dfd6; --ink:#1d2030; --muted:#5d6275; --leaf:#24493b;
+  --on-night:#f4f1e8; --on-night-muted:#b9bdd4;
+  --f-display:"Marcellus","Iowan Old Style","Palatino Linotype",serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px; --gut:max(20px,env(safe-area-inset-left,0px)); --gut-r:max(20px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#11142a; --card:#1a1f3b; --line:#2c3256; --ink:#ecebe4; --muted:#a6aac4; --leaf:#7cc4a6; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11142a; --card:#1a1f3b; --line:#2c3256; --ink:#ecebe4; --muted:#a6aac4; --leaf:#7cc4a6; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;letter-spacing:.01em;text-wrap:balance;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-brass{background:var(--brass);color:#1b1407}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-dark{background:var(--night);color:var(--on-night)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--night)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(22,26,51,.92);backdrop-filter:blur(10px);color:var(--on-night)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-size:22px;letter-spacing:.04em}
+.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:8px 12px;text-decoration:none;color:var(--on-night-muted);font-size:14px;font-weight:500;border-radius:8px}
+.nav a:hover{color:var(--on-night)}
+.top .btn{padding:9px 18px;font-size:14px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid #3a4170;color:var(--on-night);border-radius:8px;padding:8px 12px;font:inherit;font-size:14px}
+@media (max-width:880px){.nav{display:none}.menu-btn{display:inline-flex}.top .btn{display:none}
+  .nav.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--night);padding:12px var(--gut-r) 18px var(--gut)}}
+
+/* hero */
+.hero{position:relative;color:var(--on-night);background:var(--night);overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,26,51,.95) 0%,rgba(22,26,51,.6) 55%,rgba(22,26,51,.2) 100%)}
+@media (max-width:700px){.hero::after{background:rgba(22,26,51,.82)}}
+.hero .wrap{position:relative;z-index:1;padding-block:110px 90px;display:grid;gap:26px}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.02;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--brass-soft)}
+.hero p.lead{max-width:52ch;font-size:clamp(16px,2vw,19px);color:var(--on-night-muted);margin:0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px;padding-top:24px;border-top:1px solid rgba(232,200,140,.25)}
+.facts div{display:grid}
+.facts b{font-family:var(--f-display);font-size:30px;font-weight:400;color:var(--brass-soft)}
+.facts span{font-size:13px;color:var(--on-night-muted);letter-spacing:.04em}
+.sample{position:absolute;right:12px;bottom:12px;z-index:2;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.45);color:#fff;padding:4px 8px;border-radius:6px}
+
+/* kolam divider: the dot-grid floor drawing seen at Tamil thresholds */
+.kolam{display:flex;justify-content:center;padding-block:8px;color:var(--brass)}
+.kolam svg{width:150px;height:30px}
+
+section.block{padding-block:88px}
+.sechead{display:grid;gap:12px;margin-bottom:40px;max-width:720px}
+.sechead h2{font-size:clamp(32px,4.4vw,50px);line-height:1.08}
+.sechead p{margin:0;color:var(--muted);font-size:17px}
+
+/* stays */
+.stays{display:grid;gap:44px}
+.stay{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stay:nth-child(even) .stay-media{order:2}
+.stay-media{position:relative;min-height:360px;background:var(--night-2)}
+.stay-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stay-media .thumbs{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;z-index:2}
+.stay-media .thumbs img{position:static;width:74px;height:52px;border-radius:8px;border:2px solid rgba(255,255,255,.85);object-fit:cover}
+.stay-body{padding:36px 38px;display:grid;gap:16px;align-content:start;min-width:0}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--brass) 16%,transparent);color:var(--ink)}
+.tag.tag-city{background:var(--night);color:var(--on-night)}
+.stay h3{font-size:32px;line-height:1.1}
+.stay p{margin:0;color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:4px 0 0;padding:0;list-style:none;font-size:14.5px}
+.specs li{display:flex;gap:10px;align-items:flex-start}
+.specs li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;transform:rotate(45deg);background:var(--brass)}
+.price{display:flex;align-items:baseline;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.price b{font-family:var(--f-display);font-size:34px;font-weight:400}
+.price span{color:var(--muted);font-size:14px}
+.stay .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.stay .btn-ghost{color:var(--ink)}
+@media (max-width:860px){.stay{grid-template-columns:1fr}.stay:nth-child(even) .stay-media{order:0}.stay-media{min-height:250px}.stay-body{padding:26px 22px}}
+@media (max-width:420px){.specs{grid-template-columns:1fr}}
+
+/* cities */
+.cities{background:var(--night);color:var(--on-night)}
+.cities .sechead p{color:var(--on-night-muted)}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.city{border:1px solid rgba(232,200,140,.25);border-radius:20px;padding:30px;display:grid;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+.city h3{font-size:30px;color:var(--brass-soft)}
+.city p{margin:0;color:var(--on-night-muted)}
+.city ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.city li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px dashed rgba(232,200,140,.2);font-size:15px}
+.city li span:last-child{color:var(--on-night-muted);text-align:right}
+
+/* amenities */
+.amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.am{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:8px}
+.am svg{width:28px;height:28px;color:var(--brass)}
+.am b{font-weight:600}
+.am span{color:var(--muted);font-size:14px}
+
+/* rules + gallery */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:4px}
+.rule{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border:0}
+.rule span:first-child{color:var(--muted)}
+.rule span:last-child{font-weight:600;text-align:right}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--night-2)}
+.gallery figure:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(0,0,0,.5);color:#fff;padding:3px 8px;border-radius:6px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.reach{display:grid;gap:14px;align-content:start}
+.reach .line{display:flex;gap:14px;align-items:center;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.reach .line b{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.reach .line span{font-weight:600;word-break:break-word}
+.reach svg{width:22px;height:22px;color:var(--brass);flex:none}
+form.enquiry{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.enquiry .full{grid-column:1/-1}
+@media (max-width:520px){form.enquiry{grid-template-columns:1fr}}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
+.note{font-size:13px;color:var(--muted);margin:0}
+
+/* owner's ledger */
+.owner{background:var(--night);color:var(--on-night)}
+.owner .wrap{padding-block:70px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.owner .wrap{grid-template-columns:1fr}}
+.owner h2{font-size:clamp(28px,3.6vw,40px)}
+.owner p{color:var(--on-night-muted);margin:0}
+.pinbox{background:var(--night-2);border:1px solid #333a68;border-radius:22px;padding:28px;display:grid;gap:18px;justify-items:center;max-width:380px;width:100%;justify-self:center}
+.dots{display:flex;gap:14px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--brass-soft);display:block;transition:background .15s}
+.dots i.on{background:var(--brass-soft)}
+.pinbox.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:12px}
+.pad button{height:56px;border-radius:14px;border:1px solid #3a4170;background:transparent;color:var(--on-night);font-family:var(--f-display);font-size:24px;cursor:pointer}
+.pad button:hover{background:rgba(255,255,255,.06)}
+.pad button.fn{font-family:var(--f-body);font-size:13px;color:var(--on-night-muted)}
+.pinmsg{min-height:20px;font-size:14px;color:var(--brass-soft);text-align:center}
+.unlocked{display:grid;gap:12px;width:100%}
+.ledger-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:var(--brass);color:#1b1407;text-decoration:none;font-weight:700}
+.ledger-link small{display:block;font-weight:500;opacity:.75}
+footer{background:#0e1124;color:var(--on-night-muted);font-size:14px}
+footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Aura Grand Stay home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L22 10 L19 10 L24 16 L20 16 L26 24 L6 24 L12 16 L8 16 L13 10 L10 10 Z" fill="#c9973f"/><rect x="5" y="25" width="22" height="3" rx="1" fill="#e8c88c"/></svg>
+      Aura Grand Stay
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#stays">Stays</a><a href="#cities">Madurai &amp; Chennai</a><a href="#amenities">Amenities</a><a href="#rules">House rules</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-brass" href="#contact">Book your stay</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-img" src="images/madurai-house-1.svg" alt="">
+    <span class="sample">Sample image</span>
+    <div class="wrap">
+      <span class="eyebrow">Service apartments · Madurai &amp; Chennai</span>
+      <h1>A whole home in the <em>temple city</em></h1>
+      <p class="lead">Private, entire-home stays for families and pilgrims. Close enough to Meenakshi Amman Temple to walk the evening crowds, far enough to sleep in quiet. And a city apartment in Chennai for work trips and long stays.</p>
+      <div class="ctas">
+        <a class="btn btn-brass" href="#stays">See the homes</a>
+        <a class="btn btn-ghost" id="heroWa" href="#contact">Chat on WhatsApp</a>
+      </div>
+      <div class="facts">
+        <div><b>3</b><span>entire homes</span></div>
+        <div><b>2</b><span>cities</span></div>
+        <div><b>12 PM</b><span>check-in</span></div>
+        <div><b>5★</b><span>recent Airbnb reviews</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stays">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="eyebrow">Our homes</span>
+        <h2>Three homes, each one yours alone</h2>
+        <p>No shared lobbies or front desks. You get the keys to the whole place, a kitchen to cook in, and a host a phone call away.</p>
+      </div>
+      <div class="stays" id="stayList"></div>
+    </div>
+  </section>
+
+  <div class="kolam" aria-hidden="true"><svg viewBox="0 0 150 30"><g fill="currentColor"><circle cx="15" cy="15" r="2.5"/><circle cx="45" cy="15" r="2.5"/><circle cx="75" cy="15" r="2.5"/><circle cx="105" cy="15" r="2.5"/><circle cx="135" cy="15" r="2.5"/></g><path d="M15 15 C30 0 30 0 45 15 S60 30 75 15 S90 0 105 15 S120 30 135 15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 15 C30 30 30 30 45 15 S60 0 75 15 S90 30 105 15 S120 0 135 15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+
+  <section class="block cities" id="cities">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="eyebrow">Where you'll stay</span>
+        <h2>Two cities, one host</h2>
+        <p>Pilgrimage, family functions, medical visits or business. We'll help you plan the trip around your stay.</p>
+      </div>
+      <div class="city-grid">
+        <article class="city">
+          <span class="eyebrow">Madurai · 2 homes</span>
+          <h3>The temple city</h3>
+          <p>Stay in town, close to Madurai Junction and Kovil Railway Station, with the gopurams of Meenakshi Amman Temple a short auto ride away.</p>
+          <ul>
+            <li><span>Meenakshi Amman Temple</span><span>Short auto ride</span></li>
+            <li><span>Madurai Junction railway station</span><span>Close by</span></li>
+            <li><span>Thirumalai Nayakkar Palace</span><span>In town</span></li>
+            <li><span>Madurai Airport</span><span>Taxi on request</span></li>
+          </ul>
+        </article>
+        <article class="city">
+          <span class="eyebrow">Chennai · 1 apartment</span>
+          <h3>The coastal capital</h3>
+          <p>A full apartment for city stays: business trips, hospital visits or a week by the sea, with your own kitchen and workspace.</p>
+          <ul>
+            <li><span>Marina Beach</span><span>By road</span></li>
+            <li><span>Chennai Central railway station</span><span>By road</span></li>
+            <li><span>Chennai Airport</span><span>Taxi on request</span></li>
+            <li><span>Long stays</span><span>Weekly rates on request</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="amenities">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="eyebrow">Amenities</span>
+        <h2>Everything a family needs</h2>
+        <p>What you can expect in every home. Ask us about anything specific before you book.</p>
+      </div>
+      <div class="amen" id="amenList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="rules" style="padding-top:0">
+    <div class="wrap split">
+      <div class="rules">
+        <span class="eyebrow">House rules</span>
+        <h2 style="font-size:32px;margin:6px 0 10px">Simple and clear</h2>
+        <div id="ruleList"></div>
+      </div>
+      <div class="gallery">
+        <figure><img src="images/interior-living.svg" alt="Living room (sample illustration)"><figcaption>Living room · sample</figcaption></figure>
+        <figure><img src="images/interior-bedroom.svg" alt="Bedroom (sample illustration)"><figcaption>Bedroom · sample</figcaption></figure>
+        <figure><img src="images/madurai-house-2.svg" alt="Madurai House II (sample illustration)"><figcaption>Madurai · sample</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="eyebrow">Book your stay</span>
+        <h2>Tell us your dates</h2>
+        <p>Send an enquiry on WhatsApp and we'll confirm availability and the best rate, usually within the hour.</p>
+      </div>
+      <div class="contact">
+        <div class="reach" id="reach"></div>
+        <form class="enquiry" id="enquiry">
+          <label class="f">Your name<input id="qName" required autocomplete="name"></label>
+          <label class="f">Phone<input id="qPhone" type="tel" autocomplete="tel"></label>
+          <label class="f full">Home<select id="qHome"></select></label>
+          <label class="f">Check-in<input id="qIn" type="date" required></label>
+          <label class="f">Check-out<input id="qOut" type="date" required></label>
+          <label class="f">Guests<select id="qGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+          <label class="f">Purpose<select id="qWhy"><option>Temple visit</option><option>Family function</option><option>Medical visit</option><option>Business</option><option>Holiday</option><option>Other</option></select></label>
+          <label class="f full">Anything else<textarea id="qNote" rows="3" placeholder="Arrival time, children, parking…"></textarea></label>
+          <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button class="btn btn-brass" type="submit">Send on WhatsApp</button>
+            <p class="note">Opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="owner" id="owner">
+  <div class="wrap">
+    <div style="display:grid;gap:14px">
+      <span class="eyebrow">For the owner and managers</span>
+      <h2>Booking ledger</h2>
+      <p>Enter your 4-digit PIN to open the ledger for your city. Each ledger also asks you to sign in, so the PIN alone never reveals any bookings or amounts.</p>
+    </div>
+    <div class="pinbox" id="pinbox">
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="pinmsg" id="pinmsg" role="status" aria-live="polite">Enter PIN</div>
+      <div class="pad" id="pad"></div>
+      <div class="unlocked" id="unlocked" hidden></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Aura Grand Stay · auragrandstay.in</span>
+    <span>Madurai · Chennai · Tamil Nadu, India</span>
+  </div>
+</footer>
+
+<script>
+/* ======== EDIT YOUR DETAILS HERE ======== */
+const SITE = {
+  phone: "+91 00000 00000",          // TODO: your phone number
+  whatsapp: "910000000000",          // TODO: WhatsApp number, digits only with country code
+  email: "auragrandstay@gmail.com",
+  homes: [
+    { id:"madurai-1", city:"Madurai", name:"Aura Grand Stay · Kovil", type:"Entire home",
+      img:"images/madurai-house-1.svg", thumbs:["images/interior-living.svg","images/interior-bedroom.svg"],
+      text:"Our first Madurai home, in town near Kovil Railway Station. Families travelling to Meenakshi Amman Temple love that it's close to the temple without the traffic and noise.",
+      specs:["Up to 4 guests","Entire home, private entrance","Near Kovil Railway Station","Check-in 12 PM · Check-out 11 AM"],
+      price:"₹3,500", per:"/ night onwards",
+      airbnb:"https://www.airbnb.co.in/rooms/1718807427353606488" },
+    { id:"madurai-2", city:"Madurai", name:"Madurai House II", type:"Entire home",
+      img:"images/madurai-house-2.svg", thumbs:["images/interior-bedroom.svg"],
+      text:"Our second home in Madurai: a whole house for larger families and longer stays, with space to cook, rest and gather after temple visits.",
+      specs:["Families & groups","Entire home","Kitchen","Long-stay friendly"],
+      price:"On request", per:"" , airbnb:"" },
+    { id:"chennai-1", city:"Chennai", name:"Chennai Apartment", type:"Entire apartment",
+      img:"images/chennai-apartment.svg", thumbs:["images/interior-living.svg"],
+      text:"A complete apartment in Chennai for business trips, hospital visits and city breaks. Your own living room, kitchen and a quiet place to work.",
+      specs:["Entire apartment","Workspace","Kitchen","Weekly stays welcome"],
+      price:"On request", per:"", airbnb:"" },
+  ],
+  amenities: [ // TODO: confirm each line matches your homes
+    ["Entire home","No sharing with other guests","home"],
+    ["Air-conditioned bedrooms","Sleep well through Madurai summers","snow"],
+    ["Wi-Fi","Stay connected for work and calls","wifi"],
+    ["Kitchen","Cook your own meals, or order in","pot"],
+    ["Hot water","Ready for early temple mornings","drop"],
+    ["Fresh linen & towels","Cleaned and changed between guests","bed"],
+    ["Parking on request","Tell us if you're driving","car"],
+    ["Local help","Autos, taxis and temple timings","phone"],
+  ],
+  rules: [
+    ["Check-in","12:00 PM"],["Check-out","11:00 AM"],["Smoking","Not inside the home"],
+    ["Parties & events","Ask us first"],["ID","Government photo ID for every adult"],["Cancellation","As per the booking platform's policy"],
+  ],
+  // Ledger PINs are stored only as SHA-256 hashes of "auragrandstay:" + PIN. Change them with set_pins.py.
+  ledger: {
+    master:  { hash:"2104515ae42f3659d4664011e5f072c4373b5740424d2d7d35d446f09f46d5d3", cities:["Madurai","Chennai"] },
+    madurai: { hash:"14beca294897ef7f75faabd3e5dc227ad850d4bf111b5d4330c1add65c3df106", cities:["Madurai"] },
+    chennai: { hash:"8287188d61dbaa1e275e01a70bf96b8700e42c9b749ddf1b616ec2e557943cec", cities:["Chennai"] },
+  },
+  ledgerLinks: {
+    Madurai: "https://claude.ai/artifact/HquWv3Rxs9oFPyFGJFmxBN",
+    Chennai: "https://claude.ai/artifact/XXpzh8nSjG9nU7JbvZGctK",
+  },
+};
+/* ======================================== */
+
+const $ = s => document.querySelector(s);
+const el = (tag, attrs={}, kids=[]) => { const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs)){ if(k==="text") e.textContent=v; else if(k==="html") e.innerHTML=v; else e.setAttribute(k,v);} kids.forEach(k=>k&&e.appendChild(k)); return e; };
+const waLink = text => "https://wa.me/" + SITE.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+$("#yr").textContent = new Date().getFullYear();
+$("#heroWa").href = waLink("Hi Aura Grand Stay, I'd like to check availability.");
+$("#heroWa").target = "_blank"; $("#heroWa").rel = "noopener";
+
+// menu
+$("#menuBtn").addEventListener("click", () => { const n=$("#nav"); const open=n.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", open); });
+$("#nav").addEventListener("click", e => { if(e.target.tagName==="A"){ $("#nav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", false);} });
+
+// stays
+SITE.homes.forEach((h,i) => {
+  const media = el("div",{class:"stay-media"},[el("img",{src:h.img,alt:h.name+" (sample illustration)",loading:i?"lazy":"eager"}), el("span",{class:"sample",text:"Sample image"})]);
+  if(h.thumbs?.length){ const t=el("div",{class:"thumbs"}); h.thumbs.forEach(s=>t.appendChild(el("img",{src:s,alt:"",loading:"lazy"}))); media.appendChild(t); }
+  const ctas = el("div",{class:"ctas"});
+  ctas.appendChild(el("a",{class:"btn btn-brass",href:waLink("Hi, I'd like to book "+h.name+" ("+h.city+"). My dates are: "),target:"_blank",rel:"noopener",text:"Enquire on WhatsApp"}));
+  if(h.airbnb) ctas.appendChild(el("a",{class:"btn btn-ghost",href:h.airbnb,target:"_blank",rel:"noopener",text:"View on Airbnb"}));
+  const specs = el("ul",{class:"specs"}); h.specs.forEach(s=>specs.appendChild(el("li",{text:s})));
+  const price = el("div",{class:"price"},[el("b",{text:h.price}), el("span",{text:h.per||"best rate on enquiry"})]);
+  const body = el("div",{class:"stay-body"},[
+    el("div",{class:"tagrow"},[el("span",{class:"tag tag-city",text:h.city}), el("span",{class:"tag",text:h.type})]),
+    el("h3",{text:h.name}), el("p",{text:h.text}), specs, price, ctas]);
+  $("#stayList").appendChild(el("article",{class:"stay",id:h.id},[media, body]));
+  $("#qHome").appendChild(el("option",{value:h.name,text:h.name+" · "+h.city}));
+});
+
+// amenities
+const ICONS = {
+  home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
+  wifi:'<path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',
+  pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/>',
+  drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>', bed:'<path d="M3 18V8M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6M7 11h.01"/>',
+  car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1M17 19v1"/>', phone:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+};
+SITE.amenities.forEach(([t,s,ic]) => $("#amenList").appendChild(el("div",{class:"am"},[
+  el("span",{html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[ic]||"")+'</svg>'}),
+  el("b",{text:t}), el("span",{text:s})])));
+SITE.rules.forEach(([a,b]) => $("#ruleList").appendChild(el("div",{class:"rule"},[el("span",{text:a}), el("span",{text:b})])));
+
+// contact
+const ic = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+[["WhatsApp", SITE.phone, waLink("Hi Aura Grand Stay, I'd like to check availability."), ICONS.phone],
+ ["Call", SITE.phone, "tel:"+SITE.phone.replace(/\s/g,""), ICONS.phone],
+ ["Email", SITE.email, "mailto:"+SITE.email, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']
+].forEach(([lab,val,href,icon]) => {
+  const a = el("a",{class:"line",href,target:href.startsWith("http")?"_blank":"_self",rel:"noopener",style:"text-decoration:none"},[el("span",{html:ic(icon)}), el("div",{},[el("b",{text:lab}), el("span",{text:val})])]);
+  $("#reach").appendChild(a);
+});
+const today = new Date(); const iso = d => d.toISOString().slice(0,10);
+$("#qIn").min = iso(today); $("#qOut").min = iso(today);
+$("#qIn").addEventListener("change", () => { const d=new Date($("#qIn").value); d.setDate(d.getDate()+1); $("#qOut").min = iso(d); if(!$("#qOut").value || $("#qOut").value <= $("#qIn").value) $("#qOut").value = iso(d); });
+$("#enquiry").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = `Hi Aura Grand Stay, I'd like to book.\nName: ${$("#qName").value}\nPhone: ${$("#qPhone").value}\nHome: ${$("#qHome").value}\nDates: ${$("#qIn").value} to ${$("#qOut").value}\nGuests: ${$("#qGuests").value}\nPurpose: ${$("#qWhy").value}\n${$("#qNote").value}`;
+  const a = el("a",{href:waLink(msg),target:"_blank",rel:"noopener"}); document.body.appendChild(a); a.click(); a.remove();
+});
+
+// owner PIN pad
+(() => {
+  let pin = "", busy = false;
+  const LOCK_KEY = "ags-pin-lock", MAX = 5, LOCK_MS = 5*60*1000;
+  const store = { get(){ try{ return JSON.parse(localStorage.getItem(LOCK_KEY)||"{}"); }catch(e){ return {}; } }, set(v){ try{ localStorage.setItem(LOCK_KEY, JSON.stringify(v)); }catch(e){} } };
+  const dots = [...document.querySelectorAll("#dots i")], msg = $("#pinmsg"), pad = $("#pad"), box = $("#pinbox");
+  const draw = () => dots.forEach((d,i)=>d.classList.toggle("on", i < pin.length));
+  const lockedFor = () => { const s=store.get(); return s.until && s.until > Date.now() ? Math.ceil((s.until-Date.now())/1000) : 0; };
+  async function sha(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+  async function check(){
+    busy = true;
+    if(!window.crypto?.subtle){ msg.textContent = "Open this site over https to use the PIN."; busy=false; return; }
+    const h = await sha("auragrandstay:" + pin);
+    const hit = Object.values(SITE.ledger).find(x => x.hash === h);
+    if(hit){ store.set({}); unlock(hit.cities); }
+    else {
+      const s = store.get(); s.fails = (s.fails||0) + 1; if(s.fails >= MAX){ s.until = Date.now()+LOCK_MS; s.fails = 0; } store.set(s);
+      box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+      const wait = lockedFor(); msg.textContent = wait ? `Too many tries. Wait ${Math.ceil(wait/60)} min.` : "Wrong PIN. Try again.";
+      pin = ""; draw();
+    }
+    busy = false;
+  }
+  function unlock(cities){
+    pad.hidden = true; $("#dots").hidden = true;
+    msg.textContent = cities.length > 1 ? "Unlocked · all cities" : "Unlocked · " + cities[0];
+    const u = $("#unlocked"); u.innerHTML = ""; u.hidden = false;
+    cities.forEach(c => u.appendChild(el("a",{class:"ledger-link",href:SITE.ledgerLinks[c],target:"_blank",rel:"noopener"},[
+      el("span",{},[document.createTextNode(c+" ledger"), el("small",{text:"Opens in claude.ai · sign-in required"})]), el("span",{text:"→"})])));
+    const lock = el("button",{class:"btn btn-ghost",type:"button",style:"justify-self:center;color:var(--on-night-muted)",text:"Lock"});
+    lock.onclick = () => { u.hidden = true; pad.hidden = false; $("#dots").hidden = false; pin=""; draw(); msg.textContent = "Enter PIN"; };
+    u.appendChild(lock);
+  }
+  function press(k){
+    if(busy) return;
+    const wait = lockedFor(); if(wait){ msg.textContent = `Too many tries. Wait ${Math.ceil(wait/60)} min.`; return; }
+    if(k === "del"){ pin = pin.slice(0,-1); draw(); return; }
+    if(k === "clr"){ pin = ""; draw(); return; }
+    if(pin.length >= 4) return;
+    pin += k; draw(); msg.textContent = "Enter PIN";
+    if(pin.length === 4) check();
+  }
+  ["1","2","3","4","5","6","7","8","9","clr","0","del"].forEach(k => {
+    const b = el("button",{type:"button",class:k.length>1?"fn":"","aria-label":k==="del"?"Delete":k==="clr"?"Clear":k,text:k==="del"?"⌫":k==="clr"?"Clear":k});
+    b.onclick = () => press(k); pad.appendChild(b);
+  });
+  document.addEventListener("keydown", e => {
+    if(!$("#owner").matches(":hover") && document.activeElement?.closest?.("#owner") == null) return;
+    if(/^\d$/.test(e.key)) press(e.key); else if(e.key==="Backspace") press("del");
+  });
+})();
+</script>
+</body>
+</html>
