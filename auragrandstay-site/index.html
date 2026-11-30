@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: full-bleed hero, then alternating stay panels, a city strip, amenities, house rules, contact, and the owner's PIN-locked ledger at the foot. */
+/* Layout: full-bleed hero, then alternating stay panels, a city strip, amenities, house rules, and contact. */
 :root{
   --night:#161a33; --night-2:#20264a; --brass:#c9973f; --brass-soft:#e8c88c; --kumkum:#a8233a;
   --paper:#f7f6f1; --card:#ffffff; --line:#e2dfd6; --ink:#1d2030; --muted:#5d6275; --leaf:#24493b;
@@ -53,7 +53,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* hero */
 .hero{position:relative;color:var(--on-night);background:var(--night);overflow:hidden}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,26,51,.95) 0%,rgba(22,26,51,.6) 55%,rgba(22,26,51,.2) 100%)}
 @media (max-width:700px){.hero::after{background:rgba(22,26,51,.82)}}
 .hero .wrap{position:relative;z-index:1;padding-block:110px 90px;display:grid;gap:26px}
@@ -80,7 +80,10 @@ section.block{padding-block:88px}
 .stays{display:grid;gap:44px}
 .stay{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .stay:nth-child(even) .stay-media{order:2}
-.stay-media{position:relative;min-height:360px;background:var(--night-2)}
+.stay-media{position:relative;min-height:380px;background:var(--night-2);border:0;padding:0;margin:0;cursor:zoom-in;font:inherit;text-align:left;display:block;width:100%}
+.stay-media:disabled{cursor:default}
+.stay-media .count{position:absolute;right:12px;top:12px;z-index:2;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);color:#fff;padding:4px 10px;border-radius:999px}
+.stay-media .more{display:grid;place-items:center;width:74px;height:52px;border-radius:8px;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.55);color:#fff;font-weight:700}
 .stay-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stay-media .thumbs{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;z-index:2}
 .stay-media .thumbs img{position:static;width:74px;height:52px;border-radius:8px;border:2px solid rgba(255,255,255,.85);object-fit:cover}
@@ -128,7 +131,7 @@ section.block{padding-block:88px}
 .rule span:first-child{color:var(--muted)}
 .rule span:last-child{font-weight:600;text-align:right}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gallery figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--night-2)}
+.gallery figure{cursor:zoom-in;margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--night-2)}
 .gallery figure:first-child{grid-column:1/-1;aspect-ratio:16/8}
 .gallery img{width:100%;height:100%;object-fit:cover}
 .gallery figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;background:rgba(0,0,0,.5);color:#fff;padding:3px 8px;border-radius:6px}
@@ -148,26 +151,17 @@ label.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
 input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
 .note{font-size:13px;color:var(--muted);margin:0}
 
-/* owner's ledger */
-.owner{background:var(--night);color:var(--on-night)}
-.owner .wrap{padding-block:70px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-@media (max-width:860px){.owner .wrap{grid-template-columns:1fr}}
-.owner h2{font-size:clamp(28px,3.6vw,40px)}
-.owner p{color:var(--on-night-muted);margin:0}
-.pinbox{background:var(--night-2);border:1px solid #333a68;border-radius:22px;padding:28px;display:grid;gap:18px;justify-items:center;max-width:380px;width:100%;justify-self:center}
-.dots{display:flex;gap:14px}
-.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--brass-soft);display:block;transition:background .15s}
-.dots i.on{background:var(--brass-soft)}
-.pinbox.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
-.pad{display:grid;grid-template-columns:repeat(3,64px);gap:12px}
-.pad button{height:56px;border-radius:14px;border:1px solid #3a4170;background:transparent;color:var(--on-night);font-family:var(--f-display);font-size:24px;cursor:pointer}
-.pad button:hover{background:rgba(255,255,255,.06)}
-.pad button.fn{font-family:var(--f-body);font-size:13px;color:var(--on-night-muted)}
-.pinmsg{min-height:20px;font-size:14px;color:var(--brass-soft);text-align:center}
-.unlocked{display:grid;gap:12px;width:100%}
-.ledger-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:var(--brass);color:#1b1407;text-decoration:none;font-weight:700}
-.ledger-link small{display:block;font-weight:500;opacity:.75}
+dialog#lightbox{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(8,10,22,.96);color:#fff}
+dialog#lightbox[open]{display:grid;place-items:center}
+dialog#lightbox::backdrop{background:rgba(8,10,22,.96)}
+.lb-frame{display:grid;gap:12px;justify-items:center;width:min(1200px,100%);padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lb-stage{position:relative;display:grid;place-items:center;width:100%}
+.lb-stage img{max-height:76vh;max-height:76dvh;width:auto;max-width:100%;border-radius:10px;object-fit:contain}
+.lb-cap{font-size:14px;color:#d7d9e8;text-align:center}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:26px;cursor:pointer}
+.lb-btn:hover{background:rgba(0,0,0,.75)}
+#lbPrev{left:6px} #lbNext{right:6px}
+#lbClose{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));background:rgba(255,255,255,.12);border:0;border-radius:999px;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:9px 16px}
 footer{background:#0e1124;color:var(--on-night-muted);font-size:14px}
 footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 </style>
@@ -190,8 +184,7 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
 
 <main id="top">
   <section class="hero">
-    <img class="hero-img" src="images/madurai-house-1.svg" alt="">
-    <span class="sample">Sample image</span>
+    <img class="hero-img" src="images/madurai-1/01.jpg" alt="">
     <div class="wrap">
       <span class="eyebrow">Service apartments · Madurai &amp; Chennai</span>
       <h1>A whole home in the <em>temple city</em></h1>
@@ -275,9 +268,9 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
         <div id="ruleList"></div>
       </div>
       <div class="gallery">
-        <figure><img src="images/interior-living.svg" alt="Living room (sample illustration)"><figcaption>Living room · sample</figcaption></figure>
-        <figure><img src="images/interior-bedroom.svg" alt="Bedroom (sample illustration)"><figcaption>Bedroom · sample</figcaption></figure>
-        <figure><img src="images/madurai-house-2.svg" alt="Madurai House II (sample illustration)"><figcaption>Madurai · sample</figcaption></figure>
+        <figure data-home="madurai-1" data-i="7"><img src="images/madurai-1/08.jpg" alt="Modular kitchen, Aura Grand Stay · Kovil" loading="lazy"><figcaption>Kitchen · Aura Grand Stay · Kovil</figcaption></figure>
+        <figure data-home="madurai-1" data-i="4"><img src="images/madurai-1/05.jpg" alt="Air-conditioned bedroom, Aura Grand Stay · Kovil" loading="lazy"><figcaption>Bedroom · Kovil</figcaption></figure>
+        <figure data-home="madurai-2" data-i="0"><img src="images/madurai-2/01.jpg" alt="Living room, Madurai House II" loading="lazy"><figcaption>Living room · House II</figcaption></figure>
       </div>
     </div>
   </section>
@@ -310,21 +303,18 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
   </section>
 </main>
 
-<section class="owner" id="owner">
-  <div class="wrap">
-    <div style="display:grid;gap:14px">
-      <span class="eyebrow">For the owner and managers</span>
-      <h2>Booking ledger</h2>
-      <p>Enter your 4-digit PIN to open the ledger for your city. Each ledger also asks you to sign in, so the PIN alone never reveals any bookings or amounts.</p>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="lb-frame">
+    <button id="lbClose" type="button">Close ✕</button>
+    <div class="lb-stage">
+      <img id="lbImg" alt="">
+      <button class="lb-btn" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+      <button class="lb-btn" id="lbNext" type="button" aria-label="Next photo">›</button>
     </div>
-    <div class="pinbox" id="pinbox">
-      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="pinmsg" id="pinmsg" role="status" aria-live="polite">Enter PIN</div>
-      <div class="pad" id="pad"></div>
-      <div class="unlocked" id="unlocked" hidden></div>
-    </div>
+    <div class="lb-cap" id="lbCap"></div>
   </div>
-</section>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -341,46 +331,36 @@ const SITE = {
   email: "auragrandstay@gmail.com",
   homes: [
     { id:"madurai-1", city:"Madurai", name:"Aura Grand Stay · Kovil", type:"Entire home",
-      img:"images/madurai-house-1.svg", thumbs:["images/interior-living.svg","images/interior-bedroom.svg"],
-      text:"Our first Madurai home, in town near Kovil Railway Station. Families travelling to Meenakshi Amman Temple love that it's close to the temple without the traffic and noise.",
-      specs:["Up to 4 guests","Entire home, private entrance","Near Kovil Railway Station","Check-in 12 PM · Check-out 11 AM"],
+      photos:[["madurai-1/01","Living room"],["madurai-1/02","Living and dining"],["madurai-1/03","Living room"],["madurai-1/04","Bedroom 1"],["madurai-1/05","Bedroom 2"],["madurai-1/06","Bedroom 2"],["madurai-1/07","Bedroom 1"],["madurai-1/08","Kitchen"],["madurai-1/09","Kitchen"],["madurai-1/10","Bathroom"],["madurai-1/11","Bathroom"],["madurai-1/12","Bathroom"]],
+      text:"Our first Madurai home, in town near Kovil Railway Station. A bright living room, two air-conditioned bedrooms and a full modular kitchen. Families travelling to Meenakshi Amman Temple love that it's close to the temple without the traffic and noise.",
+      specs:["Up to 4 guests","2 air-conditioned bedrooms","Modular kitchen, fridge, RO water","Check-in 12 PM · Check-out 11 AM"],
       price:"₹3,500", per:"/ night onwards",
       airbnb:"https://www.airbnb.co.in/rooms/1718807427353606488" },
     { id:"madurai-2", city:"Madurai", name:"Madurai House II", type:"Entire home",
-      img:"images/madurai-house-2.svg", thumbs:["images/interior-bedroom.svg"],
-      text:"Our second home in Madurai: a whole house for larger families and longer stays, with space to cook, rest and gather after temple visits.",
-      specs:["Families & groups","Entire home","Kitchen","Long-stay friendly"],
-      price:"On request", per:"" , airbnb:"" },
-    { id:"chennai-1", city:"Chennai", name:"Chennai Apartment", type:"Entire apartment",
-      img:"images/chennai-apartment.svg", thumbs:["images/interior-living.svg"],
+      photos:[["madurai-2/01","Living room"],["madurai-2/02","Living and dining"],["madurai-2/03","Bedroom"],["madurai-2/04","Bedroom"],["madurai-2/05","Bathroom"],["madurai-2/06","Bathroom"]],
+      text:"Our second Madurai home: a spacious living room with sofas and a dining table, and two bedrooms, so larger families can stay together after temple visits.",
+      specs:["Families & groups","2 bedrooms","Living and dining room","Long-stay friendly"],
+      price:"On request", per:"", airbnb:"" },
+    { id:"chennai-1", city:"Chennai", name:"Chennai Apartment", type:"Entire apartment", sample:true,
+      photos:[["chennai-apartment.svg","Photos coming soon"]],
       text:"A complete apartment in Chennai for business trips, hospital visits and city breaks. Your own living room, kitchen and a quiet place to work.",
       specs:["Entire apartment","Workspace","Kitchen","Weekly stays welcome"],
       price:"On request", per:"", airbnb:"" },
   ],
-  amenities: [ // TODO: confirm each line matches your homes
+  amenities: [ // seen in the photos; add Wi-Fi / parking here once confirmed
     ["Entire home","No sharing with other guests","home"],
     ["Air-conditioned bedrooms","Sleep well through Madurai summers","snow"],
-    ["Wi-Fi","Stay connected for work and calls","wifi"],
-    ["Kitchen","Cook your own meals, or order in","pot"],
-    ["Hot water","Ready for early temple mornings","drop"],
+    ["Modular kitchen","Induction stove, sink and storage","pot"],
+    ["Fridge & RO water","Cold storage and safe drinking water","drop"],
+    ["Hot water","Geyser in the bathroom for early temple mornings","drop"],
+    ["Living room & TV","Sofas, TV and space to gather","tv"],
     ["Fresh linen & towels","Cleaned and changed between guests","bed"],
-    ["Parking on request","Tell us if you're driving","car"],
     ["Local help","Autos, taxis and temple timings","phone"],
   ],
   rules: [
     ["Check-in","12:00 PM"],["Check-out","11:00 AM"],["Smoking","Not inside the home"],
     ["Parties & events","Ask us first"],["ID","Government photo ID for every adult"],["Cancellation","As per the booking platform's policy"],
   ],
-  // Ledger PINs are stored only as SHA-256 hashes of "auragrandstay:" + PIN. Change them with set_pins.py.
-  ledger: {
-    master:  { hash:"2104515ae42f3659d4664011e5f072c4373b5740424d2d7d35d446f09f46d5d3", cities:["Madurai","Chennai"] },
-    madurai: { hash:"14beca294897ef7f75faabd3e5dc227ad850d4bf111b5d4330c1add65c3df106", cities:["Madurai"] },
-    chennai: { hash:"8287188d61dbaa1e275e01a70bf96b8700e42c9b749ddf1b616ec2e557943cec", cities:["Chennai"] },
-  },
-  ledgerLinks: {
-    Madurai: "https://claude.ai/artifact/HquWv3Rxs9oFPyFGJFmxBN",
-    Chennai: "https://claude.ai/artifact/XXpzh8nSjG9nU7JbvZGctK",
-  },
 };
 /* ======================================== */
 
@@ -396,13 +376,25 @@ $("#menuBtn").addEventListener("click", () => { const n=$("#nav"); const open=n.
 $("#nav").addEventListener("click", e => { if(e.target.tagName==="A"){ $("#nav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", false);} });
 
 // stays
+const src = (p, thumb) => "images/" + p + (p.endsWith(".svg") ? "" : (thumb ? "-thumb.jpg" : ".jpg"));
 SITE.homes.forEach((h,i) => {
-  const media = el("div",{class:"stay-media"},[el("img",{src:h.img,alt:h.name+" (sample illustration)",loading:i?"lazy":"eager"}), el("span",{class:"sample",text:"Sample image"})]);
-  if(h.thumbs?.length){ const t=el("div",{class:"thumbs"}); h.thumbs.forEach(s=>t.appendChild(el("img",{src:s,alt:"",loading:"lazy"}))); media.appendChild(t); }
+  const [first, cap] = h.photos[0];
+  const main = el("img",{src:src(first),alt:h.name+" · "+cap,loading:i?"lazy":"eager"});
+  const media = el("button",{class:"stay-media",type:"button","aria-label":"Open photos of "+h.name},[main]);
+  if(h.sample){ media.appendChild(el("span",{class:"sample",text:"Sample image · photos coming soon"})); media.disabled = true; }
+  else {
+    media.addEventListener("click", () => openGallery(h, 0));
+    const t = el("div",{class:"thumbs"});
+    h.photos.slice(1,4).forEach(([p]) => t.appendChild(el("img",{src:src(p,true),alt:"",loading:"lazy"})));
+    if(h.photos.length > 4) t.appendChild(el("span",{class:"more",text:"+"+(h.photos.length-4)}));
+    media.appendChild(t);
+    media.appendChild(el("span",{class:"count",text:h.photos.length+" photos"}));
+  }
   const ctas = el("div",{class:"ctas"});
   ctas.appendChild(el("a",{class:"btn btn-brass",href:waLink("Hi, I'd like to book "+h.name+" ("+h.city+"). My dates are: "),target:"_blank",rel:"noopener",text:"Enquire on WhatsApp"}));
+  if(!h.sample){ const g=el("button",{class:"btn btn-ghost",type:"button",text:"View photos"}); g.onclick=()=>openGallery(h,0); ctas.appendChild(g); }
   if(h.airbnb) ctas.appendChild(el("a",{class:"btn btn-ghost",href:h.airbnb,target:"_blank",rel:"noopener",text:"View on Airbnb"}));
-  const specs = el("ul",{class:"specs"}); h.specs.forEach(s=>specs.appendChild(el("li",{text:s})));
+  const specs = el("ul",{class:"specs"}); h.specs.forEach(x=>specs.appendChild(el("li",{text:x})));
   const price = el("div",{class:"price"},[el("b",{text:h.price}), el("span",{text:h.per||"best rate on enquiry"})]);
   const body = el("div",{class:"stay-body"},[
     el("div",{class:"tagrow"},[el("span",{class:"tag tag-city",text:h.city}), el("span",{class:"tag",text:h.type})]),
@@ -411,12 +403,23 @@ SITE.homes.forEach((h,i) => {
   $("#qHome").appendChild(el("option",{value:h.name,text:h.name+" · "+h.city}));
 });
 
-// amenities
+// photo viewer
+const lb = $("#lightbox"); let lbHome = null, lbIdx = 0;
+function showLb(){ const [p,c] = lbHome.photos[lbIdx]; $("#lbImg").src = src(p); $("#lbImg").alt = lbHome.name+" · "+c; $("#lbCap").textContent = lbHome.name+" · "+c+"  ("+(lbIdx+1)+" / "+lbHome.photos.length+")"; }
+function openGallery(h, i){ lbHome = h; lbIdx = i; showLb(); if(lb.showModal) lb.showModal(); else lb.setAttribute("open",""); }
+const step = d => { lbIdx = (lbIdx + d + lbHome.photos.length) % lbHome.photos.length; showLb(); };
+$("#lbPrev").onclick = () => step(-1); $("#lbNext").onclick = () => step(1); $("#lbClose").onclick = () => lb.close();
+lb.addEventListener("click", e => { if(e.target === lb || e.target.classList.contains("lb-frame")) lb.close(); });
+lb.addEventListener("keydown", e => { if(e.key==="ArrowLeft") step(-1); if(e.key==="ArrowRight") step(1); });
+let tx=null; lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true}); lb.addEventListener("touchend",e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40) step(dx<0?1:-1); tx=null; });
+document.querySelectorAll(".gallery figure[data-home]").forEach(f => f.addEventListener("click", () => openGallery(SITE.homes.find(h=>h.id===f.dataset.home), +f.dataset.i)));
+
 const ICONS = {
   home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
   wifi:'<path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>',
   pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/>',
   drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>', bed:'<path d="M3 18V8M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6M7 11h.01"/>',
+  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
   car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1M17 19v1"/>', phone:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 };
 SITE.amenities.forEach(([t,s,ic]) => $("#amenList").appendChild(el("div",{class:"am"},[
@@ -442,57 +445,6 @@ $("#enquiry").addEventListener("submit", e => {
   const a = el("a",{href:waLink(msg),target:"_blank",rel:"noopener"}); document.body.appendChild(a); a.click(); a.remove();
 });
 
-// owner PIN pad
-(() => {
-  let pin = "", busy = false;
-  const LOCK_KEY = "ags-pin-lock", MAX = 5, LOCK_MS = 5*60*1000;
-  const store = { get(){ try{ return JSON.parse(localStorage.getItem(LOCK_KEY)||"{}"); }catch(e){ return {}; } }, set(v){ try{ localStorage.setItem(LOCK_KEY, JSON.stringify(v)); }catch(e){} } };
-  const dots = [...document.querySelectorAll("#dots i")], msg = $("#pinmsg"), pad = $("#pad"), box = $("#pinbox");
-  const draw = () => dots.forEach((d,i)=>d.classList.toggle("on", i < pin.length));
-  const lockedFor = () => { const s=store.get(); return s.until && s.until > Date.now() ? Math.ceil((s.until-Date.now())/1000) : 0; };
-  async function sha(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
-  async function check(){
-    busy = true;
-    if(!window.crypto?.subtle){ msg.textContent = "Open this site over https to use the PIN."; busy=false; return; }
-    const h = await sha("auragrandstay:" + pin);
-    const hit = Object.values(SITE.ledger).find(x => x.hash === h);
-    if(hit){ store.set({}); unlock(hit.cities); }
-    else {
-      const s = store.get(); s.fails = (s.fails||0) + 1; if(s.fails >= MAX){ s.until = Date.now()+LOCK_MS; s.fails = 0; } store.set(s);
-      box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-      const wait = lockedFor(); msg.textContent = wait ? `Too many tries. Wait ${Math.ceil(wait/60)} min.` : "Wrong PIN. Try again.";
-      pin = ""; draw();
-    }
-    busy = false;
-  }
-  function unlock(cities){
-    pad.hidden = true; $("#dots").hidden = true;
-    msg.textContent = cities.length > 1 ? "Unlocked · all cities" : "Unlocked · " + cities[0];
-    const u = $("#unlocked"); u.innerHTML = ""; u.hidden = false;
-    cities.forEach(c => u.appendChild(el("a",{class:"ledger-link",href:SITE.ledgerLinks[c],target:"_blank",rel:"noopener"},[
-      el("span",{},[document.createTextNode(c+" ledger"), el("small",{text:"Opens in claude.ai · sign-in required"})]), el("span",{text:"→"})])));
-    const lock = el("button",{class:"btn btn-ghost",type:"button",style:"justify-self:center;color:var(--on-night-muted)",text:"Lock"});
-    lock.onclick = () => { u.hidden = true; pad.hidden = false; $("#dots").hidden = false; pin=""; draw(); msg.textContent = "Enter PIN"; };
-    u.appendChild(lock);
-  }
-  function press(k){
-    if(busy) return;
-    const wait = lockedFor(); if(wait){ msg.textContent = `Too many tries. Wait ${Math.ceil(wait/60)} min.`; return; }
-    if(k === "del"){ pin = pin.slice(0,-1); draw(); return; }
-    if(k === "clr"){ pin = ""; draw(); return; }
-    if(pin.length >= 4) return;
-    pin += k; draw(); msg.textContent = "Enter PIN";
-    if(pin.length === 4) check();
-  }
-  ["1","2","3","4","5","6","7","8","9","clr","0","del"].forEach(k => {
-    const b = el("button",{type:"button",class:k.length>1?"fn":"","aria-label":k==="del"?"Delete":k==="clr"?"Clear":k,text:k==="del"?"⌫":k==="clr"?"Clear":k});
-    b.onclick = () => press(k); pad.appendChild(b);
-  });
-  document.addEventListener("keydown", e => {
-    if(!$("#owner").matches(":hover") && document.activeElement?.closest?.("#owner") == null) return;
-    if(/^\d$/.test(e.key)) press(e.key); else if(e.key==="Backspace") press("del");
-  });
-})();
 </script>
 </body>
 </html>

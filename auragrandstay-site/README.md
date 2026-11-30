@@ -8,14 +8,11 @@ Open `index.html` and change the `SITE` block near the bottom:
 - each home's name, text, specs, price and Airbnb link
 - `amenities` and `rules` – make sure every line is true for your homes
 
-## Replace the sample pictures
-Put your photos in `images/` (JPG is fine), then point each home's `img` / `thumbs` at them,
-e.g. `img:"images/madurai-1-front.jpg"`. Landscape photos around 1600×1000 px look best.
-Delete the `<span class="sample">` badges once real photos are in.
-
-## Change the ledger PINs
-`python3 set_pins.py MASTER MADURAI CHENNAI` and paste the output over the `ledger:` block.
-The PIN only reveals the links; each ledger is a private claude.ai page that also needs your sign-in.
+## Photos
+Madurai photos live in `images/madurai-1/` and `images/madurai-2/` (`01.jpg` = cover, `01-thumb.jpg` = small version).
+To add or reorder, edit each home's `photos` list in `SITE`: `["madurai-1/04","Bedroom 1"]`.
+For Chennai, add `images/chennai-1/01.jpg …` plus `-thumb.jpg` versions, set its `photos` list,
+and remove `sample:true` from the Chennai home.
 
 ## Put it live for free (Netlify)
 1. Sign up at netlify.com → **Add new site → Deploy manually**, drag this `auragrandstay-site` folder in.
