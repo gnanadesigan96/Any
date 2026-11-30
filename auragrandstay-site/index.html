@@ -130,6 +130,9 @@ section.block{padding-block:88px}
 .rule:last-child{border:0}
 .rule span:first-child{color:var(--muted)}
 .rule span:last-child{font-weight:600;text-align:right}
+.rule.strict span:last-child{color:var(--kumkum)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rule.strict span:last-child{color:#ff8a9b}}
+:root[data-theme="dark"] .rule.strict span:last-child{color:#ff8a9b}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gallery figure{cursor:zoom-in;margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--night-2)}
 .gallery figure:first-child{grid-column:1/-1;aspect-ratio:16/8}
@@ -157,6 +160,7 @@ dialog#lightbox::backdrop{background:rgba(8,10,22,.96)}
 .lb-frame{display:grid;gap:12px;justify-items:center;width:min(1200px,100%);padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .lb-stage{position:relative;display:grid;place-items:center;width:100%}
 .lb-stage img{max-height:76vh;max-height:76dvh;width:auto;max-width:100%;border-radius:10px;object-fit:contain}
+#lbImg.loading{opacity:.25;transition:opacity .15s}
 .lb-cap{font-size:14px;color:#d7d9e8;text-align:center}
 .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:26px;cursor:pointer}
 .lb-btn:hover{background:rgba(0,0,0,.75)}
@@ -233,6 +237,7 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
             <li><span>Thirumalai Nayakkar Palace</span><span>In town</span></li>
             <li><span>Madurai Airport</span><span>Taxi on request</span></li>
           </ul>
+          <a class="btn btn-ghost map-link" data-city="Madurai" href="#" target="_blank" rel="noopener" style="justify-self:start;color:var(--brass-soft)">Open in Google Maps</a>
         </article>
         <article class="city">
           <span class="eyebrow">Chennai · 1 apartment</span>
@@ -244,6 +249,7 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
             <li><span>Chennai Airport</span><span>Taxi on request</span></li>
             <li><span>Long stays</span><span>Weekly rates on request</span></li>
           </ul>
+          <a class="btn btn-ghost map-link" data-city="Chennai" href="#" target="_blank" rel="noopener" style="justify-self:start;color:var(--brass-soft)">Open in Google Maps</a>
         </article>
       </div>
     </div>
@@ -326,8 +332,14 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
 <script>
 /* ======== EDIT YOUR DETAILS HERE ======== */
 const SITE = {
-  phone: "+91 00000 00000",          // TODO: your phone number
-  whatsapp: "910000000000",          // TODO: WhatsApp number, digits only with country code
+  maps: {
+    Madurai: "https://share.google/fRw2utHpGUkQPh2gB",
+    Chennai: "https://maps.app.goo.gl/22xJswcoYeVe4Rpx7",
+  },
+  contacts: {
+    Madurai: { phone:"+91 90039 23602", whatsapp:"919003923602" },
+    Chennai: { phone:"+91 88700 66121", whatsapp:"918870066121" },
+  },
   email: "auragrandstay@gmail.com",
   homes: [
     { id:"madurai-1", city:"Madurai", name:"Aura Grand Stay · Kovil", type:"Entire home",
@@ -358,7 +370,7 @@ const SITE = {
     ["Local help","Autos, taxis and temple timings","phone"],
   ],
   rules: [
-    ["Check-in","12:00 PM"],["Check-out","11:00 AM"],["Smoking","Not inside the home"],
+    ["Check-in","12:00 PM"],["Check-out","11:00 AM"],["Smoking","Strictly not allowed. Guests will be fined."],["Alcohol","Drinking not allowed. Guests will be fined."],
     ["Parties & events","Ask us first"],["ID","Government photo ID for every adult"],["Cancellation","As per the booking platform's policy"],
   ],
 };
@@ -366,7 +378,7 @@ const SITE = {
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs={}, kids=[]) => { const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs)){ if(k==="text") e.textContent=v; else if(k==="html") e.innerHTML=v; else e.setAttribute(k,v);} kids.forEach(k=>k&&e.appendChild(k)); return e; };
-const waLink = text => "https://wa.me/" + SITE.whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+const waLink = (text, city="Madurai") => "https://wa.me/" + SITE.contacts[city].whatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
 $("#yr").textContent = new Date().getFullYear();
 $("#heroWa").href = waLink("Hi Aura Grand Stay, I'd like to check availability.");
 $("#heroWa").target = "_blank"; $("#heroWa").rel = "noopener";
@@ -391,8 +403,9 @@ SITE.homes.forEach((h,i) => {
     media.appendChild(el("span",{class:"count",text:h.photos.length+" photos"}));
   }
   const ctas = el("div",{class:"ctas"});
-  ctas.appendChild(el("a",{class:"btn btn-brass",href:waLink("Hi, I'd like to book "+h.name+" ("+h.city+"). My dates are: "),target:"_blank",rel:"noopener",text:"Enquire on WhatsApp"}));
+  ctas.appendChild(el("a",{class:"btn btn-brass",href:waLink("Hi, I'd like to book "+h.name+" ("+h.city+"). My dates are: ", h.city),target:"_blank",rel:"noopener",text:"Enquire on WhatsApp"}));
   if(!h.sample){ const g=el("button",{class:"btn btn-ghost",type:"button",text:"View photos"}); g.onclick=()=>openGallery(h,0); ctas.appendChild(g); }
+  if(SITE.maps[h.city]) ctas.appendChild(el("a",{class:"btn btn-ghost",href:SITE.maps[h.city],target:"_blank",rel:"noopener",text:"Get directions"}));
   if(h.airbnb) ctas.appendChild(el("a",{class:"btn btn-ghost",href:h.airbnb,target:"_blank",rel:"noopener",text:"View on Airbnb"}));
   const specs = el("ul",{class:"specs"}); h.specs.forEach(x=>specs.appendChild(el("li",{text:x})));
   const price = el("div",{class:"price"},[el("b",{text:h.price}), el("span",{text:h.per||"best rate on enquiry"})]);
@@ -403,9 +416,21 @@ SITE.homes.forEach((h,i) => {
   $("#qHome").appendChild(el("option",{value:h.name,text:h.name+" · "+h.city}));
 });
 
+document.querySelectorAll(".map-link").forEach(a => a.href = SITE.maps[a.dataset.city]);
+
 // photo viewer
 const lb = $("#lightbox"); let lbHome = null, lbIdx = 0;
-function showLb(){ const [p,c] = lbHome.photos[lbIdx]; $("#lbImg").src = src(p); $("#lbImg").alt = lbHome.name+" · "+c; $("#lbCap").textContent = lbHome.name+" · "+c+"  ("+(lbIdx+1)+" / "+lbHome.photos.length+")"; }
+let lbToken = 0;
+function showLb(){
+  const [p,c] = lbHome.photos[lbIdx], token = ++lbToken;
+  $("#lbCap").textContent = lbHome.name+" · "+c+"  ("+(lbIdx+1)+" / "+lbHome.photos.length+")";
+  const old = $("#lbImg"); old.classList.add("loading");
+  const img = new Image(); img.id = "lbImg"; img.alt = lbHome.name+" · "+c; img.decoding = "async";
+  img.onload = () => { if(token !== lbToken) return; old.replaceWith(img); };
+  img.onerror = () => { if(token !== lbToken) return; old.classList.remove("loading"); $("#lbCap").textContent = "This photo didn't load. Tap › to see the next one."; };
+  img.src = src(p);
+  [1,-1].forEach(d => { const q = lbHome.photos[(lbIdx+d+lbHome.photos.length)%lbHome.photos.length]; const pre = new Image(); pre.src = src(q[0]); });
+}
 function openGallery(h, i){ lbHome = h; lbIdx = i; showLb(); if(lb.showModal) lb.showModal(); else lb.setAttribute("open",""); }
 const step = d => { lbIdx = (lbIdx + d + lbHome.photos.length) % lbHome.photos.length; showLb(); };
 $("#lbPrev").onclick = () => step(-1); $("#lbNext").onclick = () => step(1); $("#lbClose").onclick = () => lb.close();
@@ -425,14 +450,17 @@ const ICONS = {
 SITE.amenities.forEach(([t,s,ic]) => $("#amenList").appendChild(el("div",{class:"am"},[
   el("span",{html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[ic]||"")+'</svg>'}),
   el("b",{text:t}), el("span",{text:s})])));
-SITE.rules.forEach(([a,b]) => $("#ruleList").appendChild(el("div",{class:"rule"},[el("span",{text:a}), el("span",{text:b})])));
+SITE.rules.forEach(([a,b]) => $("#ruleList").appendChild(el("div",{class:/fined/.test(b)?"rule strict":"rule"},[el("span",{text:a}), el("span",{text:b})])));
 
 // contact
 const ic = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-[["WhatsApp", SITE.phone, waLink("Hi Aura Grand Stay, I'd like to check availability."), ICONS.phone],
- ["Call", SITE.phone, "tel:"+SITE.phone.replace(/\s/g,""), ICONS.phone],
- ["Email", SITE.email, "mailto:"+SITE.email, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']
-].forEach(([lab,val,href,icon]) => {
+const lines = [];
+Object.entries(SITE.contacts).forEach(([city,c]) => {
+  lines.push([city+" · WhatsApp", c.phone, waLink("Hi Aura Grand Stay, I'd like to check availability in "+city+".", city), '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3 .3-7-3.7-6.7-6.7l1.7-.5 1 2z"/>']);
+  lines.push([city+" · Call", c.phone, "tel:+"+c.whatsapp, ICONS.phone]);
+});
+lines.push(["Email", SITE.email, "mailto:"+SITE.email, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']);
+lines.forEach(([lab,val,href,icon]) => {
   const a = el("a",{class:"line",href,target:href.startsWith("http")?"_blank":"_self",rel:"noopener",style:"text-decoration:none"},[el("span",{html:ic(icon)}), el("div",{},[el("b",{text:lab}), el("span",{text:val})])]);
   $("#reach").appendChild(a);
 });
@@ -442,7 +470,8 @@ $("#qIn").addEventListener("change", () => { const d=new Date($("#qIn").value); 
 $("#enquiry").addEventListener("submit", e => {
   e.preventDefault();
   const msg = `Hi Aura Grand Stay, I'd like to book.\nName: ${$("#qName").value}\nPhone: ${$("#qPhone").value}\nHome: ${$("#qHome").value}\nDates: ${$("#qIn").value} to ${$("#qOut").value}\nGuests: ${$("#qGuests").value}\nPurpose: ${$("#qWhy").value}\n${$("#qNote").value}`;
-  const a = el("a",{href:waLink(msg),target:"_blank",rel:"noopener"}); document.body.appendChild(a); a.click(); a.remove();
+  const city = (SITE.homes.find(h=>h.name===$("#qHome").value)||{}).city || "Madurai";
+  const a = el("a",{href:waLink(msg, city),target:"_blank",rel:"noopener"}); document.body.appendChild(a); a.click(); a.remove();
 });
 
 </script>
