@@ -1,6 +1,6 @@
 <?php
 // Core helpers for the Aura Grand Stay ledger: config, database, encryption, sign-in, PINs,
-// WhatsApp, access control and the document store. Not reachable from the web.
+// email, access control and the document store. Not reachable from the web.
 declare(strict_types=1);
 if (!defined('LEDGER')) { http_response_code(404); exit; }
 
@@ -11,7 +11,9 @@ const MAX_FAILS   = 5;            // wrong PINs before a username is locked
 const LOCK_SECS   = 15 * 60;
 const IP_FAILS    = 20;           // wrong PINs from one address per window
 const IP_WINDOW   = 15 * 60;
-const RESETS_PER_HOUR_USER = 3;   // forgot-PIN requests
+const RESETS_PER_HOUR_USER = 3;   // forgot-PIN emails
+const TEMP_PIN_RESET = 3600;      // a Forgot-PIN code works for 1 hour
+const TEMP_PIN_WELCOME = 7 * 86400; // a new person's first PIN works for 7 days
 const RESETS_PER_HOUR_IP   = 10;
 const IDLE_SECS   = 8 * 3600;     // signed out after 8 hours idle
 const MAX_SESSION = 7 * 86400;    // and after 7 days in any case
@@ -49,7 +51,8 @@ function create_tables(): void {
     $e = is_sqlite() ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4';
     foreach ([
         "CREATE TABLE IF NOT EXISTS ags_users (id $pk, username VARCHAR(40) NOT NULL UNIQUE, name VARCHAR(80) NOT NULL,
-          phone VARCHAR(20) NOT NULL DEFAULT '', pin_hash VARCHAR(255) NOT NULL, pin_version INT NOT NULL DEFAULT 1,
+          email VARCHAR(160) NOT NULL DEFAULT '', phone VARCHAR(20) NOT NULL DEFAULT '', pin_hash VARCHAR(255) NOT NULL,
+          temp_hash VARCHAR(255) NOT NULL DEFAULT '', temp_expires INT NOT NULL DEFAULT 0, pin_version INT NOT NULL DEFAULT 1,
           must_change INT NOT NULL DEFAULT 1, role VARCHAR(10) NOT NULL, active INT NOT NULL DEFAULT 1,
           fails INT NOT NULL DEFAULT 0, locked_until INT NOT NULL DEFAULT 0, last_login INT NOT NULL DEFAULT 0, created_at INT NOT NULL)$e",
         "CREATE TABLE IF NOT EXISTS ags_access (user_id INT NOT NULL, city VARCHAR(20) NOT NULL, unit_id VARCHAR(160) NOT NULL,
@@ -134,34 +137,81 @@ function normalize_phone(string $raw): string {
 }
 function mask_phone(string $p): string { return $p === '' ? '' : '+' . substr($p, 0, 2) . ' ••••• ' . substr($p, -4); }
 
-// ---- WhatsApp (Meta WhatsApp Cloud API, authentication template) ------------
-function whatsapp_ready(): bool {
-    $w = setting('whatsapp', []);
-    return !empty($w['phone_number_id']) && !empty($w['token_enc']) && !empty($w['template']);
+// ---- email (SMTP, e.g. the free Hostinger mailbox) ----------------------------
+function mail_ready(): bool { $m = setting('smtp', []); return !empty($m['host']) && !empty($m['user']) && !empty($m['pass_enc']); }
+final class SmtpClient {
+    private $s;
+    public function __construct(string $host, int $port, string $security, int $timeout = 20) {
+        $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'SNI_enabled' => true, 'peer_name' => $host]]);
+        $scheme = $security === 'ssl' ? 'ssl://' : 'tcp://';
+        $this->s = @stream_socket_client("$scheme$host:$port", $en, $es, $timeout, STREAM_CLIENT_CONNECT, $ctx);
+        if (!$this->s) throw new RuntimeException("Could not connect to the mail server $host:$port ($es)");
+        stream_set_timeout($this->s, $timeout);
+        $this->expect(220);
+        $this->cmd('EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'ledger.local'), 250);
+        if ($security === 'starttls') {
+            $this->cmd('STARTTLS', 220);
+            if (!stream_socket_enable_crypto($this->s, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) throw new RuntimeException('Could not start a secure connection');
+            $this->cmd('EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'ledger.local'), 250);
+        }
+    }
+    private function expect(int $code): string {
+        $all = '';
+        while (($l = fgets($this->s)) !== false) { $all .= $l; if (strlen($l) < 4 || $l[3] !== '-') break; }
+        if ((int)substr($all, 0, 3) !== $code) throw new RuntimeException('Mail server said: ' . trim(substr($all, 0, 200)));
+        return $all;
+    }
+    public function cmd(string $c, int $code): string { fwrite($this->s, $c . "\r\n"); return $this->expect($code); }
+    public function login(string $user, string $pass): void {
+        $this->cmd('AUTH LOGIN', 334); $this->cmd(base64_encode($user), 334);
+        try { $this->cmd(base64_encode($pass), 235); } catch (RuntimeException $e) { throw new RuntimeException('The mail server refused the email login. Check the address and password.'); }
+    }
+    public function send(string $from, string $to, string $data): void {
+        $this->cmd("MAIL FROM:<$from>", 250); $this->cmd("RCPT TO:<$to>", 250); $this->cmd('DATA', 354);
+        fwrite($this->s, str_replace("\n.", "\n..", $data) . "\r\n.\r\n"); $this->expect(250);
+    }
+    public function quit(): void { try { $this->cmd('QUIT', 221); } catch (Throwable $e) {} @fclose($this->s); }
 }
-/** Sends a one-time PIN. Returns [ok, error]. */
-function whatsapp_send_pin(string $phone, string $pin): array {
-    if (!empty(cfg()['whatsapp_test_log'])) { // local testing only: write instead of sending
-        file_put_contents(cfg()['whatsapp_test_log'], json_encode(['to' => $phone, 'pin' => $pin, 'at' => time()]) . "\n", FILE_APPEND);
+/** Sends a plain-text email. Returns [ok, error]. */
+function send_email(string $to, string $subject, string $text): array {
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n<>]/', $to)) return [false, 'No valid email address on this account'];
+    if (!empty(cfg()['mail_test_log'])) { // local testing only: write instead of sending
+        file_put_contents(cfg()['mail_test_log'], json_encode(['to' => $to, 'subject' => $subject, 'text' => $text, 'at' => time()]) . "\n", FILE_APPEND);
         return [true, null];
     }
-    if (!whatsapp_ready()) return [false, 'WhatsApp is not set up'];
-    if ($phone === '') return [false, 'No WhatsApp number on this account'];
-    $w = setting('whatsapp', []);
-    $components = [['type' => 'body', 'parameters' => [['type' => 'text', 'text' => $pin]]]];
-    if (!empty($w['copy_button'])) $components[] = ['type' => 'button', 'sub_type' => 'url', 'index' => '0', 'parameters' => [['type' => 'text', 'text' => $pin]]];
-    $payload = ['messaging_product' => 'whatsapp', 'to' => $phone, 'type' => 'template',
-        'template' => ['name' => $w['template'], 'language' => ['code' => $w['language'] ?: 'en'], 'components' => $components]];
-    $ch = curl_init('https://graph.facebook.com/v20.0/' . rawurlencode($w['phone_number_id']) . '/messages');
-    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15,
-        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . decrypt_secret($w['token_enc']), 'Content-Type: application/json'],
-        CURLOPT_POSTFIELDS => json_encode($payload)]);
-    $res = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
-    if ($res === false) return [false, 'Could not reach WhatsApp: ' . $err];
-    if ($code >= 200 && $code < 300) return [true, null];
-    $j = json_decode((string)$res, true);
-    return [false, 'WhatsApp refused the message: ' . ($j['error']['message'] ?? "HTTP $code")];
+    if (!mail_ready()) return [false, 'Email sending is not set up yet'];
+    $m = setting('smtp', []);
+    $from = $m['from'] ?: $m['user']; $fromName = $m['from_name'] ?: 'Aura Grand Stay';
+    $domain = substr(strrchr($from, '@') ?: '@ledger.local', 1);
+    $data = implode("\r\n", [
+        'From: =?UTF-8?B?' . base64_encode($fromName) . "?= <$from>", "To: <$to>",
+        'Subject: =?UTF-8?B?' . base64_encode(str_replace(["\r", "\n"], '', $subject)) . '?=',
+        'Date: ' . date('r'), 'Message-ID: <' . bin2hex(random_bytes(12)) . "@$domain>",
+        'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', 'Auto-Submitted: auto-generated',
+        '', rtrim(chunk_split(base64_encode($text), 76, "\r\n"))]);
+    try {
+        $c = new SmtpClient($m['host'], (int)($m['port'] ?: 465), $m['security'] ?: 'ssl');
+        $c->login($m['user'], decrypt_secret($m['pass_enc']));
+        $c->send($from, $to, $data);
+        $c->quit();
+        return [true, null];
+    } catch (Throwable $e) { return [false, $e->getMessage()]; }
 }
+function ledger_url(): string {
+    $host = preg_replace('/[^A-Za-z0-9.:-]/', '', (string)($_SERVER['HTTP_HOST'] ?? 'ledger.auragrandstay.in'));
+    return 'https://' . $host . '/';
+}
+function pin_email(array $u, string $pin, string $why): array {
+    $mins = $why === 'reset' ? '1 hour' : '7 days';
+    $intro = $why === 'reset' ? 'Someone (hopefully you) asked for a new PIN for the Aura Grand Stay ledger.'
+        : ($why === 'admin' ? 'Your admin has reset your PIN for the Aura Grand Stay ledger.' : 'You have been given access to the Aura Grand Stay booking ledger.');
+    $text = "Hi {$u['name']},\n\n$intro\n\nUsername: {$u['username']}\nTemporary PIN: $pin\n\nSign in at " . ledger_url() .
+        " with this PIN within $mins, then choose your own 6-digit PIN.\n\n" .
+        ($why === 'reset' ? "If you didn't ask for this, ignore this email: your current PIN still works.\n\n" : '') .
+        "Never share your PIN. The Aura Grand Stay team will never ask for it.\n";
+    return send_email($u['email'], 'Your Aura Grand Stay ledger PIN', $text);
+}
+function mask_email(string $e): string { if ($e === '' || !str_contains($e, '@')) return ''; [$a, $d] = explode('@', $e, 2); return substr($a, 0, 2) . str_repeat('•', max(1, strlen($a) - 2)) . '@' . $d; }
 
 // ---- sessions & users -----------------------------------------------------------
 function security_headers(): void {
@@ -217,6 +267,8 @@ function attempt_login(string $username, string $pin): array {
     }
     // dummy hash keeps the time the same for unknown usernames
     $ok = password_verify($pin, $u ? $u['pin_hash'] : '$2y$10$yb7JgmCVFu7F4.0DQJkW4OR1TqunImjD5c6nh6cbHVffH0tlXWCYa') && $u;
+    $viaTemp = false;
+    if (!$ok && $u && $u['temp_hash'] !== '' && (int)$u['temp_expires'] > $now && password_verify($pin, $u['temp_hash'])) $ok = $viaTemp = true;
     if (!$ok) {
         add_event('login_ip', client_ip());
         if ($u) {
@@ -228,16 +280,26 @@ function attempt_login(string $username, string $pin): array {
         return [null, 'Username or PIN is wrong.'];
     }
     q('UPDATE ags_users SET fails = 0, locked_until = 0, last_login = ? WHERE id = ?', [$now, $u['id']]);
-    if (password_needs_rehash($u['pin_hash'], PASSWORD_DEFAULT)) q('UPDATE ags_users SET pin_hash = ? WHERE id = ?', [password_hash($pin, PASSWORD_DEFAULT), $u['id']]);
+    if ($viaTemp) { // temporary PIN: becomes the PIN to change, and can't be used again
+        q("UPDATE ags_users SET pin_hash = temp_hash, temp_hash = '', temp_expires = 0, must_change = 1 WHERE id = ?", [$u['id']]);
+        $u = q('SELECT * FROM ags_users WHERE id = ?', [$u['id']])->fetch();
+    } elseif (password_needs_rehash($u['pin_hash'], PASSWORD_DEFAULT)) q('UPDATE ags_users SET pin_hash = ? WHERE id = ?', [password_hash($pin, PASSWORD_DEFAULT), $u['id']]);
     sign_in($u);
     audit($u['username'], 'sign_in');
     return [load_user((int)$u['id']), null];
 }
 
-/** Sets a new PIN. $temporary = must change at next sign-in. Bumps pin_version (signs out other sessions). */
-function set_pin(int $userId, string $pin, bool $temporary): void {
-    q('UPDATE ags_users SET pin_hash = ?, pin_version = pin_version + 1, must_change = ?, fails = 0, locked_until = 0 WHERE id = ?',
-      [password_hash($pin, PASSWORD_DEFAULT), $temporary ? 1 : 0, $userId]);
+/** Sets the person's own PIN. Clears any temporary PIN and signs out their other sessions. */
+function set_pin(int $userId, string $pin): void {
+    q("UPDATE ags_users SET pin_hash = ?, temp_hash = '', temp_expires = 0, pin_version = pin_version + 1, must_change = 0, fails = 0, locked_until = 0 WHERE id = ?",
+      [password_hash($pin, PASSWORD_DEFAULT), $userId]);
+}
+/** Adds a temporary PIN. $replace = also cancel the current PIN (admin reset / new person). */
+function set_temp_pin(int $userId, string $pin, int $validFor, bool $replace): void {
+    $h = password_hash($pin, PASSWORD_DEFAULT);
+    if ($replace) q("UPDATE ags_users SET pin_hash = ?, temp_hash = ?, temp_expires = ?, pin_version = pin_version + 1, fails = 0, locked_until = 0 WHERE id = ?",
+                    [password_hash(random_bytes(16), PASSWORD_DEFAULT), $h, time() + $validFor, $userId]);
+    else q('UPDATE ags_users SET temp_hash = ?, temp_expires = ? WHERE id = ?', [$h, time() + $validFor, $userId]);
 }
 
 /** Forgot PIN: always answers the same way so usernames can't be discovered. */
@@ -246,12 +308,13 @@ function request_pin_reset(string $username): void {
     if (count_events('reset_ip', client_ip(), 3600) >= RESETS_PER_HOUR_IP) return;
     add_event('reset_ip', client_ip());
     $u = q('SELECT * FROM ags_users WHERE username = ? AND active = 1', [$username])->fetch();
-    if (!$u || $u['phone'] === '') return;
+    if (!$u || $u['email'] === '') return;
     if (count_events('reset_user', $username, 3600) >= RESETS_PER_HOUR_USER) return;
     add_event('reset_user', $username);
     $pin = temp_pin();
-    [$ok, $err] = whatsapp_send_pin($u['phone'], $pin);
-    if ($ok) { set_pin((int)$u['id'], $pin, true); audit($u['username'], 'pin_reset_whatsapp', '', $u['username']); }
+    [$ok, $err] = pin_email($u, $pin, 'reset');
+    // the current PIN keeps working, so nobody can lock a person out by requesting resets
+    if ($ok) { set_temp_pin((int)$u['id'], $pin, TEMP_PIN_RESET, false); audit($u['username'], 'pin_reset_emailed', '', $u['username'], mask_email($u['email'])); }
     else audit('system', 'pin_reset_failed', '', $u['username'], (string)$err);
 }
 

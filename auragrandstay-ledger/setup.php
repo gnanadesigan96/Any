@@ -25,12 +25,14 @@ if (!$err && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         if (!$hasUsers) {
             $name = trim((string)($_POST['name'] ?? '')); $username = strtolower(trim((string)($_POST['username'] ?? '')));
             $phone = normalize_phone((string)($_POST['phone'] ?? '')); $pin = (string)($_POST['pin'] ?? '');
+            $email = strtolower(trim((string)($_POST['email'] ?? '')));
             if ($name === '' || !preg_match('/^[a-z0-9._-]{3,40}$/', $username)) $err = 'Enter your name and a username (3–40 lowercase letters or numbers).';
+            elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $err = 'Enter your email address (used for Forgot PIN).';
             elseif ($p = pin_problem($pin)) $err = $p;
             elseif ($pin !== (string)($_POST['pin2'] ?? '')) $err = 'The two PINs do not match.';
             else {
-                q('INSERT INTO ags_users (username, name, phone, pin_hash, must_change, role, created_at) VALUES (?, ?, ?, ?, 0, ?, ?)',
-                  [$username, $name, $phone, password_hash($pin, PASSWORD_DEFAULT), 'admin', time()]);
+                q('INSERT INTO ags_users (username, name, email, phone, pin_hash, must_change, role, created_at) VALUES (?, ?, ?, ?, ?, 0, ?, ?)',
+                  [$username, $name, $email, $phone, password_hash($pin, PASSWORD_DEFAULT), 'admin', time()]);
                 q('INSERT INTO ags_access (user_id, city, unit_id) VALUES (?, ?, ?)', [(int)db()->lastInsertId(), '*', '*']);
                 audit($username, 'admin_created_by_setup');
                 $msg[] = "Admin account created: $username."; $hasUsers = true;
@@ -75,7 +77,8 @@ button{font:inherit;font-weight:700;background:#c9973f;border:0;border-radius:99
   <fieldset><legend>First admin (that's you)</legend>
     <label>Full name<input name="name" required maxlength="60"></label>
     <label>Username<input name="username" required maxlength="40" pattern="[a-z0-9._\-]{3,40}" autocapitalize="none"></label>
-    <label>WhatsApp number<input name="phone" inputmode="tel" placeholder="98765 43210"></label>
+    <label>Email (for Forgot PIN)<input name="email" type="email" required></label>
+    <label>Phone (optional)<input name="phone" inputmode="tel" placeholder="98765 43210"></label>
     <label>PIN (6 digits)<input name="pin" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" required></label>
     <label>PIN again<input name="pin2" type="password" inputmode="numeric" pattern="\d{6}" maxlength="6" required></label>
   </fieldset>

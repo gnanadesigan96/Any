@@ -11,7 +11,7 @@ return [
         'user' => 'u000000000_ledger',
         'pass' => 'CHANGE-ME',
     ],
-    // Encrypts mailbox and WhatsApp passwords stored in the database. setup.php gives you one to paste.
+    // Encrypts the mailbox passwords stored in the database. setup.php gives you one to paste.
     'secret_key' => 'CHANGE-ME',
     // Asked once by setup.php. Any long random text (16+ characters).
     'setup_key' => 'CHANGE-ME-to-a-long-random-setup-key',

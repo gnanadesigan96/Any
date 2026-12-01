@@ -26,7 +26,7 @@ if ($post && $form === 'login') {
 if ($post && $form === 'forgot') {
     request_pin_reset((string)($_POST['username'] ?? ''));
     usleep(random_int(200000, 600000));
-    $notice = 'If that username exists and has a WhatsApp number, a new PIN is on its way to WhatsApp. Sign in with it, then choose your own PIN. No message after a few minutes? Ask your admin to reset your PIN.';
+    $notice = 'If that username exists, a temporary PIN has been emailed to the address on the account. It works for 1 hour; your current PIN keeps working too. No email after a few minutes? Check spam, or ask your admin.';
     $mode = '';
 }
 
@@ -39,7 +39,7 @@ if ($u && $post && $form === 'change') {
     elseif ($p = pin_problem($new)) $error = $p;
     elseif ($new === $cur) $error = 'Choose a PIN different from the current one.';
     else {
-        set_pin((int)$u['id'], $new, false);
+        set_pin((int)$u['id'], $new);
         audit($u['username'], 'pin_changed');
         $u = load_user((int)$u['id']); sign_in($u);
         $_SESSION['flash'] = 'Your new PIN is saved.';
@@ -108,10 +108,10 @@ a{color:var(--brass-soft)}
   <div class="links"><?php if (!$forced): ?><a href="./">← Back to ledger</a><?php endif; ?></div>
 <?php elseif ($mode === 'forgot'): ?>
   <h1>Forgot PIN</h1>
-  <p>Enter your username. We'll send a new temporary PIN to the WhatsApp number on your account.</p>
+  <p>Enter your username. We'll email a temporary PIN to the address on your account.</p>
   <input type="hidden" name="form" value="forgot">
   <label for="username">Username<input id="username" name="username" required maxlength="40" autocapitalize="none" spellcheck="false"></label>
-  <button type="submit">Send new PIN on WhatsApp</button>
+  <button type="submit">Email me a temporary PIN</button>
   <div class="links"><a href="./">← Back to sign in</a></div>
 <?php else: ?>
   <h1>Booking ledger</h1>

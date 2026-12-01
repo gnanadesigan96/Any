@@ -1,5 +1,5 @@
 <?php
-// Admin area: people & access (RBAC), mail sync, WhatsApp, activity. Admins only.
+// Admin area: people & access (RBAC), mail sync, email settings, activity. Admins only.
 declare(strict_types=1);
 define('LEDGER', 1);
 require __DIR__ . '/lib.php';
@@ -12,7 +12,7 @@ $me = current_user();
 if (!$me || (int)$me['must_change']) { header('Location: ./'); exit; }
 if ($me['role'] !== 'admin') { http_response_code(403); exit('Only admins can open this page.'); }
 
-$tab = in_array($_GET['tab'] ?? '', ['people', 'mail', 'whatsapp', 'activity'], true) ? $_GET['tab'] : 'people';
+$tab = in_array($_GET['tab'] ?? '', ['people', 'mail', 'email', 'activity'], true) ? $_GET['tab'] : 'people';
 $flash = $_SESSION['flash'] ?? null; unset($_SESSION['flash']);
 $secretFlash = $_SESSION['secret_flash'] ?? null; unset($_SESSION['secret_flash']);
 $err = null;
@@ -28,13 +28,13 @@ function all_units(): array {
     return $u;
 }
 function active_admins(): int { return (int)q("SELECT COUNT(*) AS n FROM ags_users WHERE role = 'admin' AND active = 1")->fetch()['n']; }
-/** Gives a person a temporary PIN: on WhatsApp if possible, otherwise shown once to the admin. */
+/** Gives a person a temporary PIN (cancels their current one): emailed if possible, otherwise shown once to the admin. */
 function issue_temp_pin(array $u, string $why): string {
     $pin = temp_pin();
-    set_pin((int)$u['id'], $pin, true);
-    [$ok, $e] = $u['phone'] !== '' ? whatsapp_send_pin($u['phone'], $pin) : [false, 'no WhatsApp number'];
-    audit($GLOBALS['me']['username'], $why, '', $u['username'], $ok ? 'sent on WhatsApp' : 'shown to admin');
-    if ($ok) return "A temporary PIN was sent to {$u['name']} on WhatsApp (" . mask_phone($u['phone']) . ').';
+    set_temp_pin((int)$u['id'], $pin, TEMP_PIN_WELCOME, true);
+    [$ok, $e] = $u['email'] !== '' ? pin_email($u, $pin, $why === 'user_welcome_pin' ? 'welcome' : 'admin') : [false, 'no email address on the account'];
+    audit($GLOBALS['me']['username'], $why, '', $u['username'], $ok ? 'emailed to ' . mask_email($u['email']) : 'shown to admin');
+    if ($ok) return "A temporary PIN was emailed to {$u['name']} (" . mask_email($u['email']) . ').';
     $_SESSION['secret_flash'] = ['name' => $u['name'], 'username' => $u['username'], 'pin' => $pin, 'why' => $e];
     return "Temporary PIN created for {$u['name']}.";
 }
@@ -49,13 +49,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $id = (int)($_POST['id'] ?? 0);
                 $name = trim((string)($_POST['name'] ?? ''));
                 $username = strtolower(trim((string)($_POST['username'] ?? '')));
+                $email = strtolower(trim((string)($_POST['email'] ?? '')));
                 $phoneRaw = trim((string)($_POST['phone'] ?? ''));
                 $phone = $phoneRaw === '' ? '' : normalize_phone($phoneRaw);
                 $role = (string)($_POST['role'] ?? 'viewer');
                 $scope = (string)($_POST['scope'] ?? 'some');
                 if ($name === '' || mb_strlen($name) > 60) throw new InvalidArgumentException('Enter a name (up to 60 characters).');
                 if (!preg_match('/^[a-z0-9._-]{3,40}$/', $username)) throw new InvalidArgumentException('Username: 3–40 lowercase letters, numbers, dots, dashes or underscores.');
-                if ($phoneRaw !== '' && $phone === '') throw new InvalidArgumentException('WhatsApp number looks wrong. Use a 10-digit mobile number or include the country code.');
+                if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n<>]/', $email))) throw new InvalidArgumentException('Email address looks wrong.');
+                if ($phoneRaw !== '' && $phone === '') throw new InvalidArgumentException('Phone number looks wrong. Use a 10-digit mobile number or include the country code.');
                 if (!isset(ROLES[$role])) throw new InvalidArgumentException('Pick a role.');
                 if (q('SELECT id FROM ags_users WHERE username = ? AND id <> ?', [$username, $id])->fetch()) throw new InvalidArgumentException('That username is taken.');
                 $rows = [];
@@ -68,10 +70,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 if ($id) {
                     $old = load_user($id); if (!$old) throw new InvalidArgumentException('Person not found.');
                     if ($id === (int)$me['id'] && $role !== 'admin') throw new InvalidArgumentException("You can't remove your own admin role.");
-                    q('UPDATE ags_users SET name = ?, username = ?, phone = ?, role = ? WHERE id = ?', [$name, $username, $phone, $role, $id]);
+                    q('UPDATE ags_users SET name = ?, username = ?, email = ?, phone = ?, role = ? WHERE id = ?', [$name, $username, $email, $phone, $role, $id]);
                 } else {
-                    q('INSERT INTO ags_users (username, name, phone, pin_hash, role, must_change, created_at) VALUES (?, ?, ?, ?, ?, 1, ?)',
-                      [$username, $name, $phone, password_hash(random_bytes(16), PASSWORD_DEFAULT), $role, time()]);
+                    q('INSERT INTO ags_users (username, name, email, phone, pin_hash, role, must_change, created_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?)',
+                      [$username, $name, $email, $phone, password_hash(random_bytes(16), PASSWORD_DEFAULT), $role, time()]);
                     $id = (int)db()->lastInsertId();
                 }
                 q('DELETE FROM ags_access WHERE user_id = ?', [$id]);
@@ -141,22 +143,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 if ($r) { q('DELETE FROM ags_mail_review WHERE id = ?', [$r['id']]); q('UPDATE ags_mail_seen SET outcome = ? WHERE mailbox_id = ? AND msg_key = ?', ['skipped', $r['mailbox_id'], $r['msg_key']]); }
                 back('mail', 'Dismissed.');
             }
-            // ---------- WhatsApp ----------
-            if ($a === 'wa_save') {
-                $w = setting('whatsapp', []);
-                $w['phone_number_id'] = preg_replace('/\D+/', '', (string)($_POST['phone_number_id'] ?? ''));
-                $w['template'] = preg_replace('/[^a-z0-9_]/', '', strtolower((string)($_POST['template'] ?? '')));
-                $w['language'] = preg_replace('/[^A-Za-z_]/', '', (string)($_POST['language'] ?? 'en')) ?: 'en';
-                $w['copy_button'] = isset($_POST['copy_button']);
-                if (($_POST['token'] ?? '') !== '') $w['token_enc'] = encrypt_secret(trim((string)$_POST['token']));
-                set_setting('whatsapp', $w);
-                audit($me['username'], 'whatsapp_settings');
-                back('whatsapp', 'WhatsApp settings saved.');
+            // ---------- email ----------
+            if ($a === 'smtp_save') {
+                $m = setting('smtp', []);
+                $m['host'] = strtolower(trim((string)($_POST['host'] ?? 'smtp.hostinger.com')));
+                $m['port'] = (int)($_POST['port'] ?? 465);
+                $m['security'] = ($_POST['security'] ?? 'ssl') === 'starttls' ? 'starttls' : 'ssl';
+                $m['user'] = strtolower(trim((string)($_POST['user'] ?? '')));
+                $m['from'] = $m['user'];
+                $m['from_name'] = trim(str_replace(["\r", "\n"], '', (string)($_POST['from_name'] ?? 'Aura Grand Stay'))) ?: 'Aura Grand Stay';
+                if (!preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $m['host']) || $m['port'] < 1 || $m['port'] > 65535) throw new InvalidArgumentException('Mail server looks wrong.');
+                if (!filter_var($m['user'], FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter the full email address of the sending mailbox.');
+                if (($_POST['pass'] ?? '') !== '') $m['pass_enc'] = encrypt_secret((string)$_POST['pass']);
+                if (empty($m['pass_enc'])) throw new InvalidArgumentException('Enter the mailbox password.');
+                set_setting('smtp', $m);
+                audit($me['username'], 'email_settings', '', $m['user']);
+                back('email', 'Email settings saved. Send a test to check them.');
             }
-            if ($a === 'wa_test') {
-                if ($me['phone'] === '') throw new InvalidArgumentException('Add your own WhatsApp number under People first.');
-                [$ok, $e] = whatsapp_send_pin($me['phone'], str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT));
-                back('whatsapp', $ok ? 'Test message sent to ' . mask_phone($me['phone']) . '. (It is only a test; your PIN did not change.)' : 'Test failed: ' . $e);
+            if ($a === 'smtp_test') {
+                if ($me['email'] === '') throw new InvalidArgumentException('Add your own email address under People first.');
+                [$ok, $e] = send_email($me['email'], 'Test from your Aura Grand Stay ledger', "Hi {$me['name']},\n\nThis is a test. Email sending works, so Forgot PIN will email temporary PINs.\n");
+                back('email', $ok ? 'Test email sent to ' . mask_email($me['email']) . '. Check the inbox (and spam).' : 'Test failed: ' . $e);
             }
             throw new InvalidArgumentException('Unknown action.');
         } catch (InvalidArgumentException $e) { $err = $e->getMessage(); }
@@ -236,7 +243,7 @@ ol.help{margin:0;padding-left:20px;display:grid;gap:4px}
   <span class="brand">Aura Grand Stay · Admin</span>
   <span class="muted"><?= h($me['name']) ?></span>
   <a class="btn" href="./">← Back to ledger</a>
-  <nav><?php foreach (['people' => 'People & access', 'mail' => 'Mail sync', 'whatsapp' => 'WhatsApp', 'activity' => 'Activity'] as $k => $v): ?><a class="<?= $tab === $k ? 'on' : '' ?>" href="admin.php?tab=<?= $k ?>"><?= $v ?></a><?php endforeach; ?></nav>
+  <nav><?php foreach (['people' => 'People & access', 'mail' => 'Mail sync', 'email' => 'Email for PINs', 'activity' => 'Activity'] as $k => $v): ?><a class="<?= $tab === $k ? 'on' : '' ?>" href="admin.php?tab=<?= $k ?>"><?= $v ?></a><?php endforeach; ?></nav>
 </div></header>
 <div class="wrap">
 <?php if ($flash): ?><div class="msg ok" role="status"><?= h($flash) ?></div><?php endif; ?>
@@ -244,14 +251,14 @@ ol.help{margin:0;padding-left:20px;display:grid;gap:4px}
 <?php if ($secretFlash): ?><div class="secret" role="status">
   <div>Temporary PIN for <b><?= h($secretFlash['name']) ?></b> (username <b><?= h($secretFlash['username']) ?></b>):</div>
   <b class="pin"><?= h($secretFlash['pin']) ?></b>
-  <div class="small muted">Shown once. WhatsApp wasn't used (<?= h($secretFlash['why']) ?>). Share it privately; they must choose their own PIN when they sign in.</div>
+  <div class="small muted">Shown once, because it couldn't be emailed (<?= h($secretFlash['why']) ?>). Share it privately; it works for 7 days and they must choose their own PIN when they sign in.</div>
 </div><?php endif; ?>
 
 <?php if ($tab === 'people'): ?>
   <h2>People &amp; access</h2>
   <p class="muted">Admins see and change everything. Managers see their properties and add or edit bookings and expenses there. Viewers only look.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Can see</th><th>WhatsApp</th><th>Last sign-in</th><th></th></tr></thead>
+    <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Can see</th><th>Email</th><th>Last sign-in</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($users as $x): $locked = (int)$x['locked_until'] > time(); ?>
       <tr class="<?= (int)$x['active'] ? '' : 'off' ?>">
@@ -259,7 +266,7 @@ ol.help{margin:0;padding-left:20px;display:grid;gap:4px}
         <td><?= h($x['username']) ?></td>
         <td><?= h(explode(' · ', ROLES[$x['role']] ?? $x['role'])[0]) ?></td>
         <td class="small"><?= h(access_summary($x['access'], $names)) ?></td>
-        <td class="small"><?= h(mask_phone($x['phone'])) ?: '<span class="muted">none</span>' ?></td>
+        <td class="small"><?= $x['email'] !== '' ? h($x['email']) : '<span class="muted">none</span>' ?><?= $x['phone'] !== '' ? '<br><span class="muted">+' . h($x['phone']) . '</span>' : '' ?></td>
         <td class="small muted"><?= h($when((int)$x['last_login'])) ?></td>
         <td><div class="row">
           <a class="btn" href="admin.php?tab=people&edit=<?= (int)$x['id'] ?>#form">Edit</a>
@@ -281,7 +288,8 @@ ol.help{margin:0;padding-left:20px;display:grid;gap:4px}
     <div class="form">
       <label class="f">Full name<input name="name" required maxlength="60" value="<?= h($e['name'] ?? '') ?>"></label>
       <label class="f">Username (for signing in)<input name="username" required maxlength="40" pattern="[a-z0-9._\-]{3,40}" autocapitalize="none" spellcheck="false" value="<?= h($e['username'] ?? '') ?>"></label>
-      <label class="f">WhatsApp number (for PINs)<input name="phone" inputmode="tel" placeholder="98765 43210" value="<?= h($e ? ($e['phone'] ? '+' . $e['phone'] : '') : '') ?>"></label>
+      <label class="f">Email (for PINs)<input name="email" type="email" value="<?= h($e['email'] ?? '') ?>"></label>
+      <label class="f">Phone (optional)<input name="phone" inputmode="tel" placeholder="98765 43210" value="<?= h($e ? ($e['phone'] ? '+' . $e['phone'] : '') : '') ?>"></label>
       <label class="f">Role<select name="role" id="role"><?php foreach (ROLES as $k => $v): ?><option value="<?= $k ?>"<?= ($e['role'] ?? 'manager') === $k ? ' selected' : '' ?>><?= h($v) ?></option><?php endforeach; ?></select></label>
       <div class="wide scope" id="scope">
         <label class="chk"><input type="radio" name="scope" value="all"<?= $isAll ? ' checked' : '' ?>> All properties in every city</label>
@@ -296,7 +304,7 @@ ol.help{margin:0;padding-left:20px;display:grid;gap:4px}
       </div>
     </div>
     <div class="row"><button class="pri" type="submit"><?= $e ? 'Save changes' : 'Add person' ?></button><?php if ($e): ?><a class="btn" href="admin.php?tab=people">Cancel</a><?php endif; ?>
-      <span class="small muted"><?= $e ? 'Changing role or access signs them out once.' : 'They get a temporary PIN on WhatsApp (or it is shown to you) and must choose their own PIN at first sign-in.' ?></span></div>
+      <span class="small muted"><?= $e ? 'Changing role or access signs them out once.' : 'They get a temporary PIN by email (or it is shown to you) and must choose their own PIN at first sign-in.' ?></span></div>
   </form>
 
 <?php elseif ($tab === 'mail'): ?>
@@ -368,29 +376,29 @@ ol.help{margin:0;padding-left:20px;display:grid;gap:4px}
     <div class="row"><button>Refresh calendars now</button></div>
   </form>
 
-<?php elseif ($tab === 'whatsapp'): $w = setting('whatsapp', []); ?>
-  <h2>WhatsApp for PINs</h2>
-  <p class="muted">Used to send a temporary PIN when someone taps Forgot PIN, or when you add or reset a person. Status:
-    <?= whatsapp_ready() ? '<span class="pill ok">Ready</span>' : '<span class="pill err">Not set up</span>: until then, temporary PINs are shown to you to pass on.' ?></p>
+<?php elseif ($tab === 'email'): $m = setting('smtp', []); ?>
+  <h2>Email for PINs</h2>
+  <p class="muted">Temporary PINs (Forgot PIN, new people, resets) are emailed from this mailbox. Status:
+    <?= mail_ready() ? '<span class="pill ok">Ready</span>' : '<span class="pill err">Not set up</span>: until then, temporary PINs are shown to you to pass on.' ?></p>
   <form class="panel" method="post" autocomplete="off">
-    <?= $hidden('wa_save') ?>
+    <?= $hidden('smtp_save') ?>
     <div class="form">
-      <label class="f">Phone number ID<input name="phone_number_id" inputmode="numeric" value="<?= h($w['phone_number_id'] ?? '') ?>"></label>
-      <label class="f"><?= empty($w['token_enc']) ? 'Access token' : 'Access token (saved; leave empty to keep)' ?><input name="token" type="password" autocomplete="new-password"></label>
-      <label class="f">Template name<input name="template" placeholder="ledger_pin" value="<?= h($w['template'] ?? '') ?>"></label>
-      <label class="f">Template language<input name="language" value="<?= h($w['language'] ?? 'en') ?>"></label>
-      <label class="chk wide"><input type="checkbox" name="copy_button"<?= !isset($w['copy_button']) || $w['copy_button'] ? ' checked' : '' ?>> Template has a “Copy code” button</label>
+      <label class="f">Sending mailbox (email address)<input name="user" type="email" placeholder="no-reply@auragrandstay.in" value="<?= h($m['user'] ?? '') ?>" required></label>
+      <label class="f"><?= empty($m['pass_enc']) ? 'Mailbox password' : 'Mailbox password (saved; leave empty to keep)' ?><input name="pass" type="password" autocomplete="new-password"></label>
+      <label class="f">Sender name<input name="from_name" value="<?= h($m['from_name'] ?? 'Aura Grand Stay') ?>"></label>
+      <label class="f">Mail server (SMTP)<input name="host" value="<?= h($m['host'] ?? 'smtp.hostinger.com') ?>"></label>
+      <label class="f">Port<input name="port" type="number" value="<?= (int)($m['port'] ?? 465) ?>"></label>
+      <label class="f">Security<select name="security"><option value="ssl"<?= ($m['security'] ?? 'ssl') === 'ssl' ? ' selected' : '' ?>>SSL (port 465)</option><option value="starttls"<?= ($m['security'] ?? '') === 'starttls' ? ' selected' : '' ?>>STARTTLS (port 587)</option></select></label>
     </div>
     <div class="row"><button class="pri" type="submit">Save</button></div>
   </form>
-  <form class="panel" method="post"><?= $hidden('wa_test') ?><h3>Test</h3><p class="small muted">Sends a sample code to your own WhatsApp (<?= h(mask_phone($me['phone'])) ?: 'add your number under People' ?>). Your PIN does not change.</p><div class="row"><button>Send test message</button></div></form>
-  <div class="panel"><h3>One-time setup with Meta (about 20 minutes)</h3><ol class="help">
-    <li>Create a Meta Business account at business.facebook.com, then an app at developers.facebook.com with the WhatsApp product.</li>
-    <li>Add a phone number for the business (it can't already be used on the WhatsApp app) and verify it.</li>
-    <li>In WhatsApp Manager, create a message template: category <b>Authentication</b>, name e.g. <b>ledger_pin</b>, with the code and a “Copy code” button. Wait for approval.</li>
-    <li>Create a System User with a permanent access token that has whatsapp_business_messaging permission.</li>
-    <li>Paste the Phone number ID, the token and the template name above, save, and send a test.</li>
-  </ol><p class="small muted">Meta charges a small fee per authentication message (in India, roughly 15 paise).</p></div>
+  <form class="panel" method="post"><?= $hidden('smtp_test') ?><h3>Test</h3><p class="small muted">Sends a test email to you (<?= h($me['email'] !== '' ? $me['email'] : 'add your email under People') ?>).</p><div class="row"><button>Send test email</button></div></form>
+  <div class="panel"><h3>Set up the free mailbox on Hostinger (5 minutes)</h3><ol class="help">
+    <li>hPanel → <b>Emails</b> → choose auragrandstay.in → <b>Create email account</b>, e.g. <b>no-reply@auragrandstay.in</b>, with a strong password.</li>
+    <li>Make sure the domain's email DNS records are on (hPanel → Emails → DNS / Email authentication: MX, SPF, DKIM, DMARC). This keeps PIN emails out of spam.</li>
+    <li>Enter that address and password above. Hostinger's server is <b>smtp.hostinger.com</b>, port <b>465</b>, SSL (already filled in).</li>
+    <li>Save, then send a test email.</li>
+  </ol><p class="small muted">Included in the Hostinger Premium plan at no extra cost.</p></div>
 
 <?php else: $log = q('SELECT * FROM ags_audit ORDER BY id DESC LIMIT 300')->fetchAll(); ?>
   <h2>Activity</h2>
