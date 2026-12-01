@@ -96,10 +96,7 @@ section.block{padding-block:88px}
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:4px 0 0;padding:0;list-style:none;font-size:14.5px}
 .specs li{display:flex;gap:10px;align-items:flex-start}
 .specs li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;transform:rotate(45deg);background:var(--brass)}
-.price{display:flex;align-items:baseline;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
-.price b{font-family:var(--f-display);font-size:34px;font-weight:400}
-.price span{color:var(--muted);font-size:14px}
-.stay .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.stay .ctas{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
 .stay .btn-ghost{color:var(--ink)}
 @media (max-width:860px){.stay{grid-template-columns:1fr}.stay:nth-child(even) .stay-media{order:0}.stay-media{min-height:250px}.stay-body{padding:26px 22px}}
 @media (max-width:420px){.specs{grid-template-columns:1fr}}
@@ -352,18 +349,15 @@ const SITE = {
       photos:[["madurai-1/01","Living room"],["madurai-1/02","Living and dining"],["madurai-1/03","Living room"],["madurai-1/04","Bedroom 1"],["madurai-1/05","Bedroom 2"],["madurai-1/06","Bedroom 2"],["madurai-1/07","Bedroom 1"],["madurai-1/08","Kitchen"],["madurai-1/09","Kitchen"],["madurai-1/10","Bathroom"],["madurai-1/11","Bathroom"],["madurai-1/12","Bathroom"]],
       text:"Our first Madurai home, in Aparna Enclave off Bypass Road, about 3 km from Madurai Junction. A bright living room, two air-conditioned bedrooms and a full modular kitchen. Families travelling to Meenakshi Amman Temple love that it's close to the temple without the traffic and noise.",
       specs:["Up to 4 guests","2 air-conditioned bedrooms","Modular kitchen, fridge, RO water","Check-in 12 PM · Check-out 11 AM"],
-      price:"₹3,500", per:"/ night onwards",
       airbnb:"https://www.airbnb.co.in/rooms/1718807427353606488" },
     { id:"madurai-2", city:"Madurai", name:"Madurai House II", type:"Entire home",
       photos:[["madurai-2/01","Living room"],["madurai-2/02","Living and dining"],["madurai-2/03","Bedroom"],["madurai-2/04","Bedroom"],["madurai-2/05","Bathroom"],["madurai-2/06","Bathroom"]],
       text:"Our second Madurai home: a spacious living room with sofas and a dining table, and two bedrooms, so larger families can stay together after temple visits.",
-      specs:["Families & groups","2 bedrooms","Living and dining room","Long-stay friendly"],
-      price:"On request", per:"", airbnb:"" },
+      specs:["Families & groups","2 bedrooms","Living and dining room","Long-stay friendly"], airbnb:"" },
     { id:"chennai-1", city:"Chennai", name:"Chennai Apartment", type:"Entire apartment", sample:true,
       photos:[["chennai-apartment.svg","Photos coming soon"]],
       text:"A complete apartment on 100 Feet Radial Road, S. Kolathur, south Chennai, about 8 km from the airport. Ideal for business trips on OMR, hospital visits and longer stays, with your own living room, kitchen and a quiet place to work.",
-      specs:["Entire apartment","On 100 Feet Radial Road","Workspace & kitchen","Weekly stays welcome"],
-      price:"On request", per:"", airbnb:"" },
+      specs:["Entire apartment","On 100 Feet Radial Road","Workspace & kitchen","Weekly stays welcome"], airbnb:"" },
   ],
   amenities: [ // seen in the photos; add Wi-Fi / parking here once confirmed
     ["Entire home","No sharing with other guests","home"],
@@ -414,10 +408,9 @@ SITE.homes.forEach((h,i) => {
   if(SITE.maps[h.city]) ctas.appendChild(el("a",{class:"btn btn-ghost",href:SITE.maps[h.city],target:"_blank",rel:"noopener",text:"Get directions"}));
   if(h.airbnb) ctas.appendChild(el("a",{class:"btn btn-ghost",href:h.airbnb,target:"_blank",rel:"noopener",text:"View on Airbnb"}));
   const specs = el("ul",{class:"specs"}); h.specs.forEach(x=>specs.appendChild(el("li",{text:x})));
-  const price = el("div",{class:"price"},[el("b",{text:h.price}), el("span",{text:h.per||"best rate on enquiry"})]);
   const body = el("div",{class:"stay-body"},[
     el("div",{class:"tagrow"},[el("span",{class:"tag tag-city",text:h.city}), el("span",{class:"tag",text:h.type})]),
-    el("h3",{text:h.name}), el("p",{text:h.text}), specs, price, ctas]);
+    el("h3",{text:h.name}), el("p",{text:h.text}), specs, ctas]);
   $("#stayList").appendChild(el("article",{class:"stay",id:h.id},[media, body]));
   $("#qHome").appendChild(el("option",{value:h.name,text:h.name+" · "+h.city}));
 });
