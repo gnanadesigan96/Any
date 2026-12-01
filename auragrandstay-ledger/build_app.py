@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Build ledger/app.html (the screens served after sign-in) from the claude.ai ledger page.
+"""Build app.html (the ledger screens served after sign-in) from the claude.ai ledger page.
 
-    python3 auragrandstay-site/ledger/build_app.py
+    python3 auragrandstay-ledger/build_app.py
 
 Source: stay-ledger/stay-ledger.html. The build swaps the claude.ai database for this server's
-api.php, adds a city switcher, the signed-in person and sign-out, a People tab for the owner,
-and hides editing for view-only people.
+api.php, adds a city switcher, the signed-in person, Admin / Change PIN / Sign out, and hides
+what each role may not change. The server enforces the same rules on every request.
 """
 import pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SRC = HERE.parent.parent / "stay-ledger" / "stay-ledger.html"
+SRC = HERE.parent / "stay-ledger" / "stay-ledger.html"
 s = SRC.read_text()
 
 def r(old, new, count=1):
@@ -26,35 +26,35 @@ r('<title>Stay Ledger Madurai</title>\n<meta name="claude:viewport-fit-sides" co
   '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
   '<meta name="robots" content="noindex,nofollow">\n<title>Aura Grand Stay Ledger</title>')
 r('<style>\n', '<style>\nbody{margin:0}\n')
-r('</style>\n\n<header class="top">', '''.who{display:flex;align-items:center;gap:8px;font-size:13px}
+r('</style>\n\n<header class="top">', """.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
 .who select{width:auto;min-width:0;padding:5px 8px}
 .who form{margin:0}
 .who button{padding:5px 10px;font-size:13px}
+.who a{font-size:13px;color:var(--ink2)}
 .role-pill{font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:99px;background:var(--sunk);color:var(--muted)}
-.viewonly #addBk,.viewonly form#expForm,.viewonly form#unitForm,.viewonly form#commForm button,.viewonly form#feedForm,
-.viewonly [data-delexp],.viewonly [data-delunit],.viewonly [data-delfeed],.viewonly #clearEx,.viewonly #bkForm button[type=submit],
-.viewonly #bkDel,.viewonly a[href="#import"]{display:none!important}
-.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.chk{display:flex;align-items:center;gap:6px;font-size:14px}
-.chk input{width:auto}
+/* managers: no property, rate, calendar or import changes */
+.not-admin form#unitForm,.not-admin form#commForm button,.not-admin form#feedForm,.not-admin [data-delunit],
+.not-admin [data-delfeed],.not-admin #clearEx,.not-admin a[href="#import"],.not-admin a[href="#sync"]{display:none!important}
+.not-admin form#commForm input{pointer-events:none;opacity:.7}
+/* viewers: look only */
+.viewonly #addBk,.viewonly form#expForm,.viewonly [data-delexp],.viewonly #bkForm button[type=submit],.viewonly #bkDel{display:none!important}
 </style>
 </head>
 <body>
 <!--CTX-->
 
-<header class="top">''')
+<header class="top">""")
 r('<div class="brand"><i></i>Stay Ledger · Madurai</div>',
   '<div class="brand"><i></i>Aura Grand Stay · Ledger</div>\n'
   '      <div class="who"><select id="citySel" aria-label="City"></select><span id="whoName"></span><span class="role-pill" id="whoRole"></span>'
+  '<a href="admin.php" id="adminLink" hidden>Admin</a><a href="./?p=change">Change PIN</a>'
   '<form method="post" action="./"><input type="hidden" name="form" value="logout"><input type="hidden" name="csrf" id="logoutCsrf"><button type="submit">Sign out</button></form></div>')
-r('      <a href="#setup">Units &amp; channels</a>\n',
-  '      <a href="#setup">Units &amp; channels</a>\n      <a href="#people" id="peopleTab" hidden>People</a>\n')
 s = s.rstrip() + "\n</body>\n</html>\n"
 
 # ---- data layer: this server instead of claude.ai ----------------------------
 r('const DEMO = false; // the demo copy of this page sets true: all rows are sample data',
   r'''const DEMO = false;
-const CTX = window.CTX || {name:"", role:"viewer", cities:[], csrf:""};
+const CTX = window.CTX || {name:"", role:"viewer", cities:[], scope:{}, csrf:""};
 const CITY = (() => { let c = null; try { c = localStorage.getItem("ags-city"); } catch(e){} return CTX.cities.includes(c) ? c : CTX.cities[0]; })();
 async function api(action, params, body){
   const q = new URLSearchParams(Object.assign({action, city: CITY}, params||{}));
@@ -105,7 +105,7 @@ r('''  const timer = setTimeout(()=>{ if(!S.db){ S.err="The booking store did no
   try { db = await window.claude?.use?.("db"); } catch(e){}
   if(!db){ clearTimeout(timer); S.err = "Sign in to claude.ai to load and save bookings. Nothing is stored in this browser."; render(); return; }''',
   '''  const timer = setTimeout(()=>{ if(!S.ready.b){ S.err="The ledger server did not answer. Check your connection and reload the page."; render(); }},15000);
-  if(!CITY){ clearTimeout(timer); S.err = "Your account has no city yet. Ask the owner to give you access to Madurai or Chennai."; render(); return; }
+  if(!CITY){ clearTimeout(timer); S.err = "Your account has no city yet. Ask your admin to give you access to Madurai or Chennai."; render(); return; }
   const db = makeApiDb();''')
 
 # ---- PDF: a normal browser download on our own site --------------------------
@@ -115,67 +115,26 @@ r('''  let dl = null; try { dl = await window.claude?.use?.("downloads"); } catc
 r('return {doc, filename:(DEMO?"stay-ledger-demo-":"stay-ledger-")+monthStart().slice(0,7)+".pdf"};',
   'return {doc, filename:"aura-grand-stay-"+CITY.toLowerCase()+"-ledger-"+monthStart().slice(0,7)+".pdf"};')
 
-# ---- views: People (owner) ------------------------------------------------
-r('view = ["overview","calendar","bookings","daily","expenses","sync","import","setup"].includes(h) ? h : "overview";',
-  'view = ["overview","calendar","bookings","daily","expenses","sync","import","setup"].concat(CTX.role==="owner"?["people"]:[]).includes(h) ? h : "overview";')
-r('import:vImport, setup:vSetup}[view])();', 'import:vImport, setup:vSetup, people:vPeople}[view])();')
-r('// ---------- bindings ----------', r'''// ---------- people (owner only) ----------
-let people = null, peopleErr = null, editingPerson = null;
-async function loadPeople(){ try { people = (await api("users")).users; peopleErr = null; } catch(e){ peopleErr = e.message || e.code; } render(); }
-function vPeople(){
-  if(people === null && !peopleErr){ loadPeople(); return `<div class="empty">Loading people…</div>`; }
-  if(peopleErr) return `<div class="panel warnbox">${esc(peopleErr)}</div>`;
-  const p = editingPerson ? people.find(x => x.id === editingPerson) : null;
-  const roleLabel = {owner:"Owner · everything", editor:"Can view and add entries", viewer:"View only"};
-  const rows = people.map(x => `<tr><td><b>${esc(x.name)}</b>${x.me?' <span class="muted small">(you)</span>':""}</td><td>${x.cities.map(esc).join(", ")}</td><td>${esc(roleLabel[x.role]||x.role)}</td>
-    <td class="small muted">${x.last_login? new Date(x.last_login*1000).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}) : "Never"}${x.locked_until*1000>Date.now()?' · <span style="color:var(--bad)">locked</span>':""}</td>
-    <td><button class="icon" data-editp="${x.id}">Edit</button> ${x.me?"":`<button class="icon danger" data-delp="${x.id}">Remove</button>`}</td></tr>`).join("");
-  return `<section class="sec"><div class="sechead"><h2>People</h2><span class="small muted">Each person signs in at this page with their name and PIN.</span></div>
-  <div class="tbl"><table><thead><tr><th>Name</th><th>Cities</th><th>Access</th><th>Last sign-in</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>
-  <section class="panel sec"><h3>${p ? "Edit " + esc(p.name) : "Add a person"}</h3>
-  <form id="personForm" class="form">
-    <label class="f">Name<input id="pName" required maxlength="60" value="${esc(p?p.name:"")}"></label>
-    <label class="f">${p ? "New PIN (leave empty to keep)" : "PIN (4–8 digits)"}<input id="pPin" inputmode="numeric" pattern="\\d{4,8}" maxlength="8" ${p?"":"required"}></label>
-    <label class="f">Access<select id="pRole">${["editor","viewer","owner"].map(r=>`<option value="${r}"${(p?p.role:"editor")===r?" selected":""}>${roleLabel[r]}</option>`).join("")}</select></label>
-    <div class="f wide"><span class="small muted">Cities</span><div class="row">${["Madurai","Chennai"].map(c=>`<label class="chk"><input type="checkbox" class="pCity" value="${c}"${(p?p.cities.includes(c):true)?" checked":""}>${c}</label>`).join("")}</div></div>
-    <div class="wide row"><button class="pri" type="submit">${p ? "Save changes" : "Add person"}</button>${p?'<button type="button" id="pCancel">Cancel</button>':""}
-      <span class="small muted">Share the name and PIN with them privately. Five wrong PINs lock that name for 15 minutes.</span></div>
-  </form></section>`;
-}
-function bindPeople(){
-  document.querySelectorAll("[data-editp]").forEach(b => b.onclick = () => { editingPerson = +b.dataset.editp; render(); });
-  document.querySelectorAll("[data-delp]").forEach(b => { let armed = false; b.onclick = async () => {
-    if(!armed){ armed = true; b.textContent = "Confirm"; return; }
-    try { await api("user_delete", {}, {id:+b.dataset.delp}); toast("Removed"); people = null; render(); } catch(e){ toast(e.message||e.code); } }; });
-  const c = $("#pCancel"); if(c) c.onclick = () => { editingPerson = null; render(); };
-  if(!$("#personForm")) return;
-  $("#personForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const body = {id: editingPerson || 0, name: $("#pName").value.trim(), pin: $("#pPin").value.trim(), role: $("#pRole").value,
-      cities: [...document.querySelectorAll(".pCity:checked")].map(x => x.value)};
-    try { await api("user_save", {}, body); toast(editingPerson ? "Saved" : "Person added"); editingPerson = null; people = null; render(); }
-    catch(err){ toast(err.message || err.code); }
-  });
-}
 
-// ---------- bindings ----------''')
-r('function bind(){\n', 'function bind(){\n  if(view==="people") bindPeople();\n')
-
-# ---- header: city, person, sign out ---------------------------------------
+# ---- header: city, person, links --------------------------------------------
 r('if(DEMO){ document.getElementById("demoRibbon").hidden = false;',
-  r'''(() => {
+  r"""(() => {
   const sel = document.getElementById("citySel");
   CTX.cities.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; if(c === CITY) o.selected = true; sel.appendChild(o); });
   if(CTX.cities.length < 2) sel.disabled = true;
   sel.onchange = () => { try { localStorage.setItem("ags-city", sel.value); } catch(e){} location.reload(); };
   document.getElementById("whoName").textContent = CTX.name;
-  document.getElementById("whoRole").textContent = {owner:"Owner", editor:"Can edit", viewer:"View only"}[CTX.role] || CTX.role;
+  document.getElementById("whoRole").textContent = {admin:"Admin", manager:"Manager", viewer:"View only"}[CTX.role] || CTX.role;
   document.getElementById("logoutCsrf").value = CTX.csrf;
-  if(CTX.role === "owner") document.getElementById("peopleTab").hidden = false;
+  if(CTX.role === "admin") document.getElementById("adminLink").hidden = false; else document.body.classList.add("not-admin");
   if(CTX.role === "viewer") document.body.classList.add("viewonly");
+  const sc = CTX.scope && CTX.scope[CITY];
+  if(Array.isArray(sc)) document.getElementById("whoName").title = "You can see: " + sc.join(", ");
+  if(CTX.flash) setTimeout(() => toast(CTX.flash), 300);
   document.title = "Ledger · " + (CITY || "") + " · Aura Grand Stay";
 })();
-if(DEMO){ document.getElementById("demoRibbon").hidden = false;''')
+if(DEMO){ document.getElementById("demoRibbon").hidden = false;""")
+r('${st?.lastRun?"Claude scheduled task":"runs as a Claude scheduled task"}', '${st?.lastRun?"server sync":"refreshes every 3 hours on the server"}')
 
 out = HERE / "app.html"
 out.write_text(s)

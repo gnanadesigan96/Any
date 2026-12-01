@@ -1,0 +1,39 @@
+Message-ID: <airbnb-payout@test.local>
+Date: Mon, 16 Nov 2026 05:32:58 +0000
+From: Airbnb <automated@airbnb.com>
+To: host@example.com
+Subject: We sent a payout of ₹2,862.00 INR
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUNDARY123"
+
+--BOUNDARY123
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+=E2=82=B92,862.00 INR was sent today
+
+Details
+
+Ravi Shankar =E2=82=B93,042.00 INR
+
+Home =E2=80=A2 11/15/2026 - 11/16/2026
+
+Very near to Town. ie., Kovil RailwayStation. (1718807427353606488)
+
+HMTEST0002
+
+Ravi Shankar -=E2=82=B9180.00 INR
+
+Tax Withholding for India Income =E2=80=A2 11/15/2026 - 11/16/2026
+
+Very near to Town. ie., Kovil RailwayStation. (1718807427353606488)
+
+HMTEST0002
+
+Total paid: =E2=82=B92,862.00 INR
+
+--BOUNDARY123
+Content-Type: text/html; charset="UTF-8"
+
+<p>html part</p>
+--BOUNDARY123--

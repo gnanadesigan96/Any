@@ -1,0 +1,60 @@
+Message-ID: <airbnb-confirmed@test.local>
+Date: Sat, 26 Dec 2026 08:04:47 +0000
+From: Airbnb <automated@airbnb.com>
+To: host@example.com
+Subject: =?UTF-8?Q?Reservation_confirmed_-_Asha_Kumar_arrives_Dec_28?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUNDARY123"
+
+--BOUNDARY123
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+NEW BOOKING CONFIRMED! ASHA ARRIVES DEC 28.
+
+https://www.airbnb.co.in/hosting/reservations/details/HMTEST0001?isPending=
+=3Dtrue Asha Kumar
+
+https://www.airbnb.co.in/rooms/1718807427353606488?src_section=3DBOOKING_EM=
+AIL_HERO_IMAGE
+
+VERY NEAR TO TOWN. IE., KOVIL RAILWAYSTATION.
+
+Entire home/apt
+
+Check-in Checkout
+
+Mon, Dec 28 Fri, Jan 1
+
+12:00 PM 11:00 AM
+
+GUESTS
+
+3 adults, 1 child, 1 infant
+
+CONFIRMATION CODE
+HMTEST0001
+
+GUEST PAID
+
+=E2=82=B93,850.00 x 4 nights =E2=82=B915,400.00
+
+TOTAL (INR) =E2=82=B916,275.00
+
+HOST PAYOUT
+
+4 nights room fee =E2=82=B915,400.00
+
+Cleaning fee =E2=82=B9100.00
+
+Top-rated guests discount -=E2=82=B9525.00
+
+Host service fee (15.5%) -=E2=82=B92,323.88
+
+YOU EARN =E2=82=B912,651.12
+
+--BOUNDARY123
+Content-Type: text/html; charset="UTF-8"
+
+<p>html part</p>
+--BOUNDARY123--

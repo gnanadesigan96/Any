@@ -1,3 +1,4 @@
 config.php
+ledger-config.php
 *.sqlite
 *-ledger.json

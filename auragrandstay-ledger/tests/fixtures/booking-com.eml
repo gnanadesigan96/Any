@@ -1,0 +1,19 @@
+Message-ID: <booking-com@test.local>
+Date: Sun, 3 Jan 2027 11:00:00 +0000
+From: Booking.com <noreply@booking.com>
+To: host@example.com
+Subject: New booking received
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="BOUNDARY123"
+
+--BOUNDARY123
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+You have a new booking 4521876390.
+
+--BOUNDARY123
+Content-Type: text/html; charset="UTF-8"
+
+<p>html part</p>
+--BOUNDARY123--

@@ -1,0 +1,21 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Always use HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Browsers must always use HTTPS for this site
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Only the pages people open are reachable; everything else is refused
+<FilesMatch ".*">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(index\.php|api\.php|admin\.php|setup\.php)?$">
+  Require all granted
+</FilesMatch>
