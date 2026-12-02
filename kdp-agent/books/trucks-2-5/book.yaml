@@ -1,7 +1,7 @@
 id: trucks-2-5
 title: "Count & Color Construction Trucks"
 subtitle: "Big & Easy Coloring Book for Kids Ages 2-5: Learn Numbers 1-20 and 30 Truck Names with Excavators, Dump Trucks, Diggers, Cranes & More"
-author: "Your Pen Name"   # change before publishing; reuse it for the whole series
+author: "Doodle Sprout"   # series brand; change here to rename everywhere
 age: "2 to 5"
 designs: 50
 paper: white
@@ -60,6 +60,12 @@ cover:
   title_small: "COUNT & COLOR"
   title_big: "CONSTRUCTION TRUCKS"
   badges: ["50 TRUCKS", "1-20 COUNTING"]
+  badges_top_in: 3.1
+  back_bullets:
+    - "20 counting pages, from 1 to 20"
+    - "30 trucks, each with its name"
+    - "Single-sided: no bleed-through"
+    - "Big 8.5 x 11 inch pages"
   strip: "Ages 2-5 • Big & Easy • Single-Sided"
   back_color: "#ffd23f"
   back_headline: "Count, color and learn!"

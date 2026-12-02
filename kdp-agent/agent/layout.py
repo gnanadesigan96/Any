@@ -203,21 +203,36 @@ def cover_html(book, page_count, front_art, sample_arts):
     full_w, full_h = 2 * w + spine + 2 * BLEED, h + 2 * BLEED
     c = book["cover"]
     safe = BLEED + 0.375
+    strip_h = 0.85 + BLEED
+    panel_w = w + BLEED
+    # Fit the art to the panel width, sitting on the bottom strip; if it is wider than the panel's
+    # shape, the space above it is filled with the art's own sky colour instead of cropping the sides.
+    with Image.open(front_art) as im:
+        art_aspect = im.width / im.height
+        sky = "#%02x%02x%02x" % im.convert("RGB").getpixel((im.width // 2, 2))
+    if art_aspect > panel_w / (full_h - strip_h):
+        art_css = f"position:absolute;left:0;bottom:{strip_h}in;width:100%;height:auto"
+    else:
+        art_css = "width:100%;height:100%;object-fit:cover"
     badges = "".join(f'<div class="badge">{_esc(b)}</div>' for b in c.get("badges", []))
+    items = c.get("back_bullets", [])
+    bullets = "<ul>" + "".join(f"<li>{_esc(i)}</li>" for i in items) + "</ul>" if items else ""
     samples = "".join(
         f'<img src="file://{os.path.abspath(p)}">' for p in sample_arts[:3]
     )
     css = _font_css() + f"""
 @page{{size:{full_w}in {full_h}in;margin:0}}*{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:{full_w}in;height:{full_h}in;position:relative;font-family:Fredoka;background:{c.get("back_color", "#ffd23f")}}}
-.front{{position:absolute;top:0;right:0;width:{w + BLEED}in;height:{full_h}in;overflow:hidden}}
-.front img.bg{{width:100%;height:100%;object-fit:cover}}
+.front{{position:absolute;top:0;right:0;width:{panel_w}in;height:{full_h}in;overflow:hidden;background:{sky}}}
+.front img.bg{{{art_css}}}
 .title{{position:absolute;left:{0.375}in;right:{safe}in;top:{safe}in;text-align:center;color:#fff;
   -webkit-text-stroke:.09in #1b2a4a;paint-order:stroke fill;font-weight:600;line-height:1.02}}
 .title .small{{font-size:34pt;display:block}}.title .big{{font-size:58pt;display:block}}
-.badges{{position:absolute;right:{safe}in;top:{h * 0.42}in;display:flex;flex-direction:column;gap:.2in}}
-.badge{{width:1.45in;height:1.45in;border-radius:50%;background:#e63946;color:#fff;border:.07in solid #fff;
-  display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:17pt;line-height:1.05;padding:.1in}}
+.title .by{{font-size:18pt;display:block;margin-top:.12in;-webkit-text-stroke:.05in #1b2a4a}}
+.badges{{position:absolute;left:{0.375}in;right:{safe}in;top:{c.get("badges_top_in", 3.25)}in;display:flex;
+  justify-content:center;gap:.35in}}
+.badge{{width:1.25in;height:1.25in;border-radius:50%;background:#e63946;color:#fff;border:.07in solid #fff;
+  display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:14pt;line-height:1.05;padding:.08in}}
 .strip{{position:absolute;left:0;right:0;bottom:0;height:{0.85 + BLEED}in;padding-bottom:{BLEED}in;
   background:repeating-linear-gradient(45deg,#111 0 .25in,#ffd23f .25in .5in);display:flex;align-items:center;justify-content:center}}
 .strip span{{background:#fff;padding:.06in .25in;border-radius:.15in;font-weight:600;font-size:15pt}}
@@ -226,14 +241,17 @@ body{{width:{full_w}in;height:{full_h}in;position:relative;font-family:Fredoka;b
 .back .blurb b{{font-weight:600;font-size:20pt;display:block;margin-bottom:.1in}}
 .back .samples{{display:flex;gap:.2in;margin-top:.35in}}
 .back .samples img{{width:2.3in;height:3in;object-fit:contain;background:#fff;border:.04in solid #111;border-radius:.1in;padding:.08in}}
+.back ul{{margin-top:.35in;background:#fff;border-radius:.2in;padding:.25in .25in .25in .55in;
+  font-size:15pt;font-weight:400;line-height:1.6;width:4.6in}}
 .barcode{{position:absolute;right:{0.375}in;bottom:{safe}in;width:2in;height:1.2in;background:#fff}}
 """
     body = (
         f'<div class="back"><div class="blurb"><b>{_esc(c.get("back_headline", ""))}</b>{_esc(c.get("back_blurb", ""))}</div>'
-        f'<div class="samples">{samples}</div><div class="barcode"></div></div>'
+        f'<div class="samples">{samples}</div>{bullets}<div class="barcode"></div></div>'
         f'<div class="front"><img class="bg" src="file://{os.path.abspath(front_art)}">'
         f'<div class="title"><span class="small">{_esc(c.get("title_small", ""))}</span>'
-        f'<span class="big">{_esc(c.get("title_big", book["title"]))}</span></div>'
+        f'<span class="big">{_esc(c.get("title_big", book["title"]))}</span>'
+        f'<span class="by">by {_esc(book["author"])}</span></div>'
         f'<div class="badges">{badges}</div><div class="strip"><span>{_esc(c.get("strip", ""))}</span></div></div>'
     )
     doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
