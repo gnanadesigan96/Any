@@ -1,6 +1,6 @@
-# ABC & Color Fruits and Vegetables
+# ABC & Color Fruits & Veggies
 
-**Subtitle:** Alphabet Coloring Book for Toddlers Ages 2-5: Learn Letters A to Z with 52 Big & Easy Pages
+**Subtitle:** Alphabet Coloring Book for Toddlers Ages 2-5: Learn Letters A to Z with 52 Cute Fruits and Vegetables
 
 **Author (pen name):** Doodle Sprout
 
