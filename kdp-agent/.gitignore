@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+books/*/art/raw/
+books/*/art/dry-run/
+books/*/cover/*dry-run*
+books/*/output/*.html
+books/*/output/previews/

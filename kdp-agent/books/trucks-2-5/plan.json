@@ -1,0 +1,504 @@
+{
+  "pages": [
+    {
+      "number": 1,
+      "kind": "counting",
+      "numeral": "1",
+      "title": "ONE",
+      "subtitle": "excavator",
+      "count": 1,
+      "scene": "one big excavator digging into a small pile of dirt, side view, simple ground line",
+      "fact": ""
+    },
+    {
+      "number": 2,
+      "kind": "counting",
+      "numeral": "2",
+      "title": "TWO",
+      "subtitle": "dump trucks",
+      "count": 2,
+      "scene": "a dump truck, side view, empty bed, with the kid driver in the cab",
+      "fact": ""
+    },
+    {
+      "number": 3,
+      "kind": "counting",
+      "numeral": "3",
+      "title": "THREE",
+      "subtitle": "cement mixers",
+      "count": 3,
+      "scene": "a cement mixer truck, side view, with the kid driver in the cab",
+      "fact": ""
+    },
+    {
+      "number": 4,
+      "kind": "counting",
+      "numeral": "4",
+      "title": "FOUR",
+      "subtitle": "bulldozers",
+      "count": 4,
+      "scene": "a bulldozer with a big front blade, side view, with the kid driver in the cab",
+      "fact": ""
+    },
+    {
+      "number": 5,
+      "kind": "counting",
+      "numeral": "5",
+      "title": "FIVE",
+      "subtitle": "traffic cones",
+      "count": 5,
+      "scene": "a large traffic cone with two stripes",
+      "fact": ""
+    },
+    {
+      "number": 6,
+      "kind": "counting",
+      "numeral": "6",
+      "title": "SIX",
+      "subtitle": "hard hats",
+      "count": 6,
+      "scene": "a construction hard hat, front view",
+      "fact": ""
+    },
+    {
+      "number": 7,
+      "kind": "counting",
+      "numeral": "7",
+      "title": "SEVEN",
+      "subtitle": "wheelbarrows",
+      "count": 7,
+      "scene": "a wheelbarrow, side view",
+      "fact": ""
+    },
+    {
+      "number": 8,
+      "kind": "counting",
+      "numeral": "8",
+      "title": "EIGHT",
+      "subtitle": "tires",
+      "count": 8,
+      "scene": "a big truck tire, front view",
+      "fact": ""
+    },
+    {
+      "number": 9,
+      "kind": "counting",
+      "numeral": "9",
+      "title": "NINE",
+      "subtitle": "shovels",
+      "count": 9,
+      "scene": "a shovel standing upright",
+      "fact": ""
+    },
+    {
+      "number": 10,
+      "kind": "counting",
+      "numeral": "10",
+      "title": "TEN",
+      "subtitle": "toolboxes",
+      "count": 10,
+      "scene": "a closed toolbox with a handle",
+      "fact": ""
+    },
+    {
+      "number": 11,
+      "kind": "counting",
+      "numeral": "11",
+      "title": "ELEVEN",
+      "subtitle": "road signs",
+      "count": 11,
+      "scene": "a blank diamond-shaped road sign on a short post",
+      "fact": ""
+    },
+    {
+      "number": 12,
+      "kind": "counting",
+      "numeral": "12",
+      "title": "TWELVE",
+      "subtitle": "hammers",
+      "count": 12,
+      "scene": "a simple chunky hammer",
+      "fact": ""
+    },
+    {
+      "number": 13,
+      "kind": "counting",
+      "numeral": "13",
+      "title": "THIRTEEN",
+      "subtitle": "buckets",
+      "count": 13,
+      "scene": "a bucket with a handle",
+      "fact": ""
+    },
+    {
+      "number": 14,
+      "kind": "counting",
+      "numeral": "14",
+      "title": "FOURTEEN",
+      "subtitle": "wrenches",
+      "count": 14,
+      "scene": "a chunky wrench",
+      "fact": ""
+    },
+    {
+      "number": 15,
+      "kind": "counting",
+      "numeral": "15",
+      "title": "FIFTEEN",
+      "subtitle": "pipes",
+      "count": 15,
+      "scene": "a short thick pipe at a slight angle",
+      "fact": ""
+    },
+    {
+      "number": 16,
+      "kind": "counting",
+      "numeral": "16",
+      "title": "SIXTEEN",
+      "subtitle": "rocks",
+      "count": 16,
+      "scene": "a big rounded boulder",
+      "fact": ""
+    },
+    {
+      "number": 17,
+      "kind": "counting",
+      "numeral": "17",
+      "title": "SEVENTEEN",
+      "subtitle": "sandbags",
+      "count": 17,
+      "scene": "a plump sandbag",
+      "fact": ""
+    },
+    {
+      "number": 18,
+      "kind": "counting",
+      "numeral": "18",
+      "title": "EIGHTEEN",
+      "subtitle": "barrels",
+      "count": 18,
+      "scene": "a striped traffic barrel",
+      "fact": ""
+    },
+    {
+      "number": 19,
+      "kind": "counting",
+      "numeral": "19",
+      "title": "NINETEEN",
+      "subtitle": "paint cans",
+      "count": 19,
+      "scene": "a paint can with a lid and handle",
+      "fact": ""
+    },
+    {
+      "number": 20,
+      "kind": "counting",
+      "numeral": "20",
+      "title": "TWENTY",
+      "subtitle": "bricks",
+      "count": 20,
+      "scene": "a simple rectangular brick",
+      "fact": ""
+    },
+    {
+      "number": 21,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "EXCAVATOR",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a big excavator lifting a full bucket of dirt, side view",
+      "fact": ""
+    },
+    {
+      "number": 22,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "MINI EXCAVATOR",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a small excavator digging a little hole next to a traffic cone",
+      "fact": ""
+    },
+    {
+      "number": 23,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "BULLDOZER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a bulldozer pushing a pile of big rocks with its blade",
+      "fact": ""
+    },
+    {
+      "number": 24,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "DUMP TRUCK",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a dump truck tipping a load of rocks from its raised bed",
+      "fact": ""
+    },
+    {
+      "number": 25,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "ARTICULATED DUMP TRUCK",
+      "subtitle": "",
+      "count": 1,
+      "scene": "an articulated dump truck with a bend in the middle, driving on a dirt road",
+      "fact": ""
+    },
+    {
+      "number": 26,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "CEMENT MIXER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a cement mixer truck pouring concrete down its chute",
+      "fact": ""
+    },
+    {
+      "number": 27,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "CONCRETE PUMP",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a concrete pump truck with its long folding arm stretched up",
+      "fact": ""
+    },
+    {
+      "number": 28,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "MOBILE CRANE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a mobile crane truck lifting a steel beam with a hook",
+      "fact": ""
+    },
+    {
+      "number": 29,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "TOWER CRANE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a tall tower crane next to a half-built building frame",
+      "fact": ""
+    },
+    {
+      "number": 30,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "WRECKING BALL",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a crane swinging a big wrecking ball toward a simple brick wall",
+      "fact": ""
+    },
+    {
+      "number": 31,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "BACKHOE LOADER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a backhoe loader with a front bucket and a digging arm at the back",
+      "fact": ""
+    },
+    {
+      "number": 32,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "WHEEL LOADER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a wheel loader scooping gravel in its big front bucket",
+      "fact": ""
+    },
+    {
+      "number": 33,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "SKID STEER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a small skid steer loader carrying a pallet of bricks",
+      "fact": ""
+    },
+    {
+      "number": 34,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "ROAD ROLLER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a road roller flattening a smooth road",
+      "fact": ""
+    },
+    {
+      "number": 35,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "ASPHALT PAVER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "an asphalt paver laying a fresh strip of road",
+      "fact": ""
+    },
+    {
+      "number": 36,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "MOTOR GRADER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a motor grader with its long blade under the middle, smoothing dirt",
+      "fact": ""
+    },
+    {
+      "number": 37,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "FORKLIFT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a forklift lifting a stack of boxes on a pallet",
+      "fact": ""
+    },
+    {
+      "number": 38,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "TELEHANDLER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a telehandler with its long arm lifting a pallet up high",
+      "fact": ""
+    },
+    {
+      "number": 39,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "CHERRY PICKER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a boom lift truck raising a basket up to a street light",
+      "fact": ""
+    },
+    {
+      "number": 40,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "SCISSOR LIFT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a scissor lift raised high with a safety rail on top",
+      "fact": ""
+    },
+    {
+      "number": 41,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "DRILL RIG",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a drill rig truck with a tall drill pointing into the ground",
+      "fact": ""
+    },
+    {
+      "number": 42,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "TRENCHER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a trencher digging a long narrow trench",
+      "fact": ""
+    },
+    {
+      "number": 43,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "FLATBED TRUCK",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a flatbed truck carrying a small bulldozer on its back",
+      "fact": ""
+    },
+    {
+      "number": 44,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "SEMI TRUCK",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a big semi truck pulling a long trailer, side view",
+      "fact": ""
+    },
+    {
+      "number": 45,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "TOW TRUCK",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a tow truck with its hook raised",
+      "fact": ""
+    },
+    {
+      "number": 46,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "WATER TRUCK",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a water truck spraying water onto a dusty road",
+      "fact": ""
+    },
+    {
+      "number": 47,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "STREET SWEEPER",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a street sweeper truck with round brushes cleaning a road",
+      "fact": ""
+    },
+    {
+      "number": 48,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "SNOW PLOW",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a snow plow truck pushing snow with a big front blade",
+      "fact": ""
+    },
+    {
+      "number": 49,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "PICKUP TRUCK",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a pickup truck with traffic cones in the back",
+      "fact": ""
+    },
+    {
+      "number": 50,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "BUILDING SITE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a busy construction site with an excavator, a dump truck and a crane together, big shapes, no small details",
+      "fact": ""
+    }
+  ]
+}

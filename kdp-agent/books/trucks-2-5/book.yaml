@@ -1,0 +1,69 @@
+id: trucks-2-5
+title: "Count & Color Construction Trucks"
+subtitle: "Big & Easy Coloring Book for Kids Ages 2-5: Learn Numbers 1-20 and 30 Truck Names with Excavators, Dump Trucks, Diggers, Cranes & More"
+author: "Your Pen Name"   # change before publishing; reuse it for the whole series
+age: "2 to 5"
+designs: 50
+paper: white
+trim: {width_in: 8.5, height_in: 11}
+
+front_matter: [title, belongs_to, blank, test_colors]
+review_note: "Did your little builder enjoy this book? A short review helps us make more."
+
+image:
+  model: gpt-image-2
+  size: 1632x2112        # 8.5 x 11 shape; upscaled to 300 dpi afterwards
+  quality: high
+  style_reference_page: 1  # later pages are drawn as edits of approved page 1, to keep one style
+
+brief: |
+  A coloring book for toddlers ages 2-5. Pages 1-20 teach counting 1 to 20 with construction
+  objects; pages 21-50 show one construction vehicle each, labeled with its name.
+
+style: |
+  Children's coloring book page for ages 2-5. Black and white line art only. Thick, bold, clean black
+  outlines of even width. No shading, no gray, no color, no hatching, no text, no letters, no numbers.
+  Pure white background. Simple, rounded, friendly cartoon style with large shapes and few small details.
+  If the vehicle has a cab, show the same smiling kid driver wearing a hard hat inside it.
+  Vertical portrait layout. Keep a wide white margin on all sides; nothing touches the edges.
+
+object_style: |
+  Children's coloring book clip art for ages 2-5. Exactly ONE object, centered, nothing else: no ground,
+  no background, no shadows. Black and white line art only. Thick, bold, clean black outlines of even
+  width. No shading, no gray, no color, no text. Simple, rounded, friendly cartoon style with large shapes.
+
+review_checklist: |
+  - Pure black line art on white: no gray tones, shading, hatching or color.
+  - Filled solid black areas no bigger than a wheel hub.
+  - Thick, clean, unbroken outlines; no wobbly, sketchy or doubled lines.
+  - The vehicle or object is drawn correctly (right number of wheels, one boom and bucket on an
+    excavator, parts attached where they belong). A child who loves trucks would not spot a mistake.
+  - No letters, numbers, logos or garbled text anywhere.
+  - Shapes are big enough for a toddler to color with a crayon; no tiny details.
+  - Nothing is cut off at the edges of the image.
+  - Matches the description of what the image should show.
+
+cover_prompt: |
+  Bright, cheerful children's book cover illustration, vertical. One big friendly yellow excavator in the
+  center-lower part, its left half fully colored and its right half shown as black outline coloring-book
+  line art, with a large orange crayon touching the outline. A smiling kid driver in a hard hat in the cab.
+  Light blue sky, simple green ground. Clean, bold, rounded cartoon style. Leave the top third empty sky
+  for a title. No text, no letters, no numbers.
+
+cover_checklist: |
+  - No text, letters, numbers or logos anywhere.
+  - The top third is mostly empty sky with room for a title.
+  - The excavator is drawn correctly and clearly reads as half colored, half outline.
+  - Bright, cheerful colors that stand out as a small thumbnail.
+
+cover:
+  title_small: "COUNT & COLOR"
+  title_big: "CONSTRUCTION TRUCKS"
+  badges: ["50 TRUCKS", "1-20 COUNTING"]
+  strip: "Ages 2-5 • Big & Easy • Single-Sided"
+  back_color: "#ffd23f"
+  back_headline: "Count, color and learn!"
+  back_blurb: >-
+    Little builders count from 1 to 20 with dump trucks, cones and bricks, then meet 30 real
+    construction vehicles, each labeled with its name. 50 big, bold, single-sided pages made for
+    small hands and fat crayons.

@@ -1,0 +1,78 @@
+id: machines-5-9
+title: "Mighty Machines at Work"
+subtitle: "A Detailed Construction Coloring Book for Kids Ages 5-9: 50 Big Scenes of Excavators, Cranes, Bulldozers and Dump Trucks, with Fun Facts on Every Page"
+author: "Your Pen Name"   # same pen name as the toddler book
+age: "5 to 9"
+designs: 50
+paper: white
+trim: {width_in: 8.5, height_in: 11}
+
+front_matter: [title, belongs_to, blank, test_colors]
+review_note: "Thanks for building with us! A short review helps other families find this book."
+
+image:
+  model: gpt-image-2
+  size: 1632x2112
+  quality: high
+  style_reference_page: 1
+
+brief: |
+  A coloring book for kids ages 5-9 who love construction machines. Every page is a big, detailed,
+  realistic scene of one main machine at work on a real job site: city towers, highways, bridges,
+  tunnels, mines, ports, demolition, road repair, at different times and places. Include a wide range
+  of machines (excavators, bulldozers, cranes of several kinds, dump trucks, loaders, graders, pavers,
+  rollers, drills, tunnel boring machines, pile drivers, concrete pumps and mixers, haul trucks).
+  All pages are kind "scene". Every page has a fun fact about how the main machine works.
+  Finish with a few especially grand pages: a giant mining haul truck, a tunnel boring machine,
+  a bridge being built, and a city skyline construction site.
+
+style: |
+  Detailed coloring book page for kids ages 5-9. Black and white line art only, clean confident
+  outlines of medium thickness, with bolder outlines on the main machine. Realistic proportions and
+  correct mechanical details on the machines, in a lively illustrated style. A full scene with a
+  background (buildings, hills, clouds, workers in hard hats, cones, materials) that fills the page.
+  Every area is a closed shape that can be colored; no shading, no gray, no hatching, no solid black
+  fills, no text, no letters, no numbers, no logos. Vertical portrait layout. Keep a white margin on
+  all sides; nothing important touches the edges.
+
+object_style: |
+  (not used in this book)
+
+review_checklist: |
+  - Pure black line art on white: no gray tones, shading, hatching, gradients or color.
+  - No large solid black areas; every region is an open shape a child can color.
+  - Clean, unbroken outlines; no sketchy, doubled or smeared lines.
+  - The main machine is mechanically correct (wheels or tracks, arms, buckets, booms and cabs in the
+    right places and numbers). A child who knows machines would not spot a mistake.
+  - The scene is rich and full but not cluttered: the smallest areas are still big enough for colored
+    pencils (no confetti-sized fragments).
+  - No letters, numbers, logos, brand names or garbled text anywhere.
+  - People, if present, look natural (correct hands and faces) and wear safety gear.
+  - Nothing important is cut off at the edges.
+  - Matches the description of what the image should show.
+
+cover_prompt: |
+  Dramatic, colorful children's book cover illustration, vertical. A giant yellow excavator and a tall
+  tower crane at a busy city construction site at golden hour, seen from a low exciting angle, with a
+  dump truck and workers in hard hats. Rich detail, bright saturated colors, crisp illustrated style.
+  The lower-right third of the excavator is shown as black outline coloring-book line art, with colored
+  pencils lying beside it. Leave the top third as open sky for a title. No text, no letters, no numbers, no logos.
+
+cover_checklist: |
+  - No text, letters, numbers or logos anywhere.
+  - The top third is mostly open sky with room for a title.
+  - The machines are mechanically correct.
+  - Part of the excavator clearly reads as coloring-book outline art.
+  - Exciting, colorful and clear as a small thumbnail.
+
+cover:
+  title_small: "MIGHTY MACHINES"
+  title_big: "AT WORK"
+  badges: ["50 BIG SCENES", "FUN FACTS"]
+  strip: "Ages 5-9 • Detailed Scenes • Single-Sided"
+  back_color: "#2b4c7e"
+  back_headline: "Step onto the job site!"
+  back_blurb: >-
+    Fifty big, detailed scenes of real machines at work: tower cranes over the city, tunnel boring
+    machines under it, giant haul trucks in the mine, and more. Every page has a fun fact about how
+    the machine works. Single-sided pages for markers and colored pencils.

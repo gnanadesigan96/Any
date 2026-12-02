@@ -1,0 +1,8 @@
+{
+  "name": "kdp-agent",
+  "private": true,
+  "description": "PDF rendering for the coloring book pipeline",
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

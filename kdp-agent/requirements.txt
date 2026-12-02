@@ -1,0 +1,4 @@
+anthropic>=2.16
+openai>=3.60
+pillow>=10
+pyyaml>=6
