@@ -52,14 +52,31 @@ def _label(page, inner_w):
         )
     # Single centred word: shrink the font for long names so it always fits.
     title = page["title"]
-    size = min(170, int(1080 / max(1, len(title)) / 0.72))
+    words = title.split()
+    if len(title) > 12 and len(words) > 1:
+        # Two lines, split where the halves are most even.
+        cut = min(range(1, len(words)),
+                  key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+        lines = [" ".join(words[:cut]), " ".join(words[cut:])]
+        size = min(100, int(1080 / max(len(s) for s in lines) / 0.72))
+        ys = [95, 95 + int(size * 1.18)]
+        view_h = ys[1] + 20
+    else:
+        lines = [title]
+        size = min(170, int(1080 / max(1, len(title)) / 0.72))
+        ys, view_h = [160], 200
     stroke = max(6, round(size * 0.075))
     spacing = max(6, round(size * 0.07))
+    texts = "".join(
+        f'<text x="568" y="{y}" font-size="{size}" text-anchor="middle">{_esc(s)}</text>'
+        for s, y in zip(lines, ys)
+    )
     return (
-        f'<svg class="label" style="width:{inner_w}in;height:1.35in" viewBox="0 0 1136 200">'
+        f'<svg class="label" style="width:{inner_w}in;height:{1.35 * view_h / 200:.2f}in" '
+        f'viewBox="0 0 1136 {view_h}">'
         f'<g fill="#fff" stroke="#000" stroke-width="{stroke}" paint-order="stroke" stroke-linejoin="round" '
         f'font-family="Fredoka" font-weight="600" style="letter-spacing:{spacing}px;font-kerning:none">'
-        f'<text x="568" y="160" font-size="{size}" text-anchor="middle">{_esc(title)}</text></g></svg>'
+        f'{texts}</g></svg>'
     )
 
 
