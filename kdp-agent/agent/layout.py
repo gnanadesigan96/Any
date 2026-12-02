@@ -58,8 +58,9 @@ def _label(page, inner_w):
         cut = min(range(1, len(words)),
                   key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
         lines = [" ".join(words[:cut]), " ".join(words[cut:])]
-        size = min(100, int(1080 / max(len(s) for s in lines) / 0.72))
-        ys = [95, 95 + int(size * 1.18)]
+        size = min(125, int(1080 / max(len(s) for s in lines) / 0.72))
+        first = int(size * 0.85) + 10
+        ys = [first, first + int(size * 1.18)]
         view_h = ys[1] + 20
     else:
         lines = [title]
