@@ -1,0 +1,504 @@
+{
+  "pages": [
+    {
+      "number": 1,
+      "kind": "caption",
+      "numeral": "",
+      "title": "T. REX",
+      "subtitle": "wakes up and stretches",
+      "count": 1,
+      "scene": "a cute t. rex that wakes up and stretches",
+      "fact": ""
+    },
+    {
+      "number": 2,
+      "kind": "caption",
+      "numeral": "",
+      "title": "TRICERATOPS",
+      "subtitle": "brushes its teeth",
+      "count": 1,
+      "scene": "a cute triceratops that brushes its teeth",
+      "fact": ""
+    },
+    {
+      "number": 3,
+      "kind": "caption",
+      "numeral": "",
+      "title": "STEGOSAURUS",
+      "subtitle": "washes its face",
+      "count": 1,
+      "scene": "a cute stegosaurus that washes its face",
+      "fact": ""
+    },
+    {
+      "number": 4,
+      "kind": "caption",
+      "numeral": "",
+      "title": "BRACHIOSAURUS",
+      "subtitle": "gets dressed",
+      "count": 1,
+      "scene": "a cute brachiosaurus that gets dressed",
+      "fact": ""
+    },
+    {
+      "number": 5,
+      "kind": "caption",
+      "numeral": "",
+      "title": "ANKYLOSAURUS",
+      "subtitle": "eats breakfast",
+      "count": 1,
+      "scene": "a cute ankylosaurus that eats breakfast",
+      "fact": ""
+    },
+    {
+      "number": 6,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PTERODACTYL",
+      "subtitle": "drinks orange juice",
+      "count": 1,
+      "scene": "a cute pterodactyl that drinks orange juice",
+      "fact": ""
+    },
+    {
+      "number": 7,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PARASAUROLOPHUS",
+      "subtitle": "combs its crest",
+      "count": 1,
+      "scene": "a cute parasaurolophus that combs its crest",
+      "fact": ""
+    },
+    {
+      "number": 8,
+      "kind": "caption",
+      "numeral": "",
+      "title": "DIPLODOCUS",
+      "subtitle": "puts on its shoes",
+      "count": 1,
+      "scene": "a cute diplodocus that puts on its shoes",
+      "fact": ""
+    },
+    {
+      "number": 9,
+      "kind": "caption",
+      "numeral": "",
+      "title": "VELOCIRAPTOR",
+      "subtitle": "feeds the kitten",
+      "count": 1,
+      "scene": "a cute velociraptor that feeds the kitten",
+      "fact": ""
+    },
+    {
+      "number": 10,
+      "kind": "caption",
+      "numeral": "",
+      "title": "SPINOSAURUS",
+      "subtitle": "waves goodbye",
+      "count": 1,
+      "scene": "a cute spinosaurus that waves goodbye",
+      "fact": ""
+    },
+    {
+      "number": 11,
+      "kind": "caption",
+      "numeral": "",
+      "title": "T. REX",
+      "subtitle": "rides the school bus",
+      "count": 1,
+      "scene": "a cute t. rex that rides the school bus",
+      "fact": ""
+    },
+    {
+      "number": 12,
+      "kind": "caption",
+      "numeral": "",
+      "title": "TRICERATOPS",
+      "subtitle": "paints a picture",
+      "count": 1,
+      "scene": "a cute triceratops that paints a picture",
+      "fact": ""
+    },
+    {
+      "number": 13,
+      "kind": "caption",
+      "numeral": "",
+      "title": "STEGOSAURUS",
+      "subtitle": "reads a book",
+      "count": 1,
+      "scene": "a cute stegosaurus that reads a book",
+      "fact": ""
+    },
+    {
+      "number": 14,
+      "kind": "caption",
+      "numeral": "",
+      "title": "BRACHIOSAURUS",
+      "subtitle": "goes down the slide",
+      "count": 1,
+      "scene": "a cute brachiosaurus that goes down the slide",
+      "fact": ""
+    },
+    {
+      "number": 15,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PTERODACTYL",
+      "subtitle": "plays on the swing",
+      "count": 1,
+      "scene": "a cute pterodactyl that plays on the swing",
+      "fact": ""
+    },
+    {
+      "number": 16,
+      "kind": "caption",
+      "numeral": "",
+      "title": "ANKYLOSAURUS",
+      "subtitle": "rides a bike",
+      "count": 1,
+      "scene": "a cute ankylosaurus that rides a bike",
+      "fact": ""
+    },
+    {
+      "number": 17,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PARASAUROLOPHUS",
+      "subtitle": "flies a kite",
+      "count": 1,
+      "scene": "a cute parasaurolophus that flies a kite",
+      "fact": ""
+    },
+    {
+      "number": 18,
+      "kind": "caption",
+      "numeral": "",
+      "title": "DIPLODOCUS",
+      "subtitle": "builds a sandcastle",
+      "count": 1,
+      "scene": "a cute diplodocus that builds a sandcastle",
+      "fact": ""
+    },
+    {
+      "number": 19,
+      "kind": "caption",
+      "numeral": "",
+      "title": "VELOCIRAPTOR",
+      "subtitle": "splashes in puddles",
+      "count": 1,
+      "scene": "a cute velociraptor that splashes in puddles",
+      "fact": ""
+    },
+    {
+      "number": 20,
+      "kind": "caption",
+      "numeral": "",
+      "title": "IGUANODON",
+      "subtitle": "picks flowers",
+      "count": 1,
+      "scene": "a cute iguanodon that picks flowers",
+      "fact": ""
+    },
+    {
+      "number": 21,
+      "kind": "caption",
+      "numeral": "",
+      "title": "SPINOSAURUS",
+      "subtitle": "goes shopping",
+      "count": 1,
+      "scene": "a cute spinosaurus that goes shopping",
+      "fact": ""
+    },
+    {
+      "number": 22,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PACHYCEPHALOSAURUS",
+      "subtitle": "visits the doctor",
+      "count": 1,
+      "scene": "a cute pachycephalosaurus that visits the doctor",
+      "fact": ""
+    },
+    {
+      "number": 23,
+      "kind": "caption",
+      "numeral": "",
+      "title": "ALLOSAURUS",
+      "subtitle": "plants a seed",
+      "count": 1,
+      "scene": "a cute allosaurus that plants a seed",
+      "fact": ""
+    },
+    {
+      "number": 24,
+      "kind": "caption",
+      "numeral": "",
+      "title": "T. REX",
+      "subtitle": "plays soccer",
+      "count": 1,
+      "scene": "a cute t. rex that plays soccer",
+      "fact": ""
+    },
+    {
+      "number": 25,
+      "kind": "caption",
+      "numeral": "",
+      "title": "TRICERATOPS",
+      "subtitle": "eats lunch",
+      "count": 1,
+      "scene": "a cute triceratops that eats lunch",
+      "fact": ""
+    },
+    {
+      "number": 26,
+      "kind": "caption",
+      "numeral": "",
+      "title": "BRACHIOSAURUS",
+      "subtitle": "takes a nap",
+      "count": 1,
+      "scene": "a cute brachiosaurus that takes a nap",
+      "fact": ""
+    },
+    {
+      "number": 27,
+      "kind": "caption",
+      "numeral": "",
+      "title": "STEGOSAURUS",
+      "subtitle": "plays with blocks",
+      "count": 1,
+      "scene": "a cute stegosaurus that plays with blocks",
+      "fact": ""
+    },
+    {
+      "number": 28,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PTERODACTYL",
+      "subtitle": "has a tea party",
+      "count": 1,
+      "scene": "a cute pterodactyl that has a tea party",
+      "fact": ""
+    },
+    {
+      "number": 29,
+      "kind": "caption",
+      "numeral": "",
+      "title": "ANKYLOSAURUS",
+      "subtitle": "bakes cookies",
+      "count": 1,
+      "scene": "a cute ankylosaurus that bakes cookies",
+      "fact": ""
+    },
+    {
+      "number": 30,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PARASAUROLOPHUS",
+      "subtitle": "plays the drum",
+      "count": 1,
+      "scene": "a cute parasaurolophus that plays the drum",
+      "fact": ""
+    },
+    {
+      "number": 31,
+      "kind": "caption",
+      "numeral": "",
+      "title": "VELOCIRAPTOR",
+      "subtitle": "plays hide and seek",
+      "count": 1,
+      "scene": "a cute velociraptor that plays hide and seek",
+      "fact": ""
+    },
+    {
+      "number": 32,
+      "kind": "caption",
+      "numeral": "",
+      "title": "DIPLODOCUS",
+      "subtitle": "walks the puppy",
+      "count": 1,
+      "scene": "a cute diplodocus that walks the puppy",
+      "fact": ""
+    },
+    {
+      "number": 33,
+      "kind": "caption",
+      "numeral": "",
+      "title": "IGUANODON",
+      "subtitle": "waters the garden",
+      "count": 1,
+      "scene": "a cute iguanodon that waters the garden",
+      "fact": ""
+    },
+    {
+      "number": 34,
+      "kind": "caption",
+      "numeral": "",
+      "title": "SPINOSAURUS",
+      "subtitle": "tidies up toys",
+      "count": 1,
+      "scene": "a cute spinosaurus that tidies up toys",
+      "fact": ""
+    },
+    {
+      "number": 35,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PACHYCEPHALOSAURUS",
+      "subtitle": "does a puzzle",
+      "count": 1,
+      "scene": "a cute pachycephalosaurus that does a puzzle",
+      "fact": ""
+    },
+    {
+      "number": 36,
+      "kind": "caption",
+      "numeral": "",
+      "title": "ALLOSAURUS",
+      "subtitle": "has a snack",
+      "count": 1,
+      "scene": "a cute allosaurus that has a snack",
+      "fact": ""
+    },
+    {
+      "number": 37,
+      "kind": "caption",
+      "numeral": "",
+      "title": "T. REX",
+      "subtitle": "helps cook dinner",
+      "count": 1,
+      "scene": "a cute t. rex that helps cook dinner",
+      "fact": ""
+    },
+    {
+      "number": 38,
+      "kind": "caption",
+      "numeral": "",
+      "title": "TRICERATOPS",
+      "subtitle": "eats dinner",
+      "count": 1,
+      "scene": "a cute triceratops that eats dinner",
+      "fact": ""
+    },
+    {
+      "number": 39,
+      "kind": "caption",
+      "numeral": "",
+      "title": "STEGOSAURUS",
+      "subtitle": "washes the dishes",
+      "count": 1,
+      "scene": "a cute stegosaurus that washes the dishes",
+      "fact": ""
+    },
+    {
+      "number": 40,
+      "kind": "caption",
+      "numeral": "",
+      "title": "BRACHIOSAURUS",
+      "subtitle": "takes a bubble bath",
+      "count": 1,
+      "scene": "a cute brachiosaurus that takes a bubble bath",
+      "fact": ""
+    },
+    {
+      "number": 41,
+      "kind": "caption",
+      "numeral": "",
+      "title": "ANKYLOSAURUS",
+      "subtitle": "puts on pajamas",
+      "count": 1,
+      "scene": "a cute ankylosaurus that puts on pajamas",
+      "fact": ""
+    },
+    {
+      "number": 42,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PTERODACTYL",
+      "subtitle": "brushes its teeth again",
+      "count": 1,
+      "scene": "a cute pterodactyl that brushes its teeth again",
+      "fact": ""
+    },
+    {
+      "number": 43,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PARASAUROLOPHUS",
+      "subtitle": "reads a bedtime story",
+      "count": 1,
+      "scene": "a cute parasaurolophus that reads a bedtime story",
+      "fact": ""
+    },
+    {
+      "number": 44,
+      "kind": "caption",
+      "numeral": "",
+      "title": "DIPLODOCUS",
+      "subtitle": "hugs its teddy",
+      "count": 1,
+      "scene": "a cute diplodocus that hugs its teddy",
+      "fact": ""
+    },
+    {
+      "number": 45,
+      "kind": "caption",
+      "numeral": "",
+      "title": "VELOCIRAPTOR",
+      "subtitle": "sings a lullaby",
+      "count": 1,
+      "scene": "a cute velociraptor that sings a lullaby",
+      "fact": ""
+    },
+    {
+      "number": 46,
+      "kind": "caption",
+      "numeral": "",
+      "title": "IGUANODON",
+      "subtitle": "looks at the stars",
+      "count": 1,
+      "scene": "a cute iguanodon that looks at the stars",
+      "fact": ""
+    },
+    {
+      "number": 47,
+      "kind": "caption",
+      "numeral": "",
+      "title": "SPINOSAURUS",
+      "subtitle": "gives a goodnight kiss",
+      "count": 1,
+      "scene": "a cute spinosaurus that gives a goodnight kiss",
+      "fact": ""
+    },
+    {
+      "number": 48,
+      "kind": "caption",
+      "numeral": "",
+      "title": "PACHYCEPHALOSAURUS",
+      "subtitle": "turns off the lamp",
+      "count": 1,
+      "scene": "a cute pachycephalosaurus that turns off the lamp",
+      "fact": ""
+    },
+    {
+      "number": 49,
+      "kind": "caption",
+      "numeral": "",
+      "title": "ALLOSAURUS",
+      "subtitle": "dreams sweet dreams",
+      "count": 1,
+      "scene": "a cute allosaurus that dreams sweet dreams",
+      "fact": ""
+    },
+    {
+      "number": 50,
+      "kind": "caption",
+      "numeral": "",
+      "title": "BABY DINO",
+      "subtitle": "sleeps tight",
+      "count": 1,
+      "scene": "a cute baby dino that sleeps tight",
+      "fact": ""
+    }
+  ]
+}

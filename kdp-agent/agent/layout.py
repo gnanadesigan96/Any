@@ -192,6 +192,13 @@ body{{background:#fff;font-family:Fredoka}}
                    f'max-height:{art_h - 2.6}in">' if img else f'<div class="missing">MISSING ART: page {page["number"]}</div>')
             word = _label({**page, "numeral": "", "title": page["title"]}, inner_w)
             out.append(f'<div class="page">{letter}<div class="art">{art}</div>{word}</div>')
+        elif page["kind"] == "caption":
+            # Name on top, scene, then a short outlined caption under it ("takes a bubble bath").
+            img = art_for(page)
+            art = (f'<img class="single" src="file://{os.path.abspath(img)}" style="max-width:{art_w}in;'
+                   f'max-height:{art_h - 1.1}in">' if img else f'<div class="missing">MISSING ART: page {page["number"]}</div>')
+            caption = _label({**page, "numeral": "", "title": page["subtitle"]}, inner_w * 0.85)
+            out.append(f'<div class="page">{_label(page, inner_w)}<div class="art">{art}</div>{caption}</div>')
         else:
             out.append(
                 f'<div class="page">{_label(page, inner_w)}'

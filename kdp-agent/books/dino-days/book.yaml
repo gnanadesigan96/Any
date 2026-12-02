@@ -1,0 +1,35 @@
+id: dino-days
+title: "Dino Days"
+subtitle: "Coloring Book for Kids Ages 2-5: 50 Cute Dinosaurs Doing Everyday Things, from Brushing Teeth to Bedtime"
+author: "Doodle Sprout"
+age: "2 to 5"
+designs: 50
+paper: white
+trim: {width_in: 8.5, height_in: 11}
+front_matter: [title, belongs_to, blank, test_colors]
+review_note: "Did your little dino fan enjoy this book? A short review helps us make more."
+
+cover:
+  style: brand
+  series: "LEARN & COLOR SERIES"
+  accent: "#FF7A3D"
+  title_arc: "COLOR WITH THE"
+  title_lines: ["DINO", "DAYS"]
+  title_fill: "#3BB273"
+  title_inset_in: 2.4
+  strip_color: "#FF7A3D"
+  badges:
+    - {text: ["50", "DINOS"], color: "#FF5D8F", pos: "left:.3in;top:2.5in", size: 1.3}
+    - {text: ["MORNING", "TO NIGHT"], color: "#4CC9F0", pos: "right:.45in;top:2.5in", size: 1.3}
+  strip: "Ages 2-5 • Big & Easy • Single-Sided"
+  back_color: "#FFC93C"
+  back_headline: "A day with the dinos!"
+  back_blurb: >-
+    Little dino fans follow 50 cute dinosaurs through a whole day, from waking up and brushing
+    teeth to bath time and bedtime. Every page names a real dinosaur, so kids learn T. rex,
+    Stegosaurus and friends while they color.
+  back_bullets:
+    - "50 cute dinosaur pages"
+    - "Real dinosaur names to learn"
+    - "Daily routines from morning to bedtime"
+    - "Single-sided, big 8.5 x 11 inch pages"
