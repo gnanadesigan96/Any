@@ -1,0 +1,524 @@
+{
+  "pages": [
+    {
+      "number": 1,
+      "kind": "letter",
+      "numeral": "Aa",
+      "title": "APPLE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute apple character",
+      "fact": ""
+    },
+    {
+      "number": 2,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "APPLE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "an apple hanging on a big apple tree with a smiling sun",
+      "fact": ""
+    },
+    {
+      "number": 3,
+      "kind": "letter",
+      "numeral": "Bb",
+      "title": "BANANA",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute banana character",
+      "fact": ""
+    },
+    {
+      "number": 4,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "BANANA",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a bunch of bananas waving from a palm tree",
+      "fact": ""
+    },
+    {
+      "number": 5,
+      "kind": "letter",
+      "numeral": "Cc",
+      "title": "CARROT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute carrot character",
+      "fact": ""
+    },
+    {
+      "number": 6,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "CARROT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a carrot being pulled from the ground by a happy bunny",
+      "fact": ""
+    },
+    {
+      "number": 7,
+      "kind": "letter",
+      "numeral": "Dd",
+      "title": "DRAGON FRUIT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute dragon fruit character",
+      "fact": ""
+    },
+    {
+      "number": 8,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "DRAGON FRUIT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a dragon fruit sitting on a big leaf next to a friendly baby dragon",
+      "fact": ""
+    },
+    {
+      "number": 9,
+      "kind": "letter",
+      "numeral": "Ee",
+      "title": "EGGPLANT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute eggplant character",
+      "fact": ""
+    },
+    {
+      "number": 10,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "EGGPLANT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "an eggplant riding in a little wheelbarrow",
+      "fact": ""
+    },
+    {
+      "number": 11,
+      "kind": "letter",
+      "numeral": "Ff",
+      "title": "FIG",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute fig character",
+      "fact": ""
+    },
+    {
+      "number": 12,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "FIG",
+      "subtitle": "",
+      "count": 1,
+      "scene": "three figs having a picnic on a blanket",
+      "fact": ""
+    },
+    {
+      "number": 13,
+      "kind": "letter",
+      "numeral": "Gg",
+      "title": "GRAPES",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute grapes character",
+      "fact": ""
+    },
+    {
+      "number": 14,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "GRAPES",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a bunch of grapes hanging on a vine with a butterfly",
+      "fact": ""
+    },
+    {
+      "number": 15,
+      "kind": "letter",
+      "numeral": "Hh",
+      "title": "HONEYDEW",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute honeydew melon character",
+      "fact": ""
+    },
+    {
+      "number": 16,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "HONEYDEW",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a honeydew melon with a happy bee buzzing around it",
+      "fact": ""
+    },
+    {
+      "number": 17,
+      "kind": "letter",
+      "numeral": "Ii",
+      "title": "ICEBERG LETTUCE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute iceberg lettuce character",
+      "fact": ""
+    },
+    {
+      "number": 18,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "ICEBERG LETTUCE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "an iceberg lettuce with a little caterpillar on a leaf",
+      "fact": ""
+    },
+    {
+      "number": 19,
+      "kind": "letter",
+      "numeral": "Jj",
+      "title": "JALAPENO",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute jalapeno pepper character",
+      "fact": ""
+    },
+    {
+      "number": 20,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "JALAPENO",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a jalapeno pepper wearing a tiny sombrero",
+      "fact": ""
+    },
+    {
+      "number": 21,
+      "kind": "letter",
+      "numeral": "Kk",
+      "title": "KIWI",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute kiwi fruit character",
+      "fact": ""
+    },
+    {
+      "number": 22,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "KIWI",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a kiwi fruit cut in half next to a happy kiwi bird",
+      "fact": ""
+    },
+    {
+      "number": 23,
+      "kind": "letter",
+      "numeral": "Ll",
+      "title": "LEMON",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute lemon character",
+      "fact": ""
+    },
+    {
+      "number": 24,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "LEMON",
+      "subtitle": "",
+      "count": 1,
+      "scene": "lemons in a big jug of lemonade with a straw",
+      "fact": ""
+    },
+    {
+      "number": 25,
+      "kind": "letter",
+      "numeral": "Mm",
+      "title": "MUSHROOM",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute mushroom character",
+      "fact": ""
+    },
+    {
+      "number": 26,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "MUSHROOM",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a cluster of mushrooms in a forest with a snail",
+      "fact": ""
+    },
+    {
+      "number": 27,
+      "kind": "letter",
+      "numeral": "Nn",
+      "title": "NECTARINE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute nectarine character",
+      "fact": ""
+    },
+    {
+      "number": 28,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "NECTARINE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "nectarines in a woven basket",
+      "fact": ""
+    },
+    {
+      "number": 29,
+      "kind": "letter",
+      "numeral": "Oo",
+      "title": "ORANGE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute orange character",
+      "fact": ""
+    },
+    {
+      "number": 30,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "ORANGE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "an orange on an orange tree with a bird",
+      "fact": ""
+    },
+    {
+      "number": 31,
+      "kind": "letter",
+      "numeral": "Pp",
+      "title": "PUMPKIN",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute pumpkin character",
+      "fact": ""
+    },
+    {
+      "number": 32,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "PUMPKIN",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a big pumpkin in a pumpkin patch with vines",
+      "fact": ""
+    },
+    {
+      "number": 33,
+      "kind": "letter",
+      "numeral": "Qq",
+      "title": "QUINCE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute quince character",
+      "fact": ""
+    },
+    {
+      "number": 34,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "QUINCE",
+      "subtitle": "",
+      "count": 1,
+      "scene": "quinces on a branch with leaves and flowers",
+      "fact": ""
+    },
+    {
+      "number": 35,
+      "kind": "letter",
+      "numeral": "Rr",
+      "title": "RADISH",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute radish character",
+      "fact": ""
+    },
+    {
+      "number": 36,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "RADISH",
+      "subtitle": "",
+      "count": 1,
+      "scene": "radishes growing in a garden row with a little worm",
+      "fact": ""
+    },
+    {
+      "number": 37,
+      "kind": "letter",
+      "numeral": "Ss",
+      "title": "STRAWBERRY",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute strawberry character",
+      "fact": ""
+    },
+    {
+      "number": 38,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "STRAWBERRY",
+      "subtitle": "",
+      "count": 1,
+      "scene": "strawberries in a basket with a ladybug",
+      "fact": ""
+    },
+    {
+      "number": 39,
+      "kind": "letter",
+      "numeral": "Tt",
+      "title": "TOMATO",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute tomato character",
+      "fact": ""
+    },
+    {
+      "number": 40,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "TOMATO",
+      "subtitle": "",
+      "count": 1,
+      "scene": "tomatoes on a vine with a watering can",
+      "fact": ""
+    },
+    {
+      "number": 41,
+      "kind": "letter",
+      "numeral": "Uu",
+      "title": "UGLI FRUIT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute ugli fruit character",
+      "fact": ""
+    },
+    {
+      "number": 42,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "UGLI FRUIT",
+      "subtitle": "",
+      "count": 1,
+      "scene": "an ugli fruit sitting on a table next to a glass of juice",
+      "fact": ""
+    },
+    {
+      "number": 43,
+      "kind": "letter",
+      "numeral": "Vv",
+      "title": "VEGETABLES",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute vegetable basket character",
+      "fact": ""
+    },
+    {
+      "number": 44,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "VEGETABLES",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a basket full of mixed vegetables at a market stall",
+      "fact": ""
+    },
+    {
+      "number": 45,
+      "kind": "letter",
+      "numeral": "Ww",
+      "title": "WATERMELON",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute watermelon character",
+      "fact": ""
+    },
+    {
+      "number": 46,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "WATERMELON",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a big watermelon slice at a beach with a sun umbrella",
+      "fact": ""
+    },
+    {
+      "number": 47,
+      "kind": "letter",
+      "numeral": "Xx",
+      "title": "XIGUA",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute xigua melon character",
+      "fact": ""
+    },
+    {
+      "number": 48,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "XIGUA",
+      "subtitle": "",
+      "count": 1,
+      "scene": "a striped xigua melon rolling down a little hill",
+      "fact": ""
+    },
+    {
+      "number": 49,
+      "kind": "letter",
+      "numeral": "Yy",
+      "title": "YAM",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute yam character",
+      "fact": ""
+    },
+    {
+      "number": 50,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "YAM",
+      "subtitle": "",
+      "count": 1,
+      "scene": "yams in a garden with a shovel",
+      "fact": ""
+    },
+    {
+      "number": 51,
+      "kind": "letter",
+      "numeral": "Zz",
+      "title": "ZUCCHINI",
+      "subtitle": "",
+      "count": 1,
+      "scene": "one cute zucchini character",
+      "fact": ""
+    },
+    {
+      "number": 52,
+      "kind": "vehicle",
+      "numeral": "",
+      "title": "ZUCCHINI",
+      "subtitle": "",
+      "count": 1,
+      "scene": "zucchinis growing on a plant with big leaves and flowers",
+      "fact": ""
+    }
+  ]
+}

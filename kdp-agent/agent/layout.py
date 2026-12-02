@@ -183,10 +183,20 @@ body{{background:#fff;font-family:Fredoka}}
         fact = (
             f'<div class="fact"><b>Fun fact:</b> {_esc(page["fact"])}</div>' if page["fact"] else ""
         )
-        out.append(
-            f'<div class="page">{_label(page, inner_w)}'
-            f'<div class="art">{_art(page, art_for(page), art_w, art_h)}</div>{fact}</div>'
-        )
+        if page["kind"] == "letter":
+            # Giant colorable "Aa", the character, then the word underneath.
+            letter = _outline_text([(568, 330, 400, page["numeral"])], inner_w, 2.6, view_h=360).replace(
+                "<text ", '<text text-anchor="middle" ')
+            img = art_for(page)
+            art = (f'<img class="single" src="file://{os.path.abspath(img)}" style="max-width:{art_w * 0.8}in;'
+                   f'max-height:{art_h - 2.6}in">' if img else f'<div class="missing">MISSING ART: page {page["number"]}</div>')
+            word = _label({**page, "numeral": "", "title": page["title"]}, inner_w)
+            out.append(f'<div class="page">{letter}<div class="art">{art}</div>{word}</div>')
+        else:
+            out.append(
+                f'<div class="page">{_label(page, inner_w)}'
+                f'<div class="art">{_art(page, art_for(page), art_w, art_h)}</div>{fact}</div>'
+            )
         last = i == len(pages) - 1
         note = f'<div class="note">{_esc(book.get("review_note", ""))}</div>' if last else ""
         out.append(f'<div class="page">{note}</div>')
