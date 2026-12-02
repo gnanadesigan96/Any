@@ -3,6 +3,8 @@ import html
 import math
 import os
 
+from PIL import Image
+
 ASSETS = os.path.join(os.path.dirname(__file__), "..", "assets")
 SPINE_IN_PER_PAGE = {"white": 0.002252, "cream": 0.0025}  # KDP paperback paper thickness
 BLEED = 0.125
@@ -35,11 +37,15 @@ def _outline_text(lines, width_in, height_in, view_w=1136, view_h=260):
 def _label(page, inner_w):
     if page["numeral"]:
         x = 230 if len(page["numeral"]) == 1 else 455
+        avail = 1136 - x - 15
+        # Approximate rendered width per character (capitals / lower case) plus the 18px letter spacing.
+        title_size = min(130, (avail / max(1, len(page["title"])) - 18) / 0.74)
+        sub_size = min(105, (avail / max(1, len(page["subtitle"])) - 18) / 0.62)
         return _outline_text(
             [
                 (20, 235, 300, page["numeral"]),
-                (x, 125, 130, page["title"]),
-                (x + 3, 240, 105, page["subtitle"]),
+                (x, 125, round(title_size), page["title"]),
+                (x + 3, 240, round(sub_size), page["subtitle"]),
             ],
             inner_w,
             inner_w * 260 / 1136,
@@ -57,11 +63,19 @@ def _label(page, inner_w):
     )
 
 
-def _grid_rows(n):
-    per_row = 3 if n <= 6 else 4 if n <= 12 else 5
-    rows = math.ceil(n / per_row)
+def _grid(n, aspect, art_w, art_h, gap_x=0.3, gap_y=0.35, max_w=5.8):
+    """Pick the column count that makes each copy biggest for this object's shape (width / height)."""
+    best = None
+    for per_row in range(1, n + 1):
+        rows = math.ceil(n / per_row)
+        cell_w = (art_w - gap_x * (per_row - 1)) / per_row
+        cell_h = (art_h - gap_y * (rows - 1)) / rows
+        obj_w = min(cell_w, cell_h * aspect, max_w)
+        if best is None or obj_w > best[0] + 1e-6:
+            best = (obj_w, rows)
+    obj_w, rows = best
     base, extra = divmod(n, rows)
-    return [base + (1 if i < extra else 0) for i in range(rows)]
+    return obj_w, [base + (1 if i < extra else 0) for i in range(rows)]
 
 
 def _art(page, img_path, art_w, art_h):
@@ -69,12 +83,15 @@ def _art(page, img_path, art_w, art_h):
     if not img_path:
         return f'<div class="missing">MISSING ART: page {page["number"]}</div>'
     if page["kind"] == "counting" and page["count"] > 1:
-        rows = _grid_rows(page["count"])
-        cols = max(rows)
-        cell = min(art_w / cols, art_h / len(rows)) * 0.86
+        with Image.open(img_path) as im:
+            aspect = im.width / im.height
+        obj_w, rows = _grid(page["count"], aspect, art_w, art_h)
+        obj_w *= 0.92
         row_html = "".join(
             '<div class="row">'
-            + "".join(f'<img src="{src}" style="width:{cell}in;height:{cell}in">' for _ in range(k))
+            + "".join(
+                f'<img src="{src}" style="width:{obj_w:.3f}in;height:{obj_w / aspect:.3f}in">' for _ in range(k)
+            )
             + "</div>"
             for k in rows
         )
