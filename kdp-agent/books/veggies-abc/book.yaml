@@ -23,6 +23,7 @@ cover:
     - {text: ["52", "PAGES"], color: "#FFC93C", pos: "right:.45in;top:2.5in", size: 1.3}
   strip: "Ages 2-5 • Big & Easy • Single-Sided"
   back_color: "#8FD694"
+  sample_pages: [6, 38, 46]
   back_headline: "Learn your ABCs!"
   back_blurb: >-
     From Apple to Zucchini, little ones meet 26 smiling fruits and vegetables, one for every

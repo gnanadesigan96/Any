@@ -230,7 +230,11 @@ def step_cover(book):
     with open(book.p("output", "page_count.txt")) as f:
         count = int(f.read())
     finals = [book.art_for(p) for p in pages if book.art_for(p)]
-    picks = [finals[i] for i in (0, len(finals) // 2, len(finals) - 1)] if len(finals) >= 3 else finals
+    chosen = c["cover"].get("sample_pages")
+    if chosen:
+        picks = [book.art_for(p) for p in pages if p["number"] in chosen and book.art_for(p)]
+    else:
+        picks = [finals[i] for i in (0, len(finals) // 2, len(finals) - 1)] if len(finals) >= 3 else finals
     if c["cover"].get("style") == "brand":
         from . import cover_brand
 
