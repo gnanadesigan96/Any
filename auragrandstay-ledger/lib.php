@@ -4,7 +4,7 @@
 declare(strict_types=1);
 if (!defined('LEDGER')) { http_response_code(404); exit; }
 
-const CITIES      = ['Madurai', 'Chennai'];
+const CITIES      = ['Madurai']; // add a city here to support it again
 const COLLECTIONS = ['bookings', 'units', 'expenses', 'config', 'icalfeeds'];
 const ROLES       = ['admin' => 'Admin · everything', 'manager' => 'Manager · view and add entries', 'viewer' => 'Viewer · view only'];
 const MAX_FAILS   = 5;            // wrong PINs before a username is locked

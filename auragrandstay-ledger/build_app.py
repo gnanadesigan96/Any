@@ -105,7 +105,7 @@ r('''  const timer = setTimeout(()=>{ if(!S.db){ S.err="The booking store did no
   try { db = await window.claude?.use?.("db"); } catch(e){}
   if(!db){ clearTimeout(timer); S.err = "Sign in to claude.ai to load and save bookings. Nothing is stored in this browser."; render(); return; }''',
   '''  const timer = setTimeout(()=>{ if(!S.ready.b){ S.err="The ledger server did not answer. Check your connection and reload the page."; render(); }},15000);
-  if(!CITY){ clearTimeout(timer); S.err = "Your account has no city yet. Ask your admin to give you access to Madurai or Chennai."; render(); return; }
+  if(!CITY){ clearTimeout(timer); S.err = "Your account has no city yet. Ask your admin to give you access to a property."; render(); return; }
   const db = makeApiDb();''')
 
 # ---- PDF: a normal browser download on our own site --------------------------
@@ -121,7 +121,7 @@ r('if(DEMO){ document.getElementById("demoRibbon").hidden = false;',
   r"""(() => {
   const sel = document.getElementById("citySel");
   CTX.cities.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; if(c === CITY) o.selected = true; sel.appendChild(o); });
-  if(CTX.cities.length < 2) sel.disabled = true;
+  if(CTX.cities.length < 2) sel.hidden = true;
   sel.onchange = () => { try { localStorage.setItem("ags-city", sel.value); } catch(e){} location.reload(); };
   document.getElementById("whoName").textContent = CTX.name;
   document.getElementById("whoRole").textContent = {admin:"Admin", manager:"Manager", viewer:"View only"}[CTX.role] || CTX.role;

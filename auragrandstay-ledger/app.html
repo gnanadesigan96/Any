@@ -272,7 +272,7 @@ function monthExpenses(){ const f=monthStart(), t=monthEnd(); return S.expenses.
 // ---------- data ----------
 async function boot(){
   const timer = setTimeout(()=>{ if(!S.ready.b){ S.err="The ledger server did not answer. Check your connection and reload the page."; render(); }},15000);
-  if(!CITY){ clearTimeout(timer); S.err = "Your account has no city yet. Ask your admin to give you access to Madurai or Chennai."; render(); return; }
+  if(!CITY){ clearTimeout(timer); S.err = "Your account has no city yet. Ask your admin to give you access to a property."; render(); return; }
   const db = makeApiDb();
   S.db = db;
   const on = (coll, key, fn) => db.collection(coll).onSnapshot(snap => {
@@ -916,7 +916,7 @@ function bind(){
 (() => {
   const sel = document.getElementById("citySel");
   CTX.cities.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; if(c === CITY) o.selected = true; sel.appendChild(o); });
-  if(CTX.cities.length < 2) sel.disabled = true;
+  if(CTX.cities.length < 2) sel.hidden = true;
   sel.onchange = () => { try { localStorage.setItem("ags-city", sel.value); } catch(e){} location.reload(); };
   document.getElementById("whoName").textContent = CTX.name;
   document.getElementById("whoRole").textContent = {admin:"Admin", manager:"Manager", viewer:"View only"}[CTX.role] || CTX.role;

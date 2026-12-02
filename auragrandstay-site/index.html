@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aura Grand Stay</title>
-<meta name="description" content="Aura Grand Stay: entire-home service apartments in Madurai, a short ride from Meenakshi Amman Temple and Madurai Junction, and in Chennai.">
+<meta name="description" content="Aura Grand Stay: entire-home service apartments in Madurai, a short ride from Meenakshi Amman Temple and Madurai Junction.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
@@ -104,7 +104,7 @@ section.block{padding-block:88px}
 /* cities */
 .cities{background:var(--night);color:var(--on-night)}
 .cities .sechead p{color:var(--on-night-muted)}
-.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.city-grid{display:grid;grid-template-columns:minmax(0,760px);gap:24px}
 .city{border:1px solid rgba(232,200,140,.25);border-radius:20px;padding:30px;display:grid;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
 .city h3{font-size:30px;color:var(--brass-soft)}
 .city p{margin:0;color:var(--on-night-muted)}
@@ -176,7 +176,7 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
       Aura Grand Stay
     </a>
     <nav class="nav" id="nav">
-      <a href="#stays">Stays</a><a href="#cities">Madurai &amp; Chennai</a><a href="#amenities">Amenities</a><a href="#rules">House rules</a><a href="#contact">Contact</a>
+      <a href="#stays">Stays</a><a href="#cities">Location</a><a href="#amenities">Amenities</a><a href="#rules">House rules</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-brass" href="#contact">Book your stay</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -187,16 +187,16 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
   <section class="hero">
     <img class="hero-img" src="images/madurai-1/01.jpg" alt="">
     <div class="wrap">
-      <span class="eyebrow">Service apartments · Madurai &amp; Chennai</span>
+      <span class="eyebrow">Service apartments · Madurai</span>
       <h1>A whole home in the <em>temple city</em></h1>
-      <p class="lead">Private, entire-home stays for families and pilgrims. Close enough to Meenakshi Amman Temple to walk the evening crowds, far enough to sleep in quiet. And a city apartment in Chennai for work trips and long stays.</p>
+      <p class="lead">Private, entire-home stays for families and pilgrims. Close enough to Meenakshi Amman Temple for an easy trip to darshan, far enough to sleep in quiet.</p>
       <div class="ctas">
         <a class="btn btn-brass" href="#stays">See the homes</a>
         <a class="btn btn-ghost" id="heroWa" href="#contact">Chat on WhatsApp</a>
       </div>
       <div class="facts">
-        <div><b>3</b><span>entire homes</span></div>
-        <div><b>2</b><span>cities</span></div>
+        <div><b>2</b><span>entire homes</span></div>
+        <div><b>3 km</b><span>to Madurai Junction</span></div>
         <div><b>12 PM</b><span>check-in</span></div>
         <div><b>5★</b><span>recent Airbnb reviews</span></div>
       </div>
@@ -207,7 +207,7 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
     <div class="wrap">
       <div class="sechead">
         <span class="eyebrow">Our homes</span>
-        <h2>Three homes, each one yours alone</h2>
+        <h2>Two homes, each one yours alone</h2>
         <p>No shared lobbies or front desks. You get the keys to the whole place, a kitchen to cook in, and a host a phone call away.</p>
       </div>
       <div class="stays" id="stayList"></div>
@@ -220,7 +220,7 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
     <div class="wrap">
       <div class="sechead">
         <span class="eyebrow">Where you'll stay</span>
-        <h2>Two cities, one host</h2>
+        <h2>In the heart of Madurai</h2>
         <p>Pilgrimage, family functions, medical visits or business. We'll help you plan the trip around your stay.</p>
       </div>
       <div class="city-grid">
@@ -239,20 +239,6 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
           </ul>
           <p style="font-size:13px">Approximate road distances. Traffic times vary.</p>
           <a class="btn btn-ghost map-link" data-city="Madurai" href="#" target="_blank" rel="noopener" style="justify-self:start;color:var(--brass-soft)">Open in Google Maps</a>
-        </article>
-        <article class="city">
-          <span class="eyebrow">Chennai · 100 Feet Radial Road · 1 apartment</span>
-          <h3>South Chennai, near the airport</h3>
-          <p>A full apartment on 100 Feet Radial Road, S. Kolathur, between Medavakkam and Velachery. Handy for flights, the OMR IT corridor and the hospitals of south Chennai, with your own kitchen and workspace.</p>
-          <ul>
-            <li><span>Medavakkam junction</span><span>~4 km</span></li>
-            <li><span>Gleneagles Global Health City</span><span>~7 km</span></li>
-            <li><span>Chennai Airport</span><span>~8 km</span></li>
-            <li><span>Velachery · Phoenix MarketCity</span><span>~8 km</span></li>
-            <li><span>Sholinganallur · OMR IT corridor</span><span>~8 km</span></li>
-          </ul>
-          <p style="font-size:13px">Approximate road distances. Traffic times vary.</p>
-          <a class="btn btn-ghost map-link" data-city="Chennai" href="#" target="_blank" rel="noopener" style="justify-self:start;color:var(--brass-soft)">Open in Google Maps</a>
         </article>
       </div>
     </div>
@@ -328,7 +314,7 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Aura Grand Stay · auragrandstay.in</span>
-    <span>Madurai · Chennai · Tamil Nadu, India</span>
+    <span>Madurai · Tamil Nadu, India</span>
   </div>
 </footer>
 
@@ -337,11 +323,9 @@ footer .wrap{padding-block:30px;display:flex;flex-wrap:wrap;gap:10px 28px;justif
 const SITE = {
   maps: {
     Madurai: "https://maps.app.goo.gl/tyv71U7mBPLWhJ7x6",
-    Chennai: "https://maps.app.goo.gl/22xJswcoYeVe4Rpx7",
   },
   contacts: {
     Madurai: { phone:"+91 90039 23602", whatsapp:"919003923602" },
-    Chennai: { phone:"+91 88700 66121", whatsapp:"918870066121" },
   },
   email: "auragrandstay@gmail.com",
   homes: [
@@ -354,10 +338,6 @@ const SITE = {
       photos:[["madurai-2/01","Living room"],["madurai-2/02","Living and dining"],["madurai-2/03","Bedroom"],["madurai-2/04","Bedroom"],["madurai-2/05","Bathroom"],["madurai-2/06","Bathroom"]],
       text:"Our second Madurai home: a spacious living room with sofas and a dining table, and two bedrooms, so larger families can stay together after temple visits.",
       specs:["Families & groups","2 bedrooms","Living and dining room","Long-stay friendly"], airbnb:"" },
-    { id:"chennai-1", city:"Chennai", name:"Chennai Apartment", type:"Entire apartment", sample:true,
-      photos:[["chennai-apartment.svg","Photos coming soon"]],
-      text:"A complete apartment on 100 Feet Radial Road, S. Kolathur, south Chennai, about 8 km from the airport. Ideal for business trips on OMR, hospital visits and longer stays, with your own living room, kitchen and a quiet place to work.",
-      specs:["Entire apartment","On 100 Feet Radial Road","Workspace & kitchen","Weekly stays welcome"], airbnb:"" },
   ],
   amenities: [ // seen in the photos; add Wi-Fi / parking here once confirmed
     ["Entire home","No sharing with other guests","home"],
@@ -455,8 +435,9 @@ SITE.rules.forEach(([a,b]) => $("#ruleList").appendChild(el("div",{class:/fined/
 const ic = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const lines = [];
 Object.entries(SITE.contacts).forEach(([city,c]) => {
-  lines.push([city+" · WhatsApp", c.phone, waLink("Hi Aura Grand Stay, I'd like to check availability in "+city+".", city), '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3 .3-7-3.7-6.7-6.7l1.7-.5 1 2z"/>']);
-  lines.push([city+" · Call", c.phone, "tel:+"+c.whatsapp, ICONS.phone]);
+  const one = Object.keys(SITE.contacts).length === 1;
+  lines.push([(one ? "" : city+" · ")+"WhatsApp", c.phone, waLink("Hi Aura Grand Stay, I'd like to check availability in "+city+".", city), '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.7c-3 .3-7-3.7-6.7-6.7l1.7-.5 1 2z"/>']);
+  lines.push([(one ? "" : city+" · ")+"Call", c.phone, "tel:+"+c.whatsapp, ICONS.phone]);
 });
 lines.push(["Email", SITE.email, "mailto:"+SITE.email, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']);
 lines.forEach(([lab,val,href,icon]) => {

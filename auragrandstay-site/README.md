@@ -1,6 +1,6 @@
 # auragrandstay.in
 
-Static website for Aura Grand Stay (2 homes in Madurai, 1 apartment in Chennai). No server, no database, no build step.
+Static website for Aura Grand Stay (2 homes in Madurai). No server, no database, no build step.
 
 ## Edit your details
 Open `index.html` and change the `SITE` block near the bottom:
@@ -11,8 +11,7 @@ Open `index.html` and change the `SITE` block near the bottom:
 ## Photos
 Madurai photos live in `images/madurai-1/` and `images/madurai-2/` (`01.jpg` = cover, `01-thumb.jpg` = small version).
 To add or reorder, edit each home's `photos` list in `SITE`: `["madurai-1/04","Bedroom 1"]`.
-For Chennai, add `images/chennai-1/01.jpg …` plus `-thumb.jpg` versions, set its `photos` list,
-and remove `sample:true` from the Chennai home.
+To add another home later, copy one of the `homes` entries in `SITE` and give it its own `images/<id>/` photos.
 
 ## Put it live on Hostinger
 1. Buy a plan (Single is enough) and connect **auragrandstay.in** in hPanel → Domains.

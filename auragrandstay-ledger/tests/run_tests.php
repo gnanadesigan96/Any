@@ -54,7 +54,6 @@ eq(read_booking_email(parse_message($fx('booking-com')))['type'], 'review', 'Boo
 write_doc('set', 'Madurai', 'config', 'main', ['tds' => ['Airbnb' => 5]], 't');
 write_doc('set', 'Madurai', 'units', 'u-1', ['name' => 'Madurai House I'], 't');
 write_doc('set', 'Madurai', 'units', 'u-2', ['name' => 'Madurai House II'], 't');
-write_doc('set', 'Chennai', 'units', 'u-c', ['name' => 'Chennai Apartment'], 't');
 eq(apply_email($e, 't')[0], 'unmatched', 'unmatched listing goes to review');
 write_doc('update', 'Madurai', 'units', 'u-1', ['airbnbRoomId' => '1718807427353606488'], 't');
 eq(apply_email($e, 't')[0], 'done', 'confirmation applied once listing matched');
@@ -97,7 +96,7 @@ write_doc('set', 'Madurai', 'config', 'sync', ['feeds' => []], 't');
 $all = $mk('viewer', [['*', '*']]);
 $city = $mk('manager', [['Madurai', '*']]);
 $one = $mk('manager', [['Madurai', 'u-1']]);
-eq(user_cities($all), ['Madurai', 'Chennai'], 'view-all sees both cities');
+eq(user_cities($all), ['Madurai'], 'view-all sees Madurai');
 eq(user_cities($one), ['Madurai'], 'property manager sees only that city');
 eq(allowed_units($city, 'Madurai'), null, 'city manager: whole city');
 $v = visible_docs($one, 'Madurai');

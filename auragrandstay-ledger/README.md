@@ -24,7 +24,7 @@ Private booking ledger with its own sign-in, separate from the public website.
 5. **SSL:** hPanel → Security → SSL → make sure the ledger subdomain has a certificate.
 6. **Setup:** open `https://ledger.auragrandstay.in/setup.php`. If it shows a `secret_key` line, paste it into
    the config and reload. Enter the setup key, your name, username, email and PIN, and upload
-   `madurai-ledger.json` / `chennai-ledger.json` to bring over the existing data.
+   `madurai-ledger.json` to bring over the existing data.
 7. **Delete `setup.php`** from the server, then sign in at `https://ledger.auragrandstay.in`.
 8. **Scheduled sync:** hPanel → Advanced → Cron Jobs → every 15 minutes, command
    `/usr/bin/php /home/<your-user>/domains/auragrandstay.in/public_html/ledger/cron.php`

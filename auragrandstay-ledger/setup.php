@@ -85,7 +85,6 @@ button{font:inherit;font-weight:700;background:#c9973f;border:0;border-radius:99
   <?php else: ?><p>The admin account already exists. You can still import data below.</p><?php endif; ?>
   <fieldset><legend>Import existing ledger data (optional)</legend>
     <label>Madurai data (madurai-ledger.json)<input type="file" name="data_madurai" accept=".json,application/json"></label>
-    <label>Chennai data (chennai-ledger.json)<input type="file" name="data_chennai" accept=".json,application/json"></label>
   </fieldset>
   <button type="submit">Set up ledger</button>
 </form>
