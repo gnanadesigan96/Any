@@ -129,7 +129,7 @@ def _checklist(book, page):
     return book.cfg["review_checklist"].strip() + extra
 
 
-def step_art(book, page_numbers, max_attempts):
+def step_art(book, page_numbers, max_attempts, skip_review=False):
     img_cfg = book.cfg["image"]
     pages = [p for p in book.pages() if p["number"] in page_numbers]
     for page in pages:
@@ -145,7 +145,7 @@ def step_art(book, page_numbers, max_attempts):
             imaging.clean_line_art(raw, book.placeholder(n), width_px)
             continue
 
-        from . import claude_steps, image_gen
+        from . import image_gen
 
         reference = None
         ref_page = img_cfg.get("style_reference_page")
@@ -161,6 +161,13 @@ def step_art(book, page_numbers, max_attempts):
                 _prompt(book, page, fix), raw, img_cfg["model"], img_cfg["size"], img_cfg["quality"], reference
             )
             imaging.clean_line_art(raw, clean, width_px)
+            if skip_review:
+                # No automated check: park the page for a person to approve.
+                shutil.copy(clean, book.flagged(n))
+                print(f"art: page {n} drawn, unreviewed; saved to art/needs-review")
+                break
+            from . import claude_steps
+
             verdict = claude_steps.review_image(raw, page, _checklist(book, page))
             book.log({"page": n, "attempt": attempt, **verdict})
             if verdict["passes"]:
@@ -170,6 +177,8 @@ def step_art(book, page_numbers, max_attempts):
             fix = verdict["fix_instructions"]
             print(f"art: page {n} rejected: {'; '.join(verdict['issues'])}")
         else:
+            if skip_review:
+                continue
             shutil.copy(clean, book.flagged(n))
             print(f"art: page {n} still failing after {max_attempts} attempts; saved to art/needs-review")
 
@@ -257,6 +266,8 @@ def main():
     ap.add_argument("--max-attempts", type=int, default=3)
     ap.add_argument("--replan", action="store_true", help="ask Claude for a new plan.json")
     ap.add_argument("--dry-run", action="store_true", help="no API calls; placeholder art")
+    ap.add_argument("--skip-review", action="store_true",
+                    help="draw without Claude's check; pages go to art/needs-review for a person")
     args = ap.parse_args()
 
     book = Book(args.book_dir, args.dry_run)
@@ -264,7 +275,7 @@ def main():
     if "plan" in steps:
         step_plan(book, args.replan)
     if "art" in steps:
-        step_art(book, parse_pages(args.pages, len(book.pages())), args.max_attempts)
+        step_art(book, parse_pages(args.pages, len(book.pages())), args.max_attempts, args.skip_review)
     if "layout" in steps:
         step_layout(book)
     if "cover" in steps:
