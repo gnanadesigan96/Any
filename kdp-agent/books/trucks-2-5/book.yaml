@@ -59,7 +59,6 @@ cover_checklist: |
 cover:
   style: brand
   series: "LEARN & COLOR SERIES"
-  book_number: 1
   accent: "#FFC93C"
   title_arc: "COUNT & COLOR"
   title_lines: ["CONSTRUCTION", "TRUCKS"]
