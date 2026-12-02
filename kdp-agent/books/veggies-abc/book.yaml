@@ -1,0 +1,35 @@
+id: veggies-abc
+title: "ABC & Color Fruits and Vegetables"
+subtitle: "Alphabet Coloring Book for Toddlers Ages 2-5: Learn Letters A to Z with 52 Big & Easy Pages"
+author: "Doodle Sprout"
+age: "2 to 5"
+designs: 52
+paper: white
+trim: {width_in: 8.5, height_in: 11}
+front_matter: [title, belongs_to, blank, test_colors]
+review_note: "Did your little one enjoy this book? A short review helps us make more."
+
+cover:
+  style: brand
+  series: "LEARN & COLOR SERIES"
+  accent: "#3BB273"
+  title_arc: "ABC & COLOR"
+  title_lines: ["FRUITS &", "VEGGIES"]
+  title_fill: "#FF7A3D"
+  title_inset_in: 2.4
+  strip_color: "#3BB273"
+  badges:
+    - {text: ["A TO Z"], color: "#FF5D8F", pos: "left:.3in;top:2.5in", size: 1.3}
+    - {text: ["52", "PAGES"], color: "#FFC93C", pos: "right:.45in;top:2.5in", size: 1.3}
+  strip: "Ages 2-5 • Big & Easy • Single-Sided"
+  back_color: "#8FD694"
+  back_headline: "Learn your ABCs!"
+  back_blurb: >-
+    From Apple to Zucchini, little ones meet 26 smiling fruits and vegetables, one for every
+    letter. Each letter has a big outlined letter page to color and a fun picture page,
+    52 big, bold, single-sided pages made for small hands and fat crayons.
+  back_bullets:
+    - "26 letters, A to Z, big and colorable"
+    - "52 cute fruit & veggie pages"
+    - "Single-sided: no bleed-through"
+    - "Big 8.5 x 11 inch pages"
