@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Doodle Sprout icon: a happy crayon with a sprout growing from its tip -->
+  <g stroke="#1B2A4A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 62 C100 46 100 36 100 24" fill="none"/>
+    <path d="M100 40 C84 22 58 22 48 34 C62 52 86 52 100 40 Z" fill="#3BB273"/>
+    <path d="M100 32 C116 12 144 12 154 26 C138 44 114 44 100 32 Z" fill="#5CD08F"/>
+    <path d="M78 96 L100 58 L122 96 Z" fill="#FF7A3D"/>
+    <rect x="74" y="94" width="52" height="92" rx="10" fill="#FFC93C"/>
+    <path d="M74 112 H126 M74 168 H126" fill="none"/>
+  </g>
+  <circle cx="91" cy="134" r="5" fill="#1B2A4A"/>
+  <circle cx="109" cy="134" r="5" fill="#1B2A4A"/>
+  <circle cx="92.6" cy="132.4" r="1.6" fill="#fff"/>
+  <circle cx="110.6" cy="132.4" r="1.6" fill="#fff"/>
+  <path d="M92 146 Q100 154 108 146" fill="none" stroke="#1B2A4A" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="83" cy="145" rx="5" ry="3" fill="#FF8FA3"/>
+  <ellipse cx="117" cy="145" rx="5" ry="3" fill="#FF8FA3"/>
+</svg>

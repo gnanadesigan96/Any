@@ -231,7 +231,12 @@ def step_cover(book):
         count = int(f.read())
     finals = [book.art_for(p) for p in pages if book.art_for(p)]
     picks = [finals[i] for i in (0, len(finals) // 2, len(finals) - 1)] if len(finals) >= 3 else finals
-    doc, w, h, spine = layout.cover_html(c, count, front, picks)
+    if c["cover"].get("style") == "brand":
+        from . import cover_brand
+
+        doc, w, h, spine = cover_brand.cover_html(c, count, front, picks)
+    else:
+        doc, w, h, spine = layout.cover_html(c, count, front, picks)
     render(doc, book.p("output", "cover.html"), book.p("output", "cover.pdf"), w, h, book.p("output"))
     print(f"cover: output/cover.pdf ({w:.3f} x {h:.3f} in, spine {spine:.3f} in for {count} pages)")
 

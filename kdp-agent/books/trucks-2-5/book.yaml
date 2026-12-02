@@ -57,9 +57,20 @@ cover_checklist: |
   - Bright, cheerful colors that stand out as a small thumbnail.
 
 cover:
+  style: brand
+  series: "LEARN & COLOR SERIES"
+  book_number: 1
+  accent: "#FFC93C"
+  title_arc: "COUNT & COLOR"
+  title_lines: ["CONSTRUCTION", "TRUCKS"]
+  title_fill: "#FFC93C"
+  strip_style: hazard
+  brand_badges: true
   title_small: "COUNT & COLOR"
   title_big: "CONSTRUCTION TRUCKS"
-  badges: ["50 TRUCKS", "1-20 COUNTING"]
+  badges:
+    - {text: ["50", "TRUCKS"], color: "#FF5D8F", pos: "left:.3in;top:4.85in"}
+    - {text: ["COUNT", "1-20"], color: "#3BB273", pos: "right:.45in;top:4.2in", size: 1.3}
   badges_top_in: 3.1
   back_bullets:
     - "20 counting pages, from 1 to 20"
@@ -67,7 +78,7 @@ cover:
     - "Single-sided: no bleed-through"
     - "Big 8.5 x 11 inch pages"
   strip: "Ages 2-5 • Big & Easy • Single-Sided"
-  back_color: "#ffd23f"
+  back_color: "#4CC9F0"
   back_headline: "Count, color and learn!"
   back_blurb: >-
     Little builders count from 1 to 20 with dump trucks, cones and bricks, then meet 30 real
