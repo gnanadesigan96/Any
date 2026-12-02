@@ -146,7 +146,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             // ---------- email ----------
             if ($a === 'smtp_save') {
                 $m = setting('smtp', []);
-                $m['host'] = strtolower(trim((string)($_POST['host'] ?? 'smtp.hostinger.com')));
+                $m['host'] = strtolower(trim((string)($_POST['host'] ?? 'smtp.gmail.com')));
                 $m['port'] = (int)($_POST['port'] ?? 465);
                 $m['security'] = ($_POST['security'] ?? 'ssl') === 'starttls' ? 'starttls' : 'ssl';
                 $m['user'] = strtolower(trim((string)($_POST['user'] ?? '')));
@@ -154,7 +154,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $m['from_name'] = trim(str_replace(["\r", "\n"], '', (string)($_POST['from_name'] ?? 'Aura Grand Stay'))) ?: 'Aura Grand Stay';
                 if (!preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $m['host']) || $m['port'] < 1 || $m['port'] > 65535) throw new InvalidArgumentException('Mail server looks wrong.');
                 if (!filter_var($m['user'], FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter the full email address of the sending mailbox.');
-                if (($_POST['pass'] ?? '') !== '') $m['pass_enc'] = encrypt_secret((string)$_POST['pass']);
+                if (($_POST['pass'] ?? '') !== '') $m['pass_enc'] = encrypt_secret(preg_replace('/\s+/', '', (string)$_POST['pass'])); // Gmail shows app passwords in groups of 4
                 if (empty($m['pass_enc'])) throw new InvalidArgumentException('Enter the mailbox password.');
                 set_setting('smtp', $m);
                 audit($me['username'], 'email_settings', '', $m['user']);
@@ -383,22 +383,22 @@ ol.help{margin:0;padding-left:20px;display:grid;gap:4px}
   <form class="panel" method="post" autocomplete="off">
     <?= $hidden('smtp_save') ?>
     <div class="form">
-      <label class="f">Sending mailbox (email address)<input name="user" type="email" placeholder="no-reply@auragrandstay.in" value="<?= h($m['user'] ?? '') ?>" required></label>
-      <label class="f"><?= empty($m['pass_enc']) ? 'Mailbox password' : 'Mailbox password (saved; leave empty to keep)' ?><input name="pass" type="password" autocomplete="new-password"></label>
+      <label class="f">Sending mailbox (email address)<input name="user" type="email" placeholder="auragrandstay@gmail.com" value="<?= h($m['user'] ?? 'auragrandstay@gmail.com') ?>" required></label>
+      <label class="f"><?= empty($m['pass_enc']) ? 'Google app password (16 letters)' : 'App password (saved; leave empty to keep)' ?><input name="pass" type="password" autocomplete="new-password"></label>
       <label class="f">Sender name<input name="from_name" value="<?= h($m['from_name'] ?? 'Aura Grand Stay') ?>"></label>
-      <label class="f">Mail server (SMTP)<input name="host" value="<?= h($m['host'] ?? 'smtp.hostinger.com') ?>"></label>
+      <label class="f">Mail server (SMTP)<input name="host" value="<?= h($m['host'] ?? 'smtp.gmail.com') ?>"></label>
       <label class="f">Port<input name="port" type="number" value="<?= (int)($m['port'] ?? 465) ?>"></label>
       <label class="f">Security<select name="security"><option value="ssl"<?= ($m['security'] ?? 'ssl') === 'ssl' ? ' selected' : '' ?>>SSL (port 465)</option><option value="starttls"<?= ($m['security'] ?? '') === 'starttls' ? ' selected' : '' ?>>STARTTLS (port 587)</option></select></label>
     </div>
     <div class="row"><button class="pri" type="submit">Save</button></div>
   </form>
   <form class="panel" method="post"><?= $hidden('smtp_test') ?><h3>Test</h3><p class="small muted">Sends a test email to you (<?= h($me['email'] !== '' ? $me['email'] : 'add your email under People') ?>).</p><div class="row"><button>Send test email</button></div></form>
-  <div class="panel"><h3>Set up the free mailbox on Hostinger (5 minutes)</h3><ol class="help">
-    <li>hPanel → <b>Emails</b> → choose auragrandstay.in → <b>Create email account</b>, e.g. <b>no-reply@auragrandstay.in</b>, with a strong password.</li>
-    <li>Make sure the domain's email DNS records are on (hPanel → Emails → DNS / Email authentication: MX, SPF, DKIM, DMARC). This keeps PIN emails out of spam.</li>
-    <li>Enter that address and password above. Hostinger's server is <b>smtp.hostinger.com</b>, port <b>465</b>, SSL (already filled in).</li>
-    <li>Save, then send a test email.</li>
-  </ol><p class="small muted">Included in the Hostinger Premium plan at no extra cost.</p></div>
+  <div class="panel"><h3>Send PIN emails from your Gmail (free, 5 minutes)</h3><ol class="help">
+    <li>Sign in to <b>auragrandstay@gmail.com</b> and turn on <b>2-Step Verification</b> (myaccount.google.com → Security).</li>
+    <li>Open <b>myaccount.google.com/apppasswords</b>, create an app password named <b>Ledger PIN email</b>, and copy the 16 letters.</li>
+    <li>Paste it above (the Gmail address, <b>smtp.gmail.com</b>, port <b>465</b> and SSL are already filled in). Save, then send a test email.</li>
+  </ol><p class="small muted">Free. Gmail allows about 500 emails a day, far more than PIN emails need. Revoke the app password at any time to stop it.
+  To use an address on your own domain later (e.g. no-reply@auragrandstay.in from a Hostinger mailbox), change these fields to that mailbox and smtp.hostinger.com.</p></div>
 
 <?php else: $log = q('SELECT * FROM ags_audit ORDER BY id DESC LIMIT 300')->fetchAll(); ?>
   <h2>Activity</h2>

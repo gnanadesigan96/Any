@@ -137,7 +137,7 @@ function normalize_phone(string $raw): string {
 }
 function mask_phone(string $p): string { return $p === '' ? '' : '+' . substr($p, 0, 2) . ' ••••• ' . substr($p, -4); }
 
-// ---- email (SMTP, e.g. the free Hostinger mailbox) ----------------------------
+// ---- email (SMTP: Gmail with an app password, or any mailbox) -------------------
 function mail_ready(): bool { $m = setting('smtp', []); return !empty($m['host']) && !empty($m['user']) && !empty($m['pass_enc']); }
 final class SmtpClient {
     private $s;

@@ -31,9 +31,9 @@ Private booking ledger with its own sign-in, separate from the public website.
    (use the real path of the subdomain folder, shown in File Manager).
 9. **Mail:** Admin → Mail sync → add the mailbox (Gmail app password) and pick a schedule; match each
    property to its Airbnb listing link.
-10. **Email for PINs (free):** hPanel → Emails → create `no-reply@auragrandstay.in`; then Admin → Email for PINs:
-    enter it and its password (smtp.hostinger.com, port 465, SSL) and send a test. Until then, temporary PINs
-    are shown to the admin to pass on.
+10. **Email for PINs (free, Gmail):** on auragrandstay@gmail.com turn on 2-Step Verification, create an app password at
+    myaccount.google.com/apppasswords, then Admin → Email for PINs: paste it (smtp.gmail.com, port 465, SSL are
+    pre-filled) and send a test. Until then, temporary PINs are shown to the admin to pass on.
 
 ## Development
 
