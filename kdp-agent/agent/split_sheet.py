@@ -78,7 +78,7 @@ def find_objects(path, min_area_frac=0.004, gap_px=12):
     return gray, ordered
 
 
-def find_bands(path, expected, min_gap_px=20):
+def find_bands(path, expected, min_gap_px=12):
     """Split a sheet of stacked scenes at the widest empty horizontal gaps (keeps loose parts with
     their scene, e.g. a dirt pile next to an excavator)."""
     gray = Image.open(path).convert("L")
