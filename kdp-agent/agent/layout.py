@@ -53,7 +53,7 @@ def _label(page, inner_w):
     # Single centred word: shrink the font for long names so it always fits.
     title = page["title"]
     words = title.split()
-    if len(title) > 12 and len(words) > 1:
+    if len(title) > page.get("wrap_at", 12) and len(words) > 1:
         # Two lines, split where the halves are most even.
         cut = min(range(1, len(words)),
                   key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
@@ -212,7 +212,7 @@ body{{background:#fff;font-family:Fredoka}}
                 fact = (f'<div class="dfact"><span class="pill">DINO FACT</span>{_esc(page["fact"])}</div>'
                         if page["fact"] else "")
                 out.append(
-                    f'<div class="page framed"><div class="frame">{_label(page, inner_w - 0.5)}'
+                    f'<div class="page framed"><div class="frame">{_label({**page, "wrap_at": 22}, inner_w - 0.5)}'
                     f'<div class="art">{art}</div><div class="story">{_esc(page["subtitle"])}</div>{fact}'
                     f'<div class="pno">{page["number"]}</div></div></div>')
             else:

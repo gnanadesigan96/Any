@@ -4,501 +4,551 @@
       "number": 1,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "FESTIVAL MORNING",
       "subtitle": "On the morning of the Big Dino Festival, Rex woke up before the sun. Today his baby sister would hatch!",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) jumping out of his bed of leaves in a cozy cave at sunrise, festival flags strung between palm trees outside",
-      "fact": "T. rex had very short arms, each with just two fingers."
+      "fact": "T. rex had very short arms, each with just two fingers.",
+      "species": "T. REX"
     },
     {
       "number": 2,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "THE SPECKLED EGG",
       "subtitle": "Mama’s nest sat on a warm, sandy hill. In the middle lay one big speckled egg.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and his much bigger Mama T-rex admiring one big speckled egg in a large nest of twigs on a sandy hill",
-      "fact": "Like all dinosaurs, T. rex hatched from an egg."
+      "fact": "Like all dinosaurs, T. rex hatched from an egg.",
+      "species": "T. REX"
     },
     {
       "number": 3,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "BIG PLANS",
       "subtitle": "Rex told the egg all about the festival: music, games, and the biggest fruit pie in the valley.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) sitting beside the nest talking happily to the egg, a dream cloud above showing a fruit pie and drums",
-      "fact": "T. rex lived about 66 to 68 million years ago, in what is now North America."
+      "fact": "T. rex lived about 66 to 68 million years ago, in what is now North America.",
+      "species": "T. REX"
     },
     {
       "number": 4,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "RUMBLE, RUMBLE!",
       "subtitle": "Then the ground gave a little shake. Rumble, rumble! Rex ran to fetch Mama.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) running down the hill as small rocks bounce and shake lines show the ground trembling, the nest in the background",
-      "fact": "Scientists learn about dinosaurs from fossils: bones and footprints that turned to stone."
+      "fact": "Scientists learn about dinosaurs from fossils: bones and footprints that turned to stone.",
+      "species": "T. REX"
     },
     {
       "number": 5,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "THE EMPTY NEST",
       "subtitle": "When they came back, the nest was empty. The egg was gone!",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and Mama T-rex staring in shock at an empty nest of twigs",
-      "fact": "The name Tyrannosaurus rex means “tyrant lizard king.”"
+      "fact": "The name Tyrannosaurus rex means “tyrant lizard king.”",
+      "species": "T. REX"
     },
     {
       "number": 6,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "FOOTPRINTS!",
       "subtitle": "Rex found little three-toed footprints leading into the jungle. “I’ll find the egg before sunset,” he promised.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) bending down to look at a trail of small three-toed footprints that lead into a thick jungle, his scarf blowing in the wind",
-      "fact": "Many meat-eating dinosaurs walked on two legs and left three-toed footprints."
+      "fact": "Many meat-eating dinosaurs walked on two legs and left three-toed footprints.",
+      "species": "T. REX"
     },
     {
       "number": 7,
       "kind": "caption",
       "numeral": "",
-      "title": "TRICERATOPS",
+      "title": "MEET TARA",
       "subtitle": "At the edge of the jungle, Rex met Tara the Triceratops munching ferns. “I’ll come too!” she said.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) meeting a friendly young triceratops with a flower behind her frill, eating ferns at the edge of a jungle",
-      "fact": "Triceratops means “three-horned face.”"
+      "fact": "Triceratops means “three-horned face.”",
+      "species": "TRICERATOPS"
     },
     {
       "number": 8,
       "kind": "caption",
       "numeral": "",
-      "title": "TRICERATOPS",
+      "title": "INTO THE JUNGLE",
       "subtitle": "Tara pushed the giant leaves aside with her horns so Rex could follow the tracks.",
       "count": 1,
       "scene": "the triceratops pushing giant jungle leaves aside with her horns while Rex (the young T-rex with the red scarf, same as the reference) follows the footprints",
-      "fact": "Triceratops had a huge bony frill around the back of its head."
+      "fact": "Triceratops had a huge bony frill around the back of its head.",
+      "species": "TRICERATOPS"
     },
     {
       "number": 9,
       "kind": "caption",
       "numeral": "",
-      "title": "STEGOSAURUS",
+      "title": "STEGGY'S CLUE",
       "subtitle": "By a bubbling stream they met Steggy the Stegosaurus. “I saw something small run past in a hurry,” he said.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and the triceratops talking to a stegosaurus beside a bubbling jungle stream",
-      "fact": "Stegosaurus had big bony plates along its back and sharp spikes on its tail."
+      "fact": "Stegosaurus had big bony plates along its back and sharp spikes on its tail.",
+      "species": "STEGOSAURUS"
     },
     {
       "number": 10,
       "kind": "caption",
       "numeral": "",
-      "title": "STEGOSAURUS",
+      "title": "STEPPING STONES",
       "subtitle": "The friends crossed the stream on stepping stones, and Steggy’s tail spikes made perfect handholds.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) crossing a stream on stepping stones, holding on to the stegosaurus’s tail spikes, the triceratops behind",
-      "fact": "Stegosaurus had a very small brain for such a big body."
+      "fact": "Stegosaurus had a very small brain for such a big body.",
+      "species": "STEGOSAURUS"
     },
     {
       "number": 11,
       "kind": "caption",
       "numeral": "",
-      "title": "BRACHIOSAURUS",
+      "title": "A VIEW FROM THE TOP",
       "subtitle": "Bria the Brachiosaurus stretched her long neck high above the trees to look ahead.",
       "count": 1,
       "scene": "a tall brachiosaurus stretching her neck above the jungle canopy while Rex (the young T-rex with the red scarf, same as the reference) and friends look up from below",
-      "fact": "Brachiosaurus had front legs longer than its back legs, which helped it reach the treetops."
+      "fact": "Brachiosaurus had front legs longer than its back legs, which helped it reach the treetops.",
+      "species": "BRACHIOSAURUS"
     },
     {
       "number": 12,
       "kind": "caption",
       "numeral": "",
-      "title": "BRACHIOSAURUS",
+      "title": "TO THE SWAMP!",
       "subtitle": "“I see broken twigs going toward the swamp!” Bria called down.",
       "count": 1,
       "scene": "the brachiosaurus pointing with her head toward a misty swamp in the distance, Rex (the young T-rex with the red scarf, same as the reference) and friends looking where she points",
-      "fact": "Brachiosaurus was a plant-eater that weighed as much as several elephants."
+      "fact": "Brachiosaurus was a plant-eater that weighed as much as several elephants.",
+      "species": "BRACHIOSAURUS"
     },
     {
       "number": 13,
       "kind": "caption",
       "numeral": "",
-      "title": "COMPSOGNATHUS",
+      "title": "A TINY SURPRISE",
       "subtitle": "A tiny Compsognathus darted out of the bushes. “Not me! I’m much too small to carry an egg!”",
       "count": 1,
       "scene": "a tiny compsognathus popping out of a bush with its hands up, Rex (the young T-rex with the red scarf, same as the reference) and friends surprised",
-      "fact": "Compsognathus was one of the smallest dinosaurs, about the size of a chicken."
+      "fact": "Compsognathus was one of the smallest dinosaurs, about the size of a chicken.",
+      "species": "COMPSOGNATHUS"
     },
     {
       "number": 14,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "A FEATHER CLUE",
       "subtitle": "Rex spotted a soft, fluffy feather caught on a branch. A clue!",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) reaching up to a branch where a fluffy feather is caught, friends gathering around excitedly",
-      "fact": "Some dinosaurs had feathers, and today’s birds are living dinosaurs."
+      "fact": "Some dinosaurs had feathers, and today’s birds are living dinosaurs.",
+      "species": "T. REX"
     },
     {
       "number": 15,
       "kind": "caption",
       "numeral": "",
-      "title": "PARASAUROLOPHUS",
+      "title": "HONK!",
       "subtitle": "Paro the Parasaurolophus blew a loud HONK through his crest to call more friends.",
       "count": 1,
       "scene": "a parasaurolophus honking through its long crest with sound lines, Rex (the young T-rex with the red scarf, same as the reference) covering his ears and laughing",
-      "fact": "The long, hollow crest of Parasaurolophus may have helped it make loud, trumpeting sounds."
+      "fact": "The long, hollow crest of Parasaurolophus may have helped it make loud, trumpeting sounds.",
+      "species": "PARASAUROLOPHUS"
     },
     {
       "number": 16,
       "kind": "caption",
       "numeral": "",
-      "title": "PARASAUROLOPHUS",
+      "title": "THE DINO PARADE",
       "subtitle": "Soon a whole parade of dinosaurs was marching behind Rex and his friends.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) leading a happy parade of different dinosaurs along a jungle path",
-      "fact": "Parasaurolophus may have lived in herds, like many plant-eating dinosaurs."
+      "fact": "Parasaurolophus may have lived in herds, like many plant-eating dinosaurs.",
+      "species": "PARASAUROLOPHUS"
     },
     {
       "number": 17,
       "kind": "caption",
       "numeral": "",
-      "title": "SPINOSAURUS",
+      "title": "SPINA THE SWIMMER",
       "subtitle": "At the swamp, Spina the Spinosaurus was fishing. “Climb on my back,” she said. “I’ll swim you across.”",
       "count": 1,
       "scene": "a spinosaurus standing in a swamp holding a fish, talking to Rex (the young T-rex with the red scarf, same as the reference) on the muddy bank",
-      "fact": "Spinosaurus had a tall sail on its back and probably caught fish to eat."
+      "fact": "Spinosaurus had a tall sail on its back and probably caught fish to eat.",
+      "species": "SPINOSAURUS"
     },
     {
       "number": 18,
       "kind": "caption",
       "numeral": "",
-      "title": "SPINOSAURUS",
+      "title": "ACROSS THE SWAMP",
       "subtitle": "Rex held on tight as Spina paddled past lily pads and curious frogs.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) riding on the back of the swimming spinosaurus, holding her sail, lily pads and frogs around them",
-      "fact": "Spinosaurus had a long, narrow snout, a bit like a crocodile’s."
+      "fact": "Spinosaurus had a long, narrow snout, a bit like a crocodile’s.",
+      "species": "SPINOSAURUS"
     },
     {
       "number": 19,
       "kind": "caption",
       "numeral": "",
-      "title": "ANKYLOSAURUS",
+      "title": "STUCK IN THE MUD",
       "subtitle": "On the far bank, Anky the Ankylosaurus was stuck in thick, gloopy mud.",
       "count": 1,
       "scene": "an ankylosaurus stuck up to its belly in thick mud on a swamp bank, looking worried",
-      "fact": "Ankylosaurus was covered in bony armor, like a living tank."
+      "fact": "Ankylosaurus was covered in bony armor, like a living tank.",
+      "species": "ANKYLOSAURUS"
     },
     {
       "number": 20,
       "kind": "caption",
       "numeral": "",
-      "title": "ANKYLOSAURUS",
+      "title": "HEAVE HO!",
       "subtitle": "Everyone pulled together. Heave, ho! POP! Anky was free, and he joined the search.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and his dinosaur friends pulling a rope to free the ankylosaurus from the mud",
-      "fact": "Ankylosaurus had a heavy bony club at the end of its tail."
+      "fact": "Ankylosaurus had a heavy bony club at the end of its tail.",
+      "species": "ANKYLOSAURUS"
     },
     {
       "number": 21,
       "kind": "caption",
       "numeral": "",
-      "title": "VELOCIRAPTOR",
+      "title": "MORE FEATHERS",
       "subtitle": "Vee the Velociraptor raced ahead. “More feathers! They lead up toward the volcano!”",
       "count": 1,
       "scene": "a feathered velociraptor running ahead on a path toward a smoking volcano, pointing at feathers on the ground, Rex (the young T-rex with the red scarf, same as the reference) following",
-      "fact": "Velociraptor was about the size of a turkey and was covered in feathers."
+      "fact": "Velociraptor was about the size of a turkey and was covered in feathers.",
+      "species": "VELOCIRAPTOR"
     },
     {
       "number": 22,
       "kind": "caption",
       "numeral": "",
-      "title": "VELOCIRAPTOR",
+      "title": "WAIT FOR ME!",
       "subtitle": "Vee was the fastest, but she waited for her friends at every turn.",
       "count": 1,
       "scene": "the velociraptor waiting on a rock and waving as Rex (the young T-rex with the red scarf, same as the reference) and friends catch up",
-      "fact": "Velociraptor had a big curved claw on each foot."
+      "fact": "Velociraptor had a big curved claw on each foot.",
+      "species": "VELOCIRAPTOR"
     },
     {
       "number": 23,
       "kind": "caption",
       "numeral": "",
-      "title": "IGUANODON",
+      "title": "SNACK TIME",
       "subtitle": "Iggy the Iguanodon used his spiky thumb to open a giant seed pod full of snacks for everyone.",
       "count": 1,
       "scene": "an iguanodon cracking open a giant seed pod with its thumb spike, sharing snacks with Rex (the young T-rex with the red scarf, same as the reference) and friends",
-      "fact": "Iguanodon had spiky thumbs, like built-in tools."
+      "fact": "Iguanodon had spiky thumbs, like built-in tools.",
+      "species": "IGUANODON"
     },
     {
       "number": 24,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "THE SMOKING VOLCANO",
       "subtitle": "With full tummies, the friends looked up at the smoking volcano. The sun was already high.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and his friends looking up at a tall smoking volcano, the sun high in the sky",
-      "fact": "T. rex had one of the strongest bites of any land animal that ever lived."
+      "fact": "T. rex had one of the strongest bites of any land animal that ever lived.",
+      "species": "T. REX"
     },
     {
       "number": 25,
       "kind": "caption",
       "numeral": "",
-      "title": "PACHYCEPHALOSAURUS",
+      "title": "A BIG BOULDER",
       "subtitle": "A big boulder blocked the path. Pachy the Pachycephalosaurus lowered his thick head.",
       "count": 1,
       "scene": "a pachycephalosaurus lowering its dome head in front of a huge boulder on a mountain path, Rex (the young T-rex with the red scarf, same as the reference) watching",
-      "fact": "Pachycephalosaurus had a very thick, dome-shaped skull."
+      "fact": "Pachycephalosaurus had a very thick, dome-shaped skull.",
+      "species": "PACHYCEPHALOSAURUS"
     },
     {
       "number": 26,
       "kind": "caption",
       "numeral": "",
-      "title": "PACHYCEPHALOSAURUS",
+      "title": "BONK!",
       "subtitle": "BONK! The boulder rolled away, and the path was clear.",
       "count": 1,
       "scene": "the pachycephalosaurus bumping the boulder so it rolls away, Rex (the young T-rex with the red scarf, same as the reference) and friends cheering",
-      "fact": "The name Pachycephalosaurus means “thick-headed lizard.”"
+      "fact": "The name Pachycephalosaurus means “thick-headed lizard.”",
+      "species": "PACHYCEPHALOSAURUS"
     },
     {
       "number": 27,
       "kind": "caption",
       "numeral": "",
-      "title": "PTERODACTYL",
+      "title": "PIP TO THE RESCUE",
       "subtitle": "Pip the Pterodactyl swooped down from the sky. “I can see the whole mountain from up here!”",
       "count": 1,
       "scene": "a pterodactyl swooping down from the clouds toward Rex (the young T-rex with the red scarf, same as the reference) on the volcano slope",
-      "fact": "Pterodactyls were flying reptiles: close cousins of dinosaurs, but not dinosaurs themselves."
+      "fact": "Pterodactyls were flying reptiles: close cousins of dinosaurs, but not dinosaurs themselves.",
+      "species": "PTERODACTYL"
     },
     {
       "number": 28,
       "kind": "caption",
       "numeral": "",
-      "title": "PTERODACTYL",
+      "title": "A NEST ON THE LEDGE",
       "subtitle": "Pip spotted a little nest of twigs on a ledge, halfway up the volcano.",
       "count": 1,
       "scene": "the pterodactyl flying beside the volcano and pointing a wing at a small nest on a rocky ledge",
-      "fact": "The name pterodactyl means “winged finger.”"
+      "fact": "The name pterodactyl means “winged finger.”",
+      "species": "PTERODACTYL"
     },
     {
       "number": 29,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "THE STEEP CLIMB",
       "subtitle": "The path was steep and rocky. Rex climbed carefully, step by step.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) climbing a steep rocky path on the volcano, friends climbing behind him",
-      "fact": "T. rex had strong legs and a long, heavy tail that helped it balance."
+      "fact": "T. rex had strong legs and a long, heavy tail that helped it balance.",
+      "species": "T. REX"
     },
     {
       "number": 30,
       "kind": "caption",
       "numeral": "",
-      "title": "DIPLODOCUS",
+      "title": "THE DINO BRIDGE",
       "subtitle": "Dippy the Diplodocus made a bridge with his long neck and tail across a crack in the rocks.",
       "count": 1,
       "scene": "a diplodocus stretching its neck and tail across a wide crack in the rocks to make a bridge, Rex (the young T-rex with the red scarf, same as the reference) at one end",
-      "fact": "Diplodocus was one of the longest dinosaurs, with a very long, whip-like tail."
+      "fact": "Diplodocus was one of the longest dinosaurs, with a very long, whip-like tail.",
+      "species": "DIPLODOCUS"
     },
     {
       "number": 31,
       "kind": "caption",
       "numeral": "",
-      "title": "DIPLODOCUS",
+      "title": "DON'T LOOK DOWN!",
       "subtitle": "One by one, the friends tiptoed across. Nobody looked down!",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and friends tiptoeing across the diplodocus bridge, careful and brave",
-      "fact": "Diplodocus had thin, peg-like teeth for stripping leaves off branches."
+      "fact": "Diplodocus had thin, peg-like teeth for stripping leaves off branches.",
+      "species": "DIPLODOCUS"
     },
     {
       "number": 32,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "SOMETHING SPECKLED",
       "subtitle": "On the ledge sat a small feathered dinosaur, curled around something round and speckled.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) peeking over a rock at a small feathered dinosaur curled around a speckled egg in a nest on a ledge",
-      "fact": "T. rex probably had an excellent sense of smell."
+      "fact": "T. rex probably had an excellent sense of smell.",
+      "species": "T. REX"
     },
     {
       "number": 33,
       "kind": "caption",
       "numeral": "",
-      "title": "OVIRAPTOR",
+      "title": "THAT'S OUR EGG!",
       "subtitle": "“Hey! That’s our egg!” Rex shouted. The little dinosaur jumped up, startled.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) pointing in surprise while a small feathered oviraptor jumps up startled, protecting the egg",
-      "fact": "The name Oviraptor means “egg thief.”"
+      "fact": "The name Oviraptor means “egg thief.”",
+      "species": "OVIRAPTOR"
     },
     {
       "number": 34,
       "kind": "caption",
       "numeral": "",
-      "title": "OVIRAPTOR",
+      "title": "OVI'S STORY",
       "subtitle": "“I’m Ovi,” she said softly. “The egg rolled down the hill when the ground shook. I kept it warm so it wouldn’t get cold.”",
       "count": 1,
       "scene": "the shy oviraptor gently holding the egg and explaining to Rex (the young T-rex with the red scarf, same as the reference), who listens",
-      "fact": "Close relatives of Oviraptor were found as fossils sitting on nests, protecting their eggs, so the name “egg thief” wasn’t fair!"
+      "fact": "Close relatives of Oviraptor were found as fossils sitting on nests, protecting their eggs, so the name “egg thief” wasn’t fair!",
+      "species": "OVIRAPTOR"
     },
     {
       "number": 35,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "SORRY AND THANK YOU",
       "subtitle": "Rex felt his cheeks go hot. “I’m sorry I shouted. Thank you for keeping it safe.”",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) looking sorry and shaking hands with the oviraptor, friends smiling behind them",
-      "fact": "Dinosaurs lived on every continent, even Antarctica."
+      "fact": "Dinosaurs lived on every continent, even Antarctica.",
+      "species": "T. REX"
     },
     {
       "number": 36,
       "kind": "caption",
       "numeral": "",
-      "title": "OVIRAPTOR",
+      "title": "CAREFUL STEPS",
       "subtitle": "Ovi carried the egg in her arms, and Rex walked close beside her to keep it steady.",
       "count": 1,
       "scene": "the oviraptor carrying the egg carefully down the volcano path with Rex (the young T-rex with the red scarf, same as the reference) walking close beside her",
-      "fact": "Oviraptor had a toothless beak, a bit like a parrot’s."
+      "fact": "Oviraptor had a toothless beak, a bit like a parrot’s.",
+      "species": "OVIRAPTOR"
     },
     {
       "number": 37,
       "kind": "caption",
       "numeral": "",
-      "title": "PTERODACTYL",
+      "title": "PIP FLIES HOME",
       "subtitle": "Pip flew ahead to tell Mama the good news.",
       "count": 1,
       "scene": "the pterodactyl flying over the jungle toward the far-away nest hill, the volcano behind",
-      "fact": "Some pterosaurs were as small as a sparrow; others had wings as wide as a small airplane."
+      "fact": "Some pterosaurs were as small as a sparrow; others had wings as wide as a small airplane.",
+      "species": "PTERODACTYL"
     },
     {
       "number": 38,
       "kind": "caption",
       "numeral": "",
-      "title": "BRACHIOSAURUS",
+      "title": "HOP ON!",
       "subtitle": "The sun was sinking fast. Bria lowered her long neck. “Hop on, everyone!”",
       "count": 1,
       "scene": "the brachiosaurus lowering her neck to the ground so Rex (the young T-rex with the red scarf, same as the reference), the oviraptor and friends can climb on",
-      "fact": "Brachiosaurus lived about 150 million years ago, in the Jurassic period."
+      "fact": "Brachiosaurus lived about 150 million years ago, in the Jurassic period.",
+      "species": "BRACHIOSAURUS"
     },
     {
       "number": 39,
       "kind": "caption",
       "numeral": "",
-      "title": "BRACHIOSAURUS",
+      "title": "SUNSET RIDE",
       "subtitle": "They rode over the treetops, watching the sky turn orange and pink.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and friends riding on the back of the brachiosaurus above the jungle at sunset, the oviraptor holding the egg",
-      "fact": "Brachiosaurus fossils were first found in North America."
+      "fact": "Brachiosaurus fossils were first found in North America.",
+      "species": "BRACHIOSAURUS"
     },
     {
       "number": 40,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "HOME AT LAST",
       "subtitle": "Mama was waiting at the nest. When she saw the egg, she gave Rex the biggest hug.",
       "count": 1,
       "scene": "Mama T-rex hugging Rex (the young T-rex with the red scarf, same as the reference) beside the nest on the sandy hill, friends watching happily",
-      "fact": "A grown-up T. rex could be about as long as a school bus."
+      "fact": "A grown-up T. rex could be about as long as a school bus.",
+      "species": "T. REX"
     },
     {
       "number": 41,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "BACK IN THE NEST",
       "subtitle": "Ovi gently placed the egg back in the nest, and everyone gathered around.",
       "count": 1,
       "scene": "the oviraptor placing the egg in the nest while Rex (the young T-rex with the red scarf, same as the reference), Mama T-rex and all the dinosaur friends gather around",
-      "fact": "Dinosaur eggs came in many sizes, from smaller than a chicken’s egg to about the size of a football."
+      "fact": "Dinosaur eggs came in many sizes, from smaller than a chicken’s egg to about the size of a football.",
+      "species": "T. REX"
     },
     {
       "number": 42,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "CRACK!",
       "subtitle": "Crack… crack… CRACK! A tiny nose poked out of the shell.",
       "count": 1,
       "scene": "the egg cracking open with a tiny baby T-rex nose poking out, Rex (the young T-rex with the red scarf, same as the reference) and Mama leaning in amazed",
-      "fact": "Baby dinosaurs grew up very quickly."
+      "fact": "Baby dinosaurs grew up very quickly.",
+      "species": "T. REX"
     },
     {
       "number": 43,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "HELLO, LITTLE SISTER",
       "subtitle": "“Hello, little sister,” Rex whispered. “I’m your big brother.”",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) gently greeting a tiny baby T-rex sister sitting in her broken eggshell",
-      "fact": "T. rex teeth could be as long as a banana."
+      "fact": "T. rex teeth could be as long as a banana.",
+      "species": "T. REX"
     },
     {
       "number": 44,
       "kind": "caption",
       "numeral": "",
-      "title": "IGUANODON",
+      "title": "LET THE FESTIVAL BEGIN!",
       "subtitle": "Iggy and Paro started the music, and the Big Dino Festival began at last!",
       "count": 1,
       "scene": "the iguanodon playing a drum and the parasaurolophus honking music at a festival with flags and lanterns, Rex (the young T-rex with the red scarf, same as the reference) dancing",
-      "fact": "Iguanodon was one of the very first dinosaurs ever named by scientists."
+      "fact": "Iguanodon was one of the very first dinosaurs ever named by scientists.",
+      "species": "IGUANODON"
     },
     {
       "number": 45,
       "kind": "caption",
       "numeral": "",
-      "title": "TRICERATOPS",
+      "title": "DANCE PARTY",
       "subtitle": "Tara and Steggy danced, and Anky drummed along with his tail club.",
       "count": 1,
       "scene": "the triceratops and stegosaurus dancing while the ankylosaurus drums with its tail club at the festival",
-      "fact": "Triceratops was a plant-eater with a sharp, beak-like mouth."
+      "fact": "Triceratops was a plant-eater with a sharp, beak-like mouth.",
+      "species": "TRICERATOPS"
     },
     {
       "number": 46,
       "kind": "caption",
       "numeral": "",
-      "title": "VELOCIRAPTOR",
+      "title": "CHAMPIONS",
       "subtitle": "Vee won the running race, and Pachy won the head-bump contest.",
       "count": 1,
       "scene": "the velociraptor crossing a finish line ribbon while the pachycephalosaurus wears a medal, cheering crowd of dinosaurs",
-      "fact": "Velociraptor fossils have been found in the Gobi Desert in Mongolia."
+      "fact": "Velociraptor fossils have been found in the Gobi Desert in Mongolia.",
+      "species": "VELOCIRAPTOR"
     },
     {
       "number": 47,
       "kind": "caption",
       "numeral": "",
-      "title": "DIPLODOCUS",
+      "title": "THE BIGGEST PIE",
       "subtitle": "Dippy served slices of the biggest fruit pie in the valley.",
       "count": 1,
       "scene": "the diplodocus serving slices of a giant fruit pie to Rex (the young T-rex with the red scarf, same as the reference) and friends at a long festival table",
-      "fact": "Diplodocus probably swallowed its leaves without chewing them."
+      "fact": "Diplodocus probably swallowed its leaves without chewing them.",
+      "species": "DIPLODOCUS"
     },
     {
       "number": 48,
       "kind": "caption",
       "numeral": "",
-      "title": "OVIRAPTOR",
+      "title": "GUEST OF HONOR",
       "subtitle": "Ovi was the guest of honor. Everyone cheered for the dinosaur who kept the egg safe.",
       "count": 1,
       "scene": "the oviraptor wearing a flower crown while Rex (the young T-rex with the red scarf, same as the reference) and all the dinosaurs cheer for her",
-      "fact": "Oviraptor lived in what is now Mongolia, about 75 million years ago."
+      "fact": "Oviraptor lived in what is now Mongolia, about 75 million years ago.",
+      "species": "OVIRAPTOR"
     },
     {
       "number": 49,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "UNDER THE STARS",
       "subtitle": "That night, Rex lay under the stars with his new sister snuggled beside him.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) lying on soft leaves under a starry sky with his tiny baby sister snuggled beside him, the festival lanterns glowing far away",
-      "fact": "Dinosaurs lived on Earth for more than 160 million years."
+      "fact": "Dinosaurs lived on Earth for more than 160 million years.",
+      "species": "T. REX"
     },
     {
       "number": 50,
       "kind": "caption",
       "numeral": "",
-      "title": "T. REX",
+      "title": "THE END",
       "subtitle": "“What a day,” Rex yawned. “Tomorrow, I’ll tell you all about it.” The End.",
       "count": 1,
       "scene": "Rex (the young T-rex with the red scarf, same as the reference) and his baby sister fast asleep in the nest under the moon, Mama T-rex watching over them",
-      "fact": "New kinds of dinosaurs are still being discovered every year."
+      "fact": "New kinds of dinosaurs are still being discovered every year.",
+      "species": "T. REX"
     }
   ]
 }
