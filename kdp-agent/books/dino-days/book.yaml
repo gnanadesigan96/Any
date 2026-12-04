@@ -1,6 +1,6 @@
 id: dino-days
-title: "Dino Days"
-subtitle: "A Story Coloring Book for Kids Ages 5-13: Follow 50 Dinosaurs Through Their Day, with a Real Dinosaur Fact on Every Page"
+title: "Rex and the Missing Egg"
+subtitle: "A Dinosaur Story Coloring Book for Kids Ages 5-13, with 50 Pages and a Real Dinosaur Fact on Every Page"
 author: "Doodle Sprout"
 age: "5 to 13"
 premium: true
@@ -8,29 +8,30 @@ designs: 50
 paper: white
 trim: {width_in: 8.5, height_in: 11}
 front_matter: [title, belongs_to, blank, test_colors]
-review_note: "Did your little dino fan enjoy this book? A short review helps us make more."
+review_note: "Did you enjoy Rex's adventure? A short review helps us make more."
 
 cover:
   style: brand
   series: "LEARN & COLOR SERIES"
   accent: "#FF7A3D"
-  title_arc: "COLOR WITH THE"
-  title_lines: ["DINO", "DAYS"]
+  title_arc: "REX AND THE"
+  title_lines: ["MISSING", "EGG"]
   title_fill: "#3BB273"
   title_inset_in: 2.4
   strip_color: "#FF7A3D"
   badges:
-    - {text: ["50", "DINOS"], color: "#FF5D8F", pos: "left:.3in;top:2.5in", size: 1.3}
+    - {text: ["STORY +", "COLORING"], color: "#FF5D8F", pos: "left:.3in;top:2.5in", size: 1.3}
     - {text: ["50 DINO", "FACTS"], color: "#4CC9F0", pos: "right:.45in;top:2.5in", size: 1.3}
-  strip: "Ages 5-13 • Story + Facts • Single-Sided"
+  strip: "Ages 5-13 • Story + Dino Facts • Single-Sided"
   back_color: "#FFC93C"
-  back_headline: "A day with the dinos!"
+  back_headline: "Can Rex find the egg?"
   back_blurb: >-
-    Follow 50 dinosaurs through one busy day, from the first stretch at sunrise to the last
-    twinkling star. Every page tells the next part of the story and shares a real dinosaur fact,
-    so kids color, read and learn about T. rex, Stegosaurus, Spinosaurus and friends.
+    On the morning of the Big Dino Festival, Rex's baby sister's egg goes missing! To find it
+    before sunset, Rex follows the clues through the jungle, across the swamp and up the smoking
+    volcano, making new dinosaur friends along the way. Color the story, then learn a real
+    dinosaur fact on every page.
   back_bullets:
     - "50 detailed, framed coloring pages"
-    - "A story that runs from sunrise to bedtime"
+    - "A complete adventure story, start to finish"
     - "A real dinosaur fact on every page"
     - "Single-sided, big 8.5 x 11 inch pages"
