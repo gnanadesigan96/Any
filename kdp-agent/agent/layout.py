@@ -207,7 +207,7 @@ body{{background:#fff;font-family:Fredoka}}
             # Name on top, scene, then a short outlined caption under it ("takes a bubble bath").
             img = art_for(page)
             art = (f'<img class="single" src="file://{os.path.abspath(img)}" style="max-width:{art_w - 0.5}in;'
-                   f'max-height:{art_h - 1.9}in">' if img else f'<div class="missing">MISSING ART: page {page["number"]}</div>')
+                   f'max-height:{art_h - (0.3 if book.get("premium") else 1.9)}in">' if img else f'<div class="missing">MISSING ART: page {page["number"]}</div>')
             if book.get("premium"):
                 fact = (f'<div class="dfact"><span class="pill">DINO FACT</span>{_esc(page["fact"])}</div>'
                         if page["fact"] else "")
