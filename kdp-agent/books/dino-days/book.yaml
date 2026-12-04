@@ -25,6 +25,7 @@ cover:
     - {text: ["50 DINO", "FACTS"], color: "#4CC9F0", pos: "right:.45in;top:2.2in", size: 1.25}
   strip: "Ages 5-13 • Story + Dino Facts • Single-Sided"
   back_color: "#FFC93C"
+  sample_pages: [7, 33, 42]
   back_headline: "Can Rex find the egg?"
   back_blurb: >-
     On the morning of the Big Dino Festival, Rex's baby sister's egg goes missing! To find it
