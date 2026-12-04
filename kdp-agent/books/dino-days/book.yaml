@@ -17,11 +17,12 @@ cover:
   title_arc: "REX AND THE"
   title_lines: ["MISSING", "EGG"]
   title_fill: "#3BB273"
-  title_inset_in: 2.4
+  title_inset_in: 3.3
+  art_position: "center 42%"
   strip_color: "#FF7A3D"
   badges:
-    - {text: ["STORY +", "COLORING"], color: "#FF5D8F", pos: "left:.3in;top:2.5in", size: 1.3}
-    - {text: ["50 DINO", "FACTS"], color: "#4CC9F0", pos: "right:.45in;top:2.5in", size: 1.3}
+    - {text: ["STORY +", "COLORING"], color: "#FF5D8F", pos: "left:.3in;top:2.2in", size: 1.25}
+    - {text: ["50 DINO", "FACTS"], color: "#4CC9F0", pos: "right:.45in;top:2.2in", size: 1.25}
   strip: "Ages 5-13 • Story + Dino Facts • Single-Sided"
   back_color: "#FFC93C"
   back_headline: "Can Rex find the egg?"

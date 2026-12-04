@@ -99,7 +99,7 @@ def cover_html(book, page_count, front_art, sample_arts):
     if aspect > panel_w / art_h:
         art_css = f"position:absolute;left:0;bottom:{strip_h}in;width:100%"
     else:
-        art_css = f"position:absolute;left:0;top:{banner_h}in;width:100%;height:{art_h}in;object-fit:cover;object-position:center bottom"
+        art_css = f"position:absolute;left:0;top:{banner_h}in;width:100%;height:{art_h}in;object-fit:cover;object-position:{c.get('art_position', 'center bottom')}"
 
     title = _title_svg(c.get("title_arc"), c.get("title_lines", [book["title"]]), c.get("title_fill", YELLOW),
                        w - c.get("title_inset_in", 0.9))
