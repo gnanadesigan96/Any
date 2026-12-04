@@ -144,6 +144,17 @@ body{{background:#fff;font-family:Fredoka}}
 .swatches{{display:grid;grid-template-columns:repeat(5,1.1in);gap:.3in;margin-top:.5in}}
 .swatches div{{width:1.1in;height:1.1in;border:5px solid #000;border-radius:50%}}
 .note{{margin-top:auto;font-weight:400;font-size:12pt;text-align:center}}
+.framed{{padding:{m - 0.1}in}}
+.frame{{flex:1;width:100%;border:4px solid #000;border-radius:.35in;outline:1.5px solid #000;outline-offset:-.12in;
+  padding:.28in .3in .22in;display:flex;flex-direction:column;align-items:center;position:relative}}
+.story{{flex:none;font-family:Fredoka;font-weight:600;font-size:15pt;line-height:1.3;text-align:center;
+  max-width:6.4in;margin-top:.12in}}
+.dfact{{flex:none;width:100%;border:2.5px dashed #000;border-radius:.22in;padding:.2in .25in .14in;margin-top:.22in;
+  font-weight:400;font-size:12pt;line-height:1.35;text-align:center;position:relative}}
+.dfact .pill{{position:absolute;top:-.15in;left:50%;transform:translateX(-50%);background:#fff;border:2.5px solid #000;
+  border-radius:.2in;padding:0 .14in;font-weight:600;font-size:10pt;letter-spacing:.12em}}
+.pno{{position:absolute;bottom:-.17in;left:50%;transform:translateX(-50%);background:#fff;border:2px solid #000;
+  border-radius:50%;width:.36in;height:.36in;font-size:10pt;font-weight:600;display:flex;align-items:center;justify-content:center}}
 """
     fact_h = 1.2 if has_facts else 0
     label_h = 1.75
@@ -195,10 +206,18 @@ body{{background:#fff;font-family:Fredoka}}
         elif page["kind"] == "caption":
             # Name on top, scene, then a short outlined caption under it ("takes a bubble bath").
             img = art_for(page)
-            art = (f'<img class="single" src="file://{os.path.abspath(img)}" style="max-width:{art_w}in;'
-                   f'max-height:{art_h - 1.1}in">' if img else f'<div class="missing">MISSING ART: page {page["number"]}</div>')
-            caption = _label({**page, "numeral": "", "title": page["subtitle"]}, inner_w * 0.85)
-            out.append(f'<div class="page">{_label(page, inner_w)}<div class="art">{art}</div>{caption}</div>')
+            art = (f'<img class="single" src="file://{os.path.abspath(img)}" style="max-width:{art_w - 0.5}in;'
+                   f'max-height:{art_h - 1.9}in">' if img else f'<div class="missing">MISSING ART: page {page["number"]}</div>')
+            if book.get("premium"):
+                fact = (f'<div class="dfact"><span class="pill">DINO FACT</span>{_esc(page["fact"])}</div>'
+                        if page["fact"] else "")
+                out.append(
+                    f'<div class="page framed"><div class="frame">{_label(page, inner_w - 0.5)}'
+                    f'<div class="art">{art}</div><div class="story">{_esc(page["subtitle"])}</div>{fact}'
+                    f'<div class="pno">{page["number"]}</div></div></div>')
+            else:
+                caption = _label({**page, "numeral": "", "title": page["subtitle"]}, inner_w * 0.85)
+                out.append(f'<div class="page">{_label(page, inner_w)}<div class="art">{art}</div>{caption}</div>')
         else:
             out.append(
                 f'<div class="page">{_label(page, inner_w)}'
